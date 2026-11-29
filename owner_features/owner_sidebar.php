@@ -1,10 +1,10 @@
 <?php
 $owner_nav_items = [
-    "dashboard" => ["label" => "Dashboard", "href" => "dashboard.php", "icon" => "⌂"],
-    "orders" => ["label" => "Orders", "href" => "orders.php", "icon" => "▤"],
-    "materials" => ["label" => "Materials", "href" => "materials.php", "icon" => "◇"],
-    "users" => ["label" => "Users", "href" => "users.php", "icon" => "♙"],
-    "history" => ["label" => "History Logs", "href" => "history_logs.php", "icon" => "◷"],
+    "dashboard" => ["label" => "Dashboard", "href" => "dashboard.php"],
+    "orders" => ["label" => "Orders", "href" => "orders.php"],
+    "materials" => ["label" => "Materials", "href" => "materials.php"],
+    "users" => ["label" => "Users", "href" => "users.php"],
+    "history" => ["label" => "History Logs", "href" => "history_logs.php"],
 ];
 $owner_sidebar_name = trim((string) ($_SESSION["fullname"] ?? ""));
 if ($owner_sidebar_name === "") {
@@ -28,7 +28,6 @@ if (preg_match('/\s+(\S)/', $owner_sidebar_name, $owner_sidebar_matches) === 1) 
             <a class="side-link<?= $owner_active_page === $page ? " active" : "" ?>"
                 href="<?= htmlspecialchars($item["href"], ENT_QUOTES, "UTF-8") ?>"
                 <?= $owner_active_page === $page ? 'aria-current="page"' : "" ?>>
-                <span class="nav-icon" aria-hidden="true"><?= htmlspecialchars($item["icon"], ENT_QUOTES, "UTF-8") ?></span>
                 <?= htmlspecialchars($item["label"], ENT_QUOTES, "UTF-8") ?>
             </a>
         <?php endforeach; ?>

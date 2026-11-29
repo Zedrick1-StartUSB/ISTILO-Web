@@ -26,10 +26,11 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Dashboard | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="layout_artist.css?v=2">
+    <link rel="stylesheet" href="../shared_theme.css?v=7">
 </head>
 <body>
     <div class="studio-shell work-page-shell">
@@ -41,9 +42,9 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 
             <p class="menu-label">WORKSPACE</p>
             <nav class="studio-nav" aria-label="Layout workspace">
-                <a class="studio-nav-link selected" href="layout_work.php" aria-current="page"><span aria-hidden="true">⌂</span> Dashboard</a>
-                <a class="studio-nav-link" href="layout_materials.php"><span aria-hidden="true">◇</span> Materials</a>
-                <a class="studio-nav-link" href="layout_materials_archive.php"><span aria-hidden="true">▤</span> Archive</a>
+                <a class="studio-nav-link selected" href="layout_work.php" aria-current="page">Dashboard</a>
+                <a class="studio-nav-link" href="layout_materials.php">Materials</a>
+                <a class="studio-nav-link" href="layout_materials_archive.php">Archive</a>
             </nav>
 
             <form class="studio-logout" method="POST">

@@ -26,11 +26,12 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Materials | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="layout_artist.css?v=2">
     <link rel="stylesheet" href="layout_materials.css">
+    <link rel="stylesheet" href="../shared_theme.css?v=7">
 </head>
 <body>
     <div class="studio-shell">
@@ -42,9 +43,9 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 
             <p class="menu-label">WORKSPACE</p>
             <nav class="studio-nav" aria-label="Layout workspace">
-                <a class="studio-nav-link" href="layout_work.php"><span aria-hidden="true">⌂</span> Dashboard</a>
-                <a class="studio-nav-link selected" href="layout_materials.php" aria-current="page"><span aria-hidden="true">◇</span> Materials</a>
-                <a class="studio-nav-link" href="layout_materials_archive.php"><span aria-hidden="true">▤</span> Archive</a>
+                <a class="studio-nav-link" href="layout_work.php">Dashboard</a>
+                <a class="studio-nav-link selected" href="layout_materials.php" aria-current="page">Materials</a>
+                <a class="studio-nav-link" href="layout_materials_archive.php">Archive</a>
             </nav>
 
             <form class="studio-logout" method="POST">
@@ -66,7 +67,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         <p class="header-subtitle">A tidy view of the supplies ready for your next project.</p>
                     </div>
                     <button class="materials-add-button" type="button" data-bs-toggle="modal" data-bs-target="#addMaterialModal" <?= $materials_error !== "" ? "disabled" : "" ?>>
-                        <span aria-hidden="true">＋</span> Add material
+                        Add material
                     </button>
                 </header>
 
@@ -85,7 +86,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         </div>
                         <form class="materials-search" method="get" role="search">
                             <label class="visually-hidden" for="materialsSearch">Search materials</label>
-                            <span aria-hidden="true">⌕</span>
                             <input id="materialsSearch" type="search" name="search" placeholder="Search materials..." value="<?= htmlspecialchars($materials_search, ENT_QUOTES, "UTF-8") ?>">
                             <?php if ($materials_search !== ""): ?>
                                 <a class="materials-clear-search" href="layout_materials.php">Clear</a>
@@ -120,7 +120,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                             ?>
                                             <tr>
                                                 <td>
-                                                    <span class="materials-name-mark" aria-hidden="true">✦</span>
                                                     <strong><?= htmlspecialchars($materialName, ENT_QUOTES, "UTF-8") ?></strong>
                                                 </td>
                                                 <td><span class="materials-quantity"><?= htmlspecialchars($materialQuantity, ENT_QUOTES, "UTF-8") ?></span></td>
@@ -161,7 +160,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                         <tr>
                                             <td colspan="3">
                                                 <div class="materials-empty-state">
-                                                    <span aria-hidden="true">◇</span>
                                                     <strong><?= $materials_search !== "" ? "No matching materials" : "Your inventory is ready to begin" ?></strong>
                                                     <p><?= $materials_search !== "" ? "Try another search term or clear the search." : "Add a material to start tracking supplies." ?></p>
                                                 </div>

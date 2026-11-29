@@ -23,11 +23,13 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>History Logs | little label</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="history_logs.css">
+    <link rel="stylesheet" href="../shared_theme.css?v=6">
+    <link rel="stylesheet" href="owner_theme.css?v=2">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -79,7 +81,7 @@ try {
                     </table>
                 </div>
             </section>
-            <footer class="dashboard-footer">Made with care at little label <span aria-hidden="true">♡</span></footer>
+            <footer class="dashboard-footer">little label owner workspace</footer>
         </main>
     </div>
 </body>

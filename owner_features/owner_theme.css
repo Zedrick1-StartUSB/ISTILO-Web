@@ -1,0 +1,187 @@
+/* Owner department palette: white content, navy navigation, orange actions. */
+.dashboard-layout {
+    --owner-white: var(--istilo-white, #FFFFFF);
+    --owner-navy: var(--istilo-navy, #1E3A5F);
+    --owner-orange: var(--istilo-orange, #F28C28);
+    min-height: 100vh;
+    background: var(--owner-white);
+    color: var(--owner-navy);
+}
+
+.dashboard-layout .sidebar {
+    background: var(--owner-navy);
+    border-color: var(--owner-navy);
+    color: var(--owner-white);
+}
+
+.dashboard-layout .sidebar .brand,
+.dashboard-layout .sidebar .side-nav {
+    background: transparent;
+    color: var(--owner-white);
+}
+
+.dashboard-layout .sidebar .brand {
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.dashboard-layout .sidebar .brand-mark {
+    background: var(--owner-orange);
+    border-color: var(--owner-orange);
+    color: var(--owner-white);
+}
+
+.dashboard-layout .sidebar .side-link {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.dashboard-layout .sidebar .side-link:hover,
+.dashboard-layout .sidebar .side-link.active {
+    background: var(--owner-orange);
+    color: var(--owner-white);
+    opacity: 1;
+}
+
+.dashboard-layout .sidebar .nav-icon,
+.dashboard-layout .sidebar .owner-profile-copy small {
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.dashboard-layout .sidebar .owner-profile {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: var(--owner-white);
+}
+
+.dashboard-layout .sidebar .owner-logout .btn {
+    background: var(--owner-orange);
+    border-color: var(--owner-orange);
+    color: var(--owner-white);
+}
+
+.dashboard-layout .sidebar .owner-logout .btn:hover,
+.dashboard-layout .add-product-button:hover {
+    background: var(--owner-navy);
+    border-color: var(--owner-navy);
+    color: var(--owner-white);
+}
+
+/* The owner header stays white; this avoids the oversized navy block. */
+.dashboard-layout .topbar {
+    background: var(--owner-white);
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--owner-navy);
+}
+
+.dashboard-layout .topbar * {
+    color: var(--owner-navy);
+}
+
+.dashboard-layout .main-content,
+.dashboard-layout .panel,
+.dashboard-layout .page-panel,
+.dashboard-layout .page-stat,
+.dashboard-layout .stat-card,
+.dashboard-layout .period-button,
+.dashboard-layout .task-item,
+.dashboard-layout .icon-button,
+.dashboard-layout .orders-table,
+.dashboard-layout .data-table,
+.dashboard-layout .history-table {
+    background-color: var(--owner-white);
+    color: var(--owner-navy);
+}
+
+.dashboard-layout .panel,
+.dashboard-layout .page-stat,
+.dashboard-layout .stat-card,
+.dashboard-layout .period-button,
+.dashboard-layout .task-item,
+.dashboard-layout .icon-button,
+.dashboard-layout .orders-table th,
+.dashboard-layout .orders-table td,
+.dashboard-layout .data-table th,
+.dashboard-layout .data-table td,
+.dashboard-layout .history-table th,
+.dashboard-layout .history-table td {
+    border-color: rgba(30, 58, 95, 0.24);
+}
+
+.dashboard-layout .page-title,
+.dashboard-layout .panel-heading h2,
+.dashboard-layout .stat-value,
+.dashboard-layout .material-name,
+.dashboard-layout .user-name,
+.dashboard-layout .customer-cell,
+.dashboard-layout .orders-table,
+.dashboard-layout .data-table,
+.dashboard-layout .history-table {
+    color: var(--owner-navy);
+}
+
+.dashboard-layout .page-subtitle,
+.dashboard-layout .profile-copy small,
+.dashboard-layout .today-label,
+.dashboard-layout .panel-heading p,
+.dashboard-layout .stat-foot,
+.dashboard-layout .page-stat > span,
+.dashboard-layout .page-stat > small,
+.dashboard-layout .dashboard-footer span {
+    color: rgba(30, 58, 95, 0.72);
+}
+
+.dashboard-layout .nav-count,
+.dashboard-layout .task-count,
+.dashboard-layout .status-packing,
+.dashboard-layout .status-shipped,
+.dashboard-layout .status-new,
+.dashboard-layout .status-in-stock,
+.dashboard-layout .status-low,
+.dashboard-layout .status-delivered,
+.dashboard-layout .task-check-done,
+.dashboard-layout .notification-dot {
+    background: var(--owner-orange);
+    border-color: var(--owner-orange);
+    color: var(--owner-white);
+}
+
+.dashboard-layout .avatar,
+.dashboard-layout .customer-avatar,
+.dashboard-layout .user-avatar,
+.dashboard-layout .stat-icon,
+.dashboard-layout .subtle-badge {
+    background: rgba(30, 58, 95, 0.08);
+    color: var(--owner-navy);
+}
+
+.dashboard-layout .chart-bars {
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 39px,
+        rgba(30, 58, 95, 0.12) 40px
+    );
+}
+
+.dashboard-layout .bar,
+.dashboard-layout .bar-6 {
+    background: var(--owner-orange);
+}
+
+.dashboard-layout .decoration-circle,
+.dashboard-layout .decoration-ring {
+    border-color: rgba(30, 58, 95, 0.18);
+}
+
+.dashboard-layout .decoration-star,
+.dashboard-layout .decoration-heart,
+.dashboard-layout .note-icon {
+    color: var(--owner-orange);
+}
+
+@media (max-width: 760px) {
+    .dashboard-layout .sidebar {
+        border-bottom-color: var(--owner-navy);
+    }
+}

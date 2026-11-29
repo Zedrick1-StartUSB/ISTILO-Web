@@ -1,0 +1,2506 @@
+:root {
+    --istilo-navy: #1E3A5F;
+    --istilo-canvas: #F8F7F3;
+    --istilo-white: #FFFFFF;
+    --istilo-orange: #F28C28;
+    --istilo-orange-dark: #D97712;
+    --istilo-slate: #64748B;
+    --istilo-light-blue: #E8F0F8;
+    --istilo-border: #DCE6F0;
+    --istilo-danger: #C94C4C;
+    --istilo-success: #1E3A5F;
+    --istilo-font-sans: Arial, Helvetica, sans-serif;
+
+    --ink: #1E3A5F;
+    --muted: #64748B;
+    --paper: #FFFFFF;
+    --page: #F8F7F3;
+    --line: #DCE6F0;
+    --accent: #F28C28;
+    --accent-dark: #D97712;
+    --pink: #F28C28;
+    --pink-dark: #D97712;
+    --cream: #F8F7F3;
+
+    --bs-primary: #1E3A5F;
+    --bs-primary-rgb: 30, 58, 95;
+    --bs-secondary: #64748B;
+    --bs-secondary-rgb: 100, 116, 139;
+    --bs-success: #1E3A5F;
+    --bs-success-rgb: 30, 58, 95;
+    --bs-info: #1E3A5F;
+    --bs-info-rgb: 30, 58, 95;
+    --bs-warning: #F28C28;
+    --bs-warning-rgb: 242, 140, 40;
+    --bs-danger: #C94C4C;
+    --bs-danger-rgb: 201, 76, 76;
+    --bs-light: #F8F7F3;
+    --bs-light-rgb: 241, 244, 248;
+    --bs-body-bg: #F8F7F3;
+    --bs-body-color: #1E3A5F;
+    --bs-border-color: #DCE6F0;
+    --bs-emphasis-color: #1E3A5F;
+    --bs-link-color: #1E3A5F;
+    --bs-link-hover-color: #F28C28;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    color: var(--istilo-navy);
+    background: var(--istilo-canvas);
+    font-family: var(--istilo-font-sans);
+}
+
+body,
+body * {
+    font-family: var(--istilo-font-sans) !important;
+}
+
+.admin-app,
+.dashboard-layout,
+.main-content,
+.page-container,
+.production-main,
+.studio-main,
+.login-page {
+    background-color: var(--istilo-canvas);
+}
+
+a {
+    color: var(--istilo-navy);
+}
+
+a:hover {
+    color: var(--istilo-orange-dark);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.brand,
+.topbar h1,
+.page-heading h1,
+.quality-brand,
+.production-brand {
+    color: var(--istilo-navy);
+}
+
+.sidebar,
+.production-sidebar,
+.quality-sidebar,
+.studio-sidebar,
+.topbar {
+    border-color: var(--istilo-border);
+    background: var(--istilo-navy);
+}
+
+.topbar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.12);
+}
+
+.topbar .brand,
+.topbar .workspace-label,
+.topbar .workspace-label span {
+    color: var(--istilo-white);
+}
+
+.brand {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.brand-mark,
+.brand-stamp,
+.avatar,
+.owner-profile .avatar {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.nav-caption,
+.side-label,
+.sidebar-label,
+.nav-caption,
+.today-label,
+.workspace-label,
+.page-subtitle,
+.panel-heading p,
+.stat-foot,
+.dashboard-footer,
+.owner-profile-copy small,
+.profile-copy small,
+.muted,
+.text-muted {
+    color: var(--istilo-slate);
+}
+
+.sidebar .nav-caption,
+.sidebar .side-label,
+.sidebar .owner-profile-copy small,
+.sidebar .owner-profile-copy strong,
+.sidebar .brand,
+.sidebar .profile-copy,
+.production-sidebar .side-label,
+.production-sidebar .brand,
+.quality-sidebar .sidebar-label,
+.quality-sidebar .quality-brand,
+.studio-sidebar,
+.studio-sidebar .brand,
+.studio-sidebar .side-label {
+    color: var(--istilo-white);
+}
+
+.side-link,
+.nav-item,
+.quality-nav-link,
+.studio-nav-link {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.side-link:hover,
+.nav-item:hover,
+.quality-nav-link:hover,
+.studio-nav-link:hover,
+.studio-nav-link.selected,
+.studio-nav-link.active {
+    background: rgba(232, 240, 248, 0.16);
+    color: var(--istilo-white);
+}
+
+.side-link.active,
+.nav-item.active,
+.quality-nav-link.active,
+.studio-nav-link.selected,
+.studio-nav-link.active {
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+    font-weight: 700;
+}
+
+.side-link.active .nav-icon,
+.nav-item.active > span,
+.quality-nav-link.active .quality-nav-icon,
+.studio-nav-link.active .studio-nav-icon,
+.studio-nav-link.selected > span:first-child {
+    color: var(--istilo-white);
+}
+
+.owner-profile,
+.sidebar-note,
+.production-profile,
+.quality-profile,
+.studio-profile {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.panel,
+.stat-card,
+.page-stat,
+.card,
+.card-header,
+.card-footer,
+.panel-heading,
+.page-panel,
+.orders-panel,
+.sales-panel,
+.quick-panel,
+.materials-panel,
+.production-panel,
+.quality-panel,
+.invoice-detail-card,
+.invoice-card,
+.dashboard-work-panel,
+.dashboard-panel,
+.finished-panel,
+.work-modal,
+.materials-modal,
+.completed-project-dialog,
+.modal-content,
+.login-card,
+.welcome-panel,
+.signup-art,
+.outfit-art {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+}
+
+.card-header,
+.card-footer,
+.modal-header,
+.modal-footer,
+.completed-project-modal-footer,
+.work-modal .modal-header,
+.work-modal .modal-footer,
+.materials-modal .modal-header,
+.materials-modal .modal-footer {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+}
+
+.stat-card-peach,
+.stat-card-lilac,
+.stat-card-sage,
+.stat-card-yellow,
+.sidebar-note,
+.task-count,
+.task-check-done,
+.avatar-pink,
+.avatar-blue,
+.avatar-yellow,
+.avatar-green,
+.avatar-peach,
+.swatch-cream,
+.swatch-blue,
+.swatch-green,
+.swatch-lilac,
+.swatch-peach,
+.swatch-yellow {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+}
+
+.welcome-panel,
+.signup-art,
+.outfit-art {
+    background: linear-gradient(145deg, #E8F0F8, #FFFFFF);
+}
+
+.table,
+.orders-table,
+.data-table,
+.production-table,
+.quality-table,
+.history-table,
+.materials-table,
+.to-ship-table {
+    --bs-table-bg: var(--istilo-white);
+    --bs-table-color: var(--istilo-navy);
+    color: var(--istilo-navy);
+}
+
+.table thead th,
+.orders-table thead th,
+.data-table thead th,
+.production-table thead th,
+.quality-table thead th,
+.history-table th,
+.materials-table th,
+.to-ship-table thead th {
+    border-bottom: 1px solid var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+    font-weight: 700;
+}
+
+.table tbody td,
+.orders-table tbody td,
+.data-table tbody td,
+.production-table tbody td,
+.quality-table tbody td,
+.history-table td,
+.materials-table td,
+.to-ship-table tbody td {
+    border-bottom: 1px solid var(--istilo-border);
+    color: var(--istilo-navy);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: #F8F7F3;
+}
+
+.table-hover > tbody > tr:hover > * {
+    --bs-table-accent-bg: var(--istilo-light-blue);
+}
+
+.btn-primary,
+.btn-success,
+.add-product-button,
+.materials-add-button,
+.btn-send,
+.production-primary-button,
+.invoice-primary-button,
+.completed-project-button,
+.quality-send-button,
+.btn-view,
+.materials-use-button,
+.materials-update-button,
+.dashboard-link,
+.finished-badge,
+.view-button {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.add-product-button:hover,
+.materials-add-button:hover,
+.btn-send:hover,
+.production-primary-button:hover,
+.invoice-primary-button:hover,
+.completed-project-button:hover,
+.quality-send-button:hover,
+.btn-view:hover,
+.materials-use-button:hover,
+.materials-update-button:hover,
+.dashboard-link:hover {
+    border-color: var(--istilo-orange-dark);
+    background: var(--istilo-orange-dark);
+    color: var(--istilo-white);
+}
+
+.btn-primary:active,
+.btn-success:active,
+.btn-primary.active,
+.btn-success.active,
+.view-button {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-navy);
+    color: var(--istilo-white);
+}
+
+.btn-danger {
+    border-color: var(--istilo-danger);
+    background: var(--istilo-danger);
+}
+
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-secondary,
+.materials-action-button,
+.period-button,
+.icon-button,
+.completed-project-dismiss,
+.work-action-button,
+.view-all-link,
+.all-tasks-link {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+.btn-outline-secondary:hover,
+.materials-action-button:hover,
+.period-button:hover,
+.icon-button:hover,
+.completed-project-dismiss:hover,
+.work-action-button:hover {
+    border-color: var(--istilo-light-blue);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.btn:disabled,
+.btn.disabled,
+.materials-add-button:disabled,
+.materials-use-button:disabled {
+    border-color: var(--istilo-border);
+    background: #E7EDF3;
+    color: #94A3B8;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.form-control,
+.form-select,
+.input-group-text,
+.search-input {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.form-control::placeholder,
+.search-input::placeholder {
+    color: #94A3B8;
+}
+
+.form-control:focus,
+.form-select:focus,
+.search-input:focus,
+.form-check-input:focus,
+.btn:focus-visible {
+    border-color: var(--istilo-orange);
+    box-shadow: 0 0 0 0.2rem rgba(242, 140, 40, 0.18);
+}
+
+.form-check-input:checked {
+    border-color: var(--istilo-orange);
+    background-color: var(--istilo-orange);
+}
+
+.dropdown-menu {
+    border: 1px solid var(--istilo-border);
+    background: var(--istilo-white);
+    box-shadow: 0 10px 30px rgba(30, 58, 95, 0.14);
+}
+
+.dropdown-item {
+    color: var(--istilo-navy);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active {
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+/* Layout panel brand: remove the legacy rose treatment and match the navy sidebar. */
+.studio-sidebar .studio-brand {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: transparent;
+    color: var(--istilo-white);
+}
+
+.studio-sidebar .studio-brand small {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.studio-sidebar .studio-brand .brand-mark {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+/* Department finishing: remove the leftover green/rose component accents. */
+.admin-app .page-container,
+.admin-app .view-panels,
+.admin-app .form-card,
+.admin-app .completed-project-modal-content,
+.admin-app .invoice-detail-card,
+.admin-app .invoice-complete-card {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .view-buttons {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+}
+
+.admin-app .view-button {
+    color: var(--istilo-navy);
+}
+
+.admin-app .view-button:hover {
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app #view-create:checked ~ .view-buttons .view-button:first-child,
+.admin-app #view-logs:checked ~ .view-buttons .view-button:last-child {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.admin-app .intro-icon,
+.admin-app .step-number,
+.admin-app .completed-project-button-icon,
+.admin-app .completed-project-modal-icon,
+.admin-app .completed-project-empty-icon {
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app .invoice-message-error,
+.admin-app .invoice-message-success {
+    border: 1px solid var(--istilo-border);
+    background: rgba(242, 140, 40, 0.14);
+    color: var(--istilo-navy);
+}
+
+.admin-app .clear-button,
+.admin-app .completed-project-dismiss {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .clear-button:hover,
+.admin-app .completed-project-dismiss:hover {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app .submit-button,
+.admin-app .completed-project-button,
+.admin-app .project-completed-button {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.admin-app .submit-button:hover,
+.admin-app .completed-project-button:hover,
+.admin-app .project-completed-button:hover {
+    border-color: var(--istilo-orange-dark);
+    background: var(--istilo-orange-dark);
+    color: var(--istilo-white);
+}
+
+.admin-app .invoice-table,
+.admin-app .invoice-table tbody td {
+    color: var(--istilo-navy);
+}
+
+.admin-app .invoice-table thead th {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app .invoice-table tbody tr:hover td {
+    background: rgba(30, 58, 95, 0.04);
+}
+
+.admin-app .status-badge,
+.admin-app .status-progress,
+.admin-app .status-pending,
+.admin-app .status-complete,
+.admin-app .record-count,
+.admin-app .pass-true,
+.admin-app .pass-false {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app .upload-area {
+    border-color: var(--istilo-border);
+    background: rgba(30, 58, 95, 0.025);
+}
+
+.admin-app .upload-area:hover {
+    border-color: var(--istilo-orange);
+    background: rgba(242, 140, 40, 0.08);
+}
+
+.admin-app .upload-icon {
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app .sample-note,
+.admin-app .completed-project-empty > div,
+.admin-app .invoice-detail-card dd,
+.admin-app .invoice-complete-card strong {
+    color: var(--istilo-navy);
+}
+
+.admin-app .invoice-complete-card,
+.admin-app .completed-project-modal-footer {
+    background: var(--istilo-white);
+}
+
+/* Production and QA share the same clear hierarchy and status treatment. */
+.production-app .production-sidebar .maker-profile,
+.production-app .production-sidebar .sidebar-note {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--istilo-white);
+}
+
+.production-app .production-sidebar .maker-profile strong,
+.production-app .production-sidebar .maker-profile small,
+.production-app .production-sidebar .sidebar-note p,
+.production-app .production-sidebar .sidebar-note strong {
+    color: var(--istilo-white);
+}
+
+.production-app .maker-avatar {
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.production-main .work-status,
+.production-main .inspection-status {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.production-main .work-status span,
+.production-main .inspection-status span {
+    background: var(--istilo-orange);
+}
+
+.production-main .pill,
+.production-main .status-pill,
+.production-main .jobs-count,
+.production-main .queue-count,
+.production-main .finished-badge,
+.production-main .work-status,
+.production-main .inspection-status {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.production-main .send-button,
+.production-main .btn-success,
+.production-main .btn-danger {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.production-main .send-button:hover,
+.production-main .btn-success:hover,
+.production-main .btn-danger:hover {
+    border-color: var(--istilo-orange-dark);
+    background: var(--istilo-orange-dark);
+    color: var(--istilo-white);
+}
+
+.production-main .handoff-card,
+.production-main .finished-panel,
+.production-main .dashboard-note,
+.production-main .finished-footer,
+.production-main .production-empty-state {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.production-main .handoff-card h3,
+.production-main .handoff-card .form-label,
+.production-main .handoff-card p,
+.production-main .job-description strong,
+.production-main .finished-copy strong,
+.production-main .layout-message strong,
+.production-main .dashboard-note strong {
+    color: var(--istilo-navy);
+}
+
+.production-main .layout-message {
+    border-color: var(--istilo-orange);
+    background: rgba(242, 140, 40, 0.08);
+}
+
+.production-main .layout-message > span,
+.production-main .handoff-title > span,
+.production-main .dashboard-note > span,
+.production-main .finished-footer > span {
+    color: var(--istilo-orange);
+}
+
+.production-main .job-row:hover,
+.production-main .job-row.selected-job,
+.production-main .inspection-row:hover,
+.production-main .inspection-row.selected {
+    background: var(--istilo-light-blue);
+}
+
+.production-main .job-swatch,
+.production-main .product-color,
+.production-main .board-circle,
+.production-main .preview-circle {
+    background-color: rgba(30, 58, 95, 0.09);
+}
+
+/* Layout profile/status chips and material controls use the same tokens. */
+.studio-sidebar .artist-profile {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--istilo-white);
+}
+
+.studio-sidebar .artist-profile strong,
+.studio-sidebar .artist-profile small {
+    color: var(--istilo-white);
+}
+
+.studio-sidebar .artist-avatar {
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.studio-main .artist-status {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.studio-main .artist-status span {
+    background: var(--istilo-orange);
+}
+
+.studio-main .materials-search,
+.studio-main .materials-quantity,
+.studio-main .materials-name-mark,
+.studio-main .materials-empty-state > span {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.studio-main .invoice-message-error,
+.studio-main .invoice-message-success {
+    border: 1px solid var(--istilo-border);
+    background: rgba(242, 140, 40, 0.14);
+    color: var(--istilo-navy);
+}
+
+.admin-app .page-heading h1,
+.admin-app .form-intro h2,
+.admin-app .logs-intro h2,
+.admin-app .card-heading h3,
+.admin-app .invoice-detail-card dd,
+.admin-app .invoice-complete-card strong,
+.admin-app .completed-project-empty strong {
+    color: var(--istilo-navy);
+}
+
+.admin-app .eyebrow,
+.admin-app .panel-kicker,
+.admin-app .heading-copy,
+.admin-app .form-intro p:last-child,
+.admin-app .logs-intro p:last-child,
+.admin-app .card-heading p,
+.admin-app .optional,
+.admin-app .invoice-detail-card dt,
+.admin-app .invoice-complete-card small,
+.admin-app .completed-project-empty small,
+.admin-app .completed-project-modal-footer > span {
+    color: var(--istilo-slate);
+}
+
+.admin-app .date-stamp,
+.admin-app .record-count {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app .sample-note {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+}
+
+.production-main .welcome-header h1 span,
+.production-main .job-description > strong,
+.production-main .job-information strong,
+.production-main .job-information strong small,
+.production-main .inspection-copy > strong,
+.production-main .inspection-copy > small,
+.production-main .inspection-copy > span,
+.production-main .production-info strong,
+.production-main .production-info span,
+.production-main .row-arrow,
+.production-main .board-caption,
+.production-main .preview-caption,
+.production-main .page-footer,
+.production-main .form-footnote {
+    color: var(--istilo-slate);
+}
+
+.production-main .check-title,
+.production-main .production-checks label,
+.production-main .section-title > div > p:last-child,
+.production-main .detail-title > div > p:last-child {
+    color: var(--istilo-slate);
+}
+
+.production-main .production-checks input {
+    accent-color: var(--istilo-orange);
+}
+
+.production-main .handoff-card .form-control,
+.production-main .handoff-card .form-select {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.production-main .handoff-card .form-control:focus,
+.production-main .handoff-card .form-select:focus {
+    border-color: var(--istilo-orange);
+    box-shadow: 0 0 0 0.2rem rgba(242, 140, 40, 0.2);
+}
+
+.studio-main .materials-add-button:hover,
+.studio-main .materials-use-button:hover,
+.studio-main .materials-delete-button:hover {
+    border-color: var(--istilo-orange-dark);
+    background: var(--istilo-orange-dark);
+    color: var(--istilo-white);
+}
+
+.studio-main .materials-panel-heading h2,
+.studio-main .materials-name-mark,
+.studio-main .materials-empty-state strong,
+.studio-main .materials-delete-copy strong {
+    color: var(--istilo-navy);
+}
+
+.studio-main .materials-panel-heading p:last-child,
+.studio-main .materials-delete-copy,
+.studio-main .materials-empty-state p {
+    color: var(--istilo-slate);
+}
+
+/* Button roles: orange for the main action, white/navy for secondary actions. */
+.admin-app .invoice-view-button,
+.admin-app .completed-project-dismiss {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .invoice-view-button:hover,
+.admin-app .invoice-view-button:focus-visible,
+.admin-app .completed-project-dismiss:hover {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.studio-main .btn-accept,
+.studio-main .btn-send,
+.studio-main .materials-add-button,
+.studio-main .materials-use-button,
+.studio-main .materials-modal-use-button {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.studio-main .btn-accept:hover,
+.studio-main .btn-send:hover,
+.studio-main .materials-add-button:hover,
+.studio-main .materials-use-button:hover,
+.studio-main .materials-modal-use-button:hover {
+    border-color: var(--istilo-orange-dark);
+    background: var(--istilo-orange-dark);
+    color: var(--istilo-white);
+}
+
+.studio-main .btn-decline,
+.studio-main .btn-view,
+.studio-main .materials-update-button,
+.studio-main .materials-delete-button {
+    border: 1px solid var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.studio-main .btn-decline:hover,
+.studio-main .btn-view:hover,
+.studio-main .materials-update-button:hover,
+.studio-main .materials-delete-button:hover {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.studio-main .materials-search button {
+    border: 1px solid var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.studio-main .materials-search button:hover,
+.studio-main .materials-clear-search:hover {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.production-main .send-back-button,
+.production-main .btn-accept,
+.production-main .send-button,
+.production-main .quality-send-button {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.production-main .send-back-button:hover,
+.production-main .btn-accept:hover,
+.production-main .send-button:hover,
+.production-main .quality-send-button:hover {
+    border-color: var(--istilo-orange-dark);
+    background: var(--istilo-orange-dark);
+    color: var(--istilo-white);
+}
+
+.production-main .reply-button,
+.production-main .quality-action-button {
+    border: 1px solid var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.production-main .reply-button:hover,
+.production-main .quality-action-button:hover {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app :is(button, .btn, [role="button"]):focus-visible,
+.studio-main :is(button, .btn, [role="button"]):focus-visible,
+.production-main :is(button, .btn, [role="button"]):focus-visible {
+    outline: 2px solid var(--istilo-orange);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0.18rem rgba(242, 140, 40, 0.18);
+}
+
+.admin-app :is(button, .btn):disabled,
+.studio-main :is(button, .btn):disabled,
+.production-main :is(button, .btn):disabled {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-slate);
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+/* Invoice create/log views use quiet white surfaces; reserve orange for actions. */
+.admin-app .create-panel .form-card,
+.admin-app .logs-panel .invoice-table,
+.admin-app .logs-panel .invoice-table tbody tr,
+.admin-app .logs-panel .invoice-table tbody td,
+.admin-app .logs-panel .completed-project-modal-content,
+.admin-app .logs-panel .invoice-detail-card,
+.admin-app .logs-panel .invoice-complete-card {
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .create-panel .form-card,
+.admin-app .logs-panel .invoice-table th,
+.admin-app .logs-panel .invoice-table td,
+.admin-app .logs-panel .invoice-detail-card {
+    border-color: var(--istilo-border);
+}
+
+.admin-app .create-panel .intro-icon,
+.admin-app .create-panel .step-number,
+.admin-app .create-panel .upload-icon,
+.admin-app .logs-panel .completed-project-button-icon,
+.admin-app .logs-panel .completed-project-modal-icon,
+.admin-app .logs-panel .completed-project-empty-icon,
+.admin-app .logs-panel .record-count,
+.admin-app .logs-panel .status-badge,
+.admin-app .logs-panel .pass-value {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .logs-panel .invoice-table thead th {
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .logs-panel .invoice-table tbody tr:hover td {
+    background: rgba(30, 58, 95, 0.035);
+}
+
+.admin-app .create-panel .upload-area,
+.admin-app .create-panel .upload-area:hover {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+}
+
+.admin-app .create-panel .upload-area:focus-within {
+    border-color: var(--istilo-orange);
+}
+
+.admin-app .create-panel .form-intro,
+.admin-app .logs-panel .logs-intro {
+    border-color: var(--istilo-border);
+}
+
+.admin-app .create-panel .card-heading p,
+.admin-app .logs-panel .invoice-detail-card dt,
+.admin-app .logs-panel .invoice-detail-card dd,
+.admin-app .logs-panel .pass-value,
+.admin-app .logs-panel .record-count {
+    color: var(--istilo-navy);
+}
+
+/* One tab accent at a time: orange identifies the open admin view. */
+.admin-app .view-buttons {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+}
+
+.admin-app .view-button {
+    border-color: transparent;
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .view-button:hover {
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.admin-app #view-create:checked ~ .view-buttons .view-button:first-child,
+.admin-app #view-logs:checked ~ .view-buttons .view-button:last-child {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.admin-app #view-create:checked ~ .view-buttons .view-button:last-child,
+.admin-app #view-logs:checked ~ .view-buttons .view-button:first-child {
+    border-color: transparent;
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app .form-control,
+.admin-app .form-select,
+.admin-app .search-input,
+.admin-app .status-filter,
+.admin-app .invoice-table select {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-app .form-control::placeholder,
+.admin-app .search-input::placeholder {
+    color: rgba(30, 58, 95, 0.58);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Completed Projects / To Ship dialogs use a white-and-navy modal treatment. */
+.admin-app #completed-project-dialog,
+.admin-app #to-ship-dialog {
+    border: 1px solid var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+    box-shadow: 0 24px 70px rgba(30, 58, 95, 0.2);
+}
+
+.admin-app #completed-project-dialog::backdrop,
+.admin-app #to-ship-dialog::backdrop {
+    background: rgba(30, 58, 95, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+.admin-app #completed-project-dialog .completed-project-modal-heading,
+.admin-app #to-ship-dialog .completed-project-modal-heading,
+.admin-app #completed-project-dialog .completed-project-modal-content,
+.admin-app #to-ship-dialog .completed-project-modal-content,
+.admin-app #completed-project-dialog .completed-project-modal-footer,
+.admin-app #to-ship-dialog .completed-project-modal-footer {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app #completed-project-dialog .completed-project-modal-heading h2,
+.admin-app #to-ship-dialog .completed-project-modal-heading h2,
+.admin-app #completed-project-dialog .completed-project-modal-heading p,
+.admin-app #to-ship-dialog .completed-project-modal-heading p,
+.admin-app #completed-project-dialog .completed-project-modal-footer > span,
+.admin-app #to-ship-dialog .completed-project-modal-footer > span {
+    color: var(--istilo-navy);
+}
+
+.admin-app #completed-project-dialog .invoice-table thead th,
+.admin-app #to-ship-dialog .invoice-table thead th,
+.admin-app #completed-project-dialog .invoice-table tbody td,
+.admin-app #to-ship-dialog .invoice-table tbody td {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.admin-app #completed-project-dialog .invoice-table thead th,
+.admin-app #to-ship-dialog .invoice-table thead th {
+    background: var(--istilo-light-blue);
+}
+
+.admin-app #completed-project-dialog .completed-project-close,
+.admin-app #completed-project-dialog .completed-project-dismiss,
+.admin-app #to-ship-dialog .completed-project-close,
+.admin-app #to-ship-dialog .completed-project-dismiss,
+.admin-app #to-ship-dialog .invoice-view-button,
+.admin-app .logs-intro .completed-project-button {
+    border: 1px solid var(--istilo-navy);
+    background: var(--istilo-navy);
+    color: var(--istilo-white);
+}
+
+.admin-app #completed-project-dialog .completed-project-close:hover,
+.admin-app #completed-project-dialog .completed-project-dismiss:hover,
+.admin-app #to-ship-dialog .completed-project-close:hover,
+.admin-app #to-ship-dialog .completed-project-dismiss:hover,
+.admin-app #to-ship-dialog .invoice-view-button:hover,
+.admin-app .logs-intro .completed-project-button:hover {
+    border-color: var(--istilo-navy);
+    background: rgba(30, 58, 95, 0.86);
+    color: var(--istilo-white);
+}
+
+.admin-app #completed-project-dialog .completed-project-close:focus-visible,
+.admin-app #completed-project-dialog .completed-project-dismiss:focus-visible,
+.admin-app #to-ship-dialog .completed-project-close:focus-visible,
+.admin-app #to-ship-dialog .completed-project-dismiss:focus-visible,
+.admin-app #to-ship-dialog .invoice-view-button:focus-visible,
+.admin-app .logs-intro .completed-project-button:focus-visible {
+    outline: 2px solid var(--istilo-navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0.18rem rgba(30, 58, 95, 0.2);
+}
+
+.admin-app .logs-intro .completed-project-button-icon {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--istilo-white);
+}
+
+/* Layout/quality pages have older local palettes; normalize their components. */
+.studio-main,
+.production-main {
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.studio-main .artist-profile,
+.studio-main .panel,
+.studio-main .materials-empty-state,
+.studio-main .work-reference-empty,
+.production-main .panel,
+.production-main .quality-stat,
+.production-main .quality-empty-state {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.studio-main .artist-avatar,
+.studio-main .materials-quantity,
+.studio-main .invoice-message-success,
+.production-main .inspection-status,
+.production-main .quality-stat-icon,
+.production-main .queue-count,
+.production-main .finished-badge {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.studio-main .materials-add-button,
+.studio-main .btn-send,
+.studio-main .btn-success,
+.studio-main .btn-danger,
+.production-main .quality-send-button,
+.production-main .btn-accept,
+.production-main .btn-send {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.studio-main .btn-view,
+.studio-main .materials-action-button,
+.production-main .quality-action-button,
+.production-main .completed-project-dismiss {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.studio-main .materials-action-button:hover,
+.studio-main .btn-view:hover,
+.production-main .quality-action-button:hover,
+.production-main .completed-project-dismiss:hover {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.studio-main [class*="status-"],
+.studio-main [class*="badge"],
+.production-main [class*="status-"],
+.production-main [class*="badge"] {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.production-main .quality-nav-link.current,
+.studio-sidebar .studio-nav-link.selected {
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.studio-main .text-muted,
+.studio-main .section-kicker,
+.studio-main .date-label,
+.studio-main .header-subtitle,
+.production-main .text-muted,
+.production-main .section-kicker,
+.production-main .date-label,
+.production-main .header-subtitle {
+    color: var(--istilo-slate);
+}
+
+.alert,
+.invoice-message,
+.work-status,
+.status-badge,
+.subtle-badge,
+.badge-soft,
+.status-pill,
+.finished-badge,
+.badge,
+.notification-dot {
+    border-color: var(--istilo-border);
+}
+
+.alert-primary,
+.alert-info,
+.badge.bg-primary,
+.badge.text-bg-primary,
+.status-shipped,
+.status-new,
+.task-count,
+.task-check-done {
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.alert-success,
+.badge.text-bg-success,
+.badge.bg-success {
+    border-color: var(--istilo-light-blue);
+    background: var(--istilo-navy);
+    color: var(--istilo-white);
+}
+
+.alert-warning,
+.badge.text-bg-warning,
+.status-packing {
+    background: #FFF1DF;
+    color: #9A5A17;
+}
+
+.alert-danger,
+.badge.text-bg-danger {
+    border-color: #F0CCCC;
+    background: #FBEAEA;
+    color: var(--istilo-danger);
+}
+
+.badge.text-bg-secondary,
+.badge.bg-secondary,
+.status-neutral {
+    background: #EDF1F5;
+    color: var(--istilo-slate);
+}
+
+.pagination .page-link {
+    border-color: var(--istilo-border);
+    color: var(--istilo-navy);
+}
+
+.pagination .page-link:hover,
+.pagination .active .page-link {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-navy);
+    color: var(--istilo-white);
+}
+
+.modal-backdrop {
+    background: var(--istilo-navy);
+}
+
+.modal-backdrop.show {
+    opacity: 0.55;
+}
+
+.notification-dot,
+.work-status span,
+.workspace-label span {
+    background: var(--istilo-orange);
+}
+
+.text-primary,
+.text-link,
+.all-tasks-link,
+.view-all-link,
+.dashboard-footer span,
+.production-link,
+.quality-link {
+    color: var(--istilo-navy);
+}
+
+.text-success {
+    color: var(--istilo-navy);
+}
+
+.border,
+.border-top,
+.border-bottom,
+.border-start,
+.border-end,
+.divider,
+.task-item,
+.orders-table tbody td,
+.data-table tbody td,
+.history-table td,
+.materials-table td {
+    border-color: var(--istilo-border);
+}
+
+.bg-white {
+    background: var(--istilo-white);
+}
+
+.bg-light {
+    background: var(--istilo-canvas);
+}
+
+body {
+    color: var(--istilo-navy);
+}
+
+.page-header h1,
+.page-heading h1,
+.topbar h1,
+.quality-header h1,
+.welcome-header h1,
+.topbar h2,
+.panel-heading h2,
+.page-panel-heading h2,
+.section-heading,
+.stat-value,
+.stat-card > strong,
+.quality-stat > strong,
+.page-stat > strong,
+.customer-cell,
+.orders-table td strong,
+.data-table td strong,
+.history-table td strong,
+.materials-table td strong,
+.invoice-detail-card strong,
+.work-detail-grid strong {
+    color: var(--istilo-navy);
+}
+
+.today-label,
+.date-label,
+.page-subtitle,
+.section-kicker,
+.section-label,
+.panel-heading p,
+.stat-heading,
+.stat-foot,
+.stat-card > span,
+.stat-card > small,
+.quality-stat > span,
+.quality-stat > small,
+.page-stat > span,
+.page-stat > small,
+.nav-caption,
+.side-label,
+.sidebar-label,
+.day-label,
+.chart-y-labels,
+.owner-profile-copy small,
+.profile-copy small,
+.dashboard-footer,
+.task-item small,
+.form-text,
+.form-label,
+.form-check-label,
+.table thead th,
+.table td,
+.data-table th,
+.data-table td,
+.orders-table th,
+.orders-table td,
+.history-table th,
+.history-table td,
+.materials-table th,
+.materials-table td,
+.production-table th,
+.production-table td,
+.quality-table th,
+.quality-table td {
+    color: var(--istilo-slate);
+}
+
+.sidebar-note {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.sidebar-note p,
+.dashboard-note p,
+.production-note p,
+.quality-reminder p {
+    color: var(--istilo-slate);
+}
+
+.sidebar-note strong,
+.dashboard-note strong,
+.production-note strong,
+.quality-reminder strong {
+    color: var(--istilo-navy);
+}
+
+.sidebar-note .note-icon,
+.dashboard-note > span,
+.production-note > span,
+.quality-reminder > span {
+    color: var(--istilo-orange);
+}
+
+.stat-card,
+.stat-card-peach,
+.stat-card-lilac,
+.stat-card-sage,
+.stat-card-yellow,
+.stat-peach,
+.stat-lilac,
+.stat-sage,
+.stat-cream,
+.stat-blue,
+.stat-green,
+.page-stat {
+    border: 1px solid var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.stat-icon,
+.intro-icon,
+.upload-icon,
+.completed-project-button-icon,
+.completed-project-modal-icon,
+.completed-project-empty-icon,
+.mini-task-icon,
+.queue-count,
+.jobs-count,
+.task-count,
+.nav-count {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.note-icon,
+.nav-icon,
+.quality-nav-link > span,
+.studio-nav-link > span:first-child,
+.production-sidebar .nav-item > span,
+.quality-sidebar .quality-nav-link > span {
+    color: var(--istilo-orange);
+}
+
+.icon-button,
+.period-button,
+.completed-project-button-icon,
+.completed-project-modal-icon,
+.completed-project-empty-icon,
+.mini-task-icon {
+    box-shadow: none;
+}
+
+.avatar,
+.artist-avatar,
+.maker-avatar,
+.inspector-avatar,
+.user-avatar,
+.customer-avatar {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.stat-decoration,
+.decoration-star,
+.decoration-heart {
+    color: var(--istilo-orange);
+}
+
+.decoration-circle,
+.decoration-ring {
+    border-color: var(--istilo-orange);
+}
+
+.bar,
+.bar-6 {
+    background: var(--istilo-orange);
+}
+
+.chart-bars {
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent 39px, var(--istilo-border) 40px);
+}
+
+.side-link.active,
+.nav-item.active,
+.quality-nav-link.active,
+.quality-nav-link.current,
+.studio-nav-link.selected,
+.studio-nav-link.active {
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.side-link:hover,
+.nav-item:hover,
+.quality-nav-link:hover,
+.studio-nav-link:hover {
+    background: rgba(232, 240, 248, 0.16);
+    color: var(--istilo-white);
+}
+
+.quality-nav-link.current .quality-nav-icon,
+.quality-nav-link.active .quality-nav-icon,
+.nav-item.active > span,
+.side-link.active .nav-icon {
+    color: var(--istilo-white);
+}
+
+.status-in-stock,
+.status-shipped,
+.status-new,
+.status-review,
+.status-layout,
+.pill-layout,
+.status-complete,
+.status-progress,
+.status-badge,
+.finished-badge,
+.finished-badge.needs-fix {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.status-low,
+.status-packing,
+.status-waiting,
+.pill-new,
+.status-pending {
+    border-color: #F4D6B5;
+    background: #FFF1DF;
+    color: #8A4B0F;
+}
+
+.status-delivered,
+.status-complete {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.status-error,
+.status-failed,
+.needs-fix,
+.finished-badge.needs-fix {
+    border-color: #F0CCCC;
+    background: #FBEAEA;
+    color: var(--istilo-danger);
+}
+
+.status-badge,
+.status-pill,
+.pill,
+.badge {
+    border: 1px solid var(--istilo-border);
+}
+
+.status-pill,
+.pill,
+.badge.bg-primary,
+.badge.text-bg-primary,
+.badge.bg-success,
+.badge.text-bg-success,
+.badge.bg-secondary,
+.badge.text-bg-secondary {
+    font-weight: 600;
+}
+
+.board-caption,
+.preview-caption {
+    color: var(--istilo-slate);
+    font-style: normal;
+}
+
+.product-card,
+.product-card-front,
+.product-card-back {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.welcome-panel,
+.signup-art,
+.outfit-art {
+    background: var(--istilo-light-blue);
+}
+
+.brand,
+.brand:hover {
+    color: var(--istilo-white);
+}
+
+.quality-brand,
+.production-brand,
+.studio-sidebar .brand,
+.sidebar .brand {
+    color: var(--istilo-white);
+}
+
+.quality-brand small,
+.production-brand small,
+.studio-sidebar .brand small {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.text-muted,
+.text-secondary,
+.text-body-secondary {
+    color: var(--istilo-slate);
+}
+
+.text-success {
+    color: var(--istilo-navy);
+}
+
+.text-warning {
+    color: #8A4B0F;
+}
+
+.text-danger {
+    color: var(--istilo-danger);
+}
+
+.panel,
+.page-panel,
+.invoice-panel,
+.invoice-detail-card,
+.work-action-panel,
+.handoff-card,
+.task-item,
+.finished-card,
+.finished-panel,
+.dashboard-work-panel,
+.dashboard-panel,
+.quality-panel,
+.production-panel,
+.materials-panel {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+}
+
+.btn,
+button,
+input,
+select,
+textarea {
+    font-family: var(--istilo-font-sans);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(242, 140, 40, 0.45);
+    outline-offset: 2px;
+}
+
+.form-label,
+.work-modal .form-label,
+.materials-modal .form-label,
+.modal-content .form-label,
+.inspection-form > label:not(.form-label),
+.production-checks label,
+.handoff-card .form-label {
+    color: var(--istilo-slate);
+}
+
+.stat-neutral,
+.trend-up,
+.customer-cell,
+.invoice-reference,
+.production-empty-state,
+.quality-empty-state,
+.materials-empty-state {
+    color: var(--istilo-navy);
+}
+
+/* Retired blanket palette rules. They overrode every component, including nav
+   children and buttons, which caused the color mismatches across departments. */
+@media not all {
+:root {
+    --istilo-white: #FFFFFF;
+    --istilo-navy: #1E3A5F;
+    --istilo-orange: #F28C28;
+    --ink: #1E3A5F;
+    --muted: #1E3A5F;
+    --paper: #FFFFFF;
+    --page: #FFFFFF;
+    --line: #1E3A5F;
+    --accent: #F28C28;
+    --accent-dark: #F28C28;
+    --pink: #F28C28;
+    --pink-dark: #F28C28;
+    --cream: #FFFFFF;
+    --bs-primary: #1E3A5F;
+    --bs-secondary: #1E3A5F;
+    --bs-success: #1E3A5F;
+    --bs-info: #1E3A5F;
+    --bs-warning: #F28C28;
+    --bs-danger: #F28C28;
+    --bs-light: #FFFFFF;
+    --bs-dark: #1E3A5F;
+    --bs-body-bg: #FFFFFF;
+    --bs-body-color: #1E3A5F;
+    --bs-border-color: #1E3A5F;
+    --bs-emphasis-color: #1E3A5F;
+    --bs-link-color: #1E3A5F;
+    --bs-link-hover-color: #F28C28;
+}
+
+html,
+body {
+    background: #FFFFFF !important;
+    color: #1E3A5F !important;
+}
+
+body * {
+    border-color: #1E3A5F !important;
+    color: #1E3A5F;
+}
+
+body *:not(img):not(svg):not(path) {
+    background-color: #FFFFFF;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body strong,
+body b,
+body label,
+body th {
+    color: #1E3A5F !important;
+}
+
+body a,
+body a:hover,
+body a:focus {
+    color: #1E3A5F;
+}
+
+body a:hover,
+body .active,
+body .selected,
+body .current {
+    color: #F28C28 !important;
+}
+
+body button,
+body .btn,
+body input[type="submit"],
+body input[type="button"],
+body .add-product-button,
+body .send-button,
+body .send-back-button,
+body .reply-button,
+body .materials-add-button,
+body .materials-action-button,
+body .materials-update-button,
+body .materials-use-button,
+body .materials-delete-button,
+body .materials-modal-use-button,
+body .btn-accept,
+body .btn-send {
+    background: #F28C28 !important;
+    border-color: #F28C28 !important;
+    color: #FFFFFF !important;
+}
+
+body button:hover,
+body .btn:hover,
+body input[type="submit"]:hover,
+body input[type="button"]:hover,
+body .add-product-button:hover,
+body .send-button:hover,
+body .send-back-button:hover,
+body .reply-button:hover,
+body .materials-add-button:hover,
+body .materials-action-button:hover,
+body .materials-update-button:hover,
+body .materials-use-button:hover,
+body .materials-delete-button:hover,
+body .materials-modal-use-button:hover,
+body .btn-accept:hover,
+body .btn-send:hover {
+    background: #1E3A5F !important;
+    border-color: #1E3A5F !important;
+    color: #FFFFFF !important;
+}
+
+body input,
+body select,
+body textarea,
+body .form-control,
+body .form-select {
+    background: #FFFFFF !important;
+    border-color: #1E3A5F !important;
+    color: #1E3A5F !important;
+}
+
+body input::placeholder,
+body textarea::placeholder {
+    color: #1E3A5F !important;
+}
+
+body input:focus,
+body select:focus,
+body textarea:focus,
+body .form-control:focus,
+body .form-select:focus {
+    border-color: #F28C28 !important;
+    box-shadow: 0 0 0 3px #F28C28 !important;
+}
+
+/* Navy is reserved for navigation, headers, and high-priority surfaces. */
+body .sidebar,
+body .production-sidebar,
+body .quality-sidebar,
+body .studio-sidebar,
+body .welcome-panel,
+body .signup-welcome,
+body .navbar,
+body nav,
+body header.navbar,
+body .brand-mark,
+body .brand-stamp,
+body .quality-brand,
+body .studio-brand {
+    background: #1E3A5F !important;
+    color: #FFFFFF !important;
+}
+
+body .sidebar *,
+body .production-sidebar *,
+body .quality-sidebar *,
+body .studio-sidebar *,
+body .welcome-panel *,
+body .signup-welcome *,
+body .navbar *,
+body nav *,
+body header.navbar *,
+body .brand-mark *,
+body .brand-stamp *,
+body .quality-brand *,
+body .studio-brand * {
+    color: #FFFFFF !important;
+}
+
+body .sidebar .active,
+body .production-sidebar .active,
+body .quality-sidebar .current,
+body .studio-sidebar .selected,
+body .nav-item.active,
+body .side-link.active,
+body .quality-nav-link.current,
+body .studio-nav-link.selected {
+    background: #F28C28 !important;
+    color: #FFFFFF !important;
+}
+
+body .card,
+body .panel,
+body .page-panel,
+body .page-stat,
+body .card-surface,
+body .materials-panel,
+body .invoice-panel,
+body .work-action-panel,
+body .quality-layout > *,
+body .production-content > *,
+body table,
+body .modal-content {
+    background: #FFFFFF !important;
+    color: #1E3A5F !important;
+}
+
+body .badge,
+body .pill,
+body .status-pill,
+body .status-packing,
+body .status-shipped,
+body .status-new,
+body .status-in-stock,
+body .status-low,
+body .status-delivered,
+body .finished-badge,
+body .queue-count,
+body .jobs-count,
+body .task-count {
+    background: #F28C28 !important;
+    color: #FFFFFF !important;
+}
+
+body .stat-card,
+body .quality-stat,
+body .stat-peach,
+body .stat-lilac,
+body .stat-sage,
+body .stat-cream,
+body .stat-blue,
+body .stat-green,
+body .materials-empty-state,
+body .production-empty-state,
+body .quality-empty-state,
+body .sidebar-note,
+body .dashboard-note,
+body .finished-footer {
+    background: #FFFFFF !important;
+    color: #1E3A5F !important;
+}
+
+body .text-muted,
+body small,
+body .muted,
+body .page-subtitle,
+body .header-subtitle,
+body .welcome-subtitle,
+body .form-text,
+body .form-hint,
+body .form-footnote {
+    color: #1E3A5F !important;
+}
+
+body .alert-success,
+body .alert-info,
+body .alert-warning,
+body .alert-danger {
+    background: #F28C28 !important;
+    border-color: #F28C28 !important;
+    color: #FFFFFF !important;
+}
+
+body .progress-bar,
+body .form-check-input:checked,
+body input[type="checkbox"]:checked,
+body input[type="radio"]:checked {
+    background-color: #F28C28 !important;
+    border-color: #F28C28 !important;
+}
+
+body ::selection {
+    background: #F28C28;
+    color: #FFFFFF;
+}
+
+/* Keep navigation surfaces consistently navy while retaining orange actions. */
+body .sidebar *,
+body .production-sidebar *,
+body .quality-sidebar *,
+body .studio-sidebar *,
+body .welcome-panel *,
+body .signup-welcome *,
+body .navbar *,
+body nav * {
+    background-color: #1E3A5F !important;
+    color: #FFFFFF !important;
+}
+
+body .sidebar .active,
+body .production-sidebar .active,
+body .quality-sidebar .current,
+body .studio-sidebar .selected,
+body .sidebar button,
+body .production-sidebar button,
+body .quality-sidebar button,
+body .studio-sidebar button {
+    background-color: #F28C28 !important;
+    color: #FFFFFF !important;
+}
+
+/* Remove legacy gradients/shadows so no hidden fourth color survives. */
+body * {
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body svg,
+body svg * {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+}
+
+/* Consistent system palette, applied by component role rather than globally. */
+:root {
+    --istilo-navy: #1E3A5F;
+    --istilo-canvas: #FFFFFF;
+    --istilo-white: #FFFFFF;
+    --istilo-orange: #F28C28;
+    --istilo-orange-dark: #D97712;
+    --istilo-slate: rgba(30, 58, 95, 0.72);
+    --istilo-light-blue: rgba(30, 58, 95, 0.07);
+    --istilo-border: rgba(30, 58, 95, 0.18);
+    --istilo-danger: #F28C28;
+    --istilo-success: #1E3A5F;
+    --ink: #1E3A5F;
+    --muted: rgba(30, 58, 95, 0.72);
+    --paper: #FFFFFF;
+    --page: #FFFFFF;
+    --line: rgba(30, 58, 95, 0.18);
+    --accent: #F28C28;
+    --accent-dark: #D97712;
+    --pink: #F28C28;
+    --pink-dark: #D97712;
+    --cream: #FFFFFF;
+    --bs-primary: #1E3A5F;
+    --bs-primary-rgb: 30, 58, 95;
+    --bs-secondary: #1E3A5F;
+    --bs-secondary-rgb: 30, 58, 95;
+    --bs-success: #1E3A5F;
+    --bs-success-rgb: 30, 58, 95;
+    --bs-info: #1E3A5F;
+    --bs-info-rgb: 30, 58, 95;
+    --bs-warning: #F28C28;
+    --bs-warning-rgb: 242, 140, 40;
+    --bs-danger: #F28C28;
+    --bs-danger-rgb: 242, 140, 40;
+    --bs-light: #FFFFFF;
+    --bs-light-rgb: 255, 255, 255;
+    --bs-dark: #1E3A5F;
+    --bs-dark-rgb: 30, 58, 95;
+    --bs-body-bg: #FFFFFF;
+    --bs-body-color: #1E3A5F;
+    --bs-border-color: rgba(30, 58, 95, 0.18);
+    --bs-emphasis-color: #1E3A5F;
+    --bs-link-color: #1E3A5F;
+    --bs-link-hover-color: #D97712;
+}
+
+body {
+    color: var(--istilo-navy);
+    background: var(--istilo-white);
+}
+
+.admin-app,
+.dashboard-layout,
+.main-content,
+.page-container,
+.production-main,
+.studio-main {
+    color: var(--istilo-navy);
+    background-color: var(--istilo-white);
+}
+
+/* Department navigation and the admin top bar share the same navy surface. */
+.sidebar,
+.production-sidebar,
+.quality-sidebar,
+.studio-sidebar,
+.admin-app > .topbar {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-navy);
+    color: var(--istilo-white);
+}
+
+.sidebar a,
+.sidebar p,
+.sidebar strong,
+.sidebar small,
+.production-sidebar a,
+.production-sidebar p,
+.production-sidebar strong,
+.production-sidebar small,
+.quality-sidebar a,
+.quality-sidebar p,
+.quality-sidebar strong,
+.quality-sidebar small,
+.studio-sidebar a,
+.studio-sidebar p,
+.studio-sidebar strong,
+.studio-sidebar small,
+.admin-app > .topbar,
+.admin-app > .topbar a,
+.admin-app > .topbar span {
+    color: var(--istilo-white);
+}
+
+.sidebar .side-link,
+.production-sidebar .nav-item,
+.quality-sidebar .quality-nav-link,
+.studio-sidebar .studio-nav-link {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.sidebar .side-link:hover,
+.production-sidebar .nav-item:hover,
+.quality-sidebar .quality-nav-link:hover,
+.studio-sidebar .studio-nav-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--istilo-white);
+}
+
+.sidebar .side-link.active,
+.production-sidebar .nav-item.active,
+.quality-sidebar .quality-nav-link.active,
+.quality-sidebar .quality-nav-link.current,
+.studio-sidebar .studio-nav-link.selected,
+.studio-sidebar .studio-nav-link.active {
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.sidebar .owner-profile,
+.sidebar .sidebar-note,
+.production-sidebar .production-profile,
+.production-sidebar .sidebar-note,
+.quality-sidebar .quality-profile,
+.quality-sidebar .quality-reminder,
+.studio-sidebar .studio-profile {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--istilo-white);
+}
+
+/* Content surfaces remain white with restrained navy outlines. */
+.panel,
+.stat-card,
+.page-stat,
+.card,
+.card-header,
+.card-footer,
+.panel-heading,
+.page-panel,
+.orders-panel,
+.sales-panel,
+.quick-panel,
+.materials-panel,
+.production-panel,
+.quality-panel,
+.invoice-detail-card,
+.invoice-card,
+.dashboard-work-panel,
+.dashboard-panel,
+.finished-panel,
+.work-modal,
+.materials-modal,
+.completed-project-dialog,
+.modal-content,
+.login-card,
+.form-panel {
+    border-color: var(--istilo-border);
+    background-color: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.table,
+.orders-table,
+.data-table,
+.production-table,
+.quality-table,
+.history-table,
+.materials-table,
+.to-ship-table {
+    --bs-table-bg: var(--istilo-white);
+    --bs-table-color: var(--istilo-navy);
+    --bs-table-border-color: var(--istilo-border);
+    color: var(--istilo-navy);
+}
+
+.table thead th,
+.orders-table thead th,
+.data-table thead th,
+.production-table thead th,
+.quality-table thead th,
+.history-table th,
+.materials-table th,
+.to-ship-table thead th {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.table tbody td,
+.orders-table tbody td,
+.data-table tbody td,
+.production-table tbody td,
+.quality-table tbody td,
+.history-table td,
+.materials-table td,
+.to-ship-table tbody td {
+    border-color: var(--istilo-border);
+    color: var(--istilo-navy);
+}
+
+.btn-primary,
+.btn-success,
+.btn-danger,
+.add-product-button,
+.materials-add-button,
+.btn-send,
+.production-primary-button,
+.invoice-primary-button,
+.completed-project-button,
+.quality-send-button,
+.send-button,
+.send-back-button,
+.materials-modal-use-button,
+.btn-accept,
+.btn-send {
+    border-color: var(--istilo-orange);
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-danger:hover,
+.add-product-button:hover,
+.materials-add-button:hover,
+.btn-send:hover,
+.production-primary-button:hover,
+.invoice-primary-button:hover,
+.completed-project-button:hover,
+.quality-send-button:hover,
+.send-button:hover,
+.send-back-button:hover,
+.materials-modal-use-button:hover,
+.btn-accept:hover {
+    border-color: var(--istilo-orange-dark);
+    background: var(--istilo-orange-dark);
+    color: var(--istilo-white);
+}
+
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-secondary,
+.materials-action-button,
+.period-button,
+.icon-button,
+.completed-project-dismiss,
+.work-action-button,
+.view-all-link,
+.all-tasks-link {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+.btn-outline-secondary:hover,
+.materials-action-button:hover,
+.period-button:hover,
+.icon-button:hover,
+.completed-project-dismiss:hover,
+.work-action-button:hover {
+    border-color: var(--istilo-navy);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.form-control,
+.form-select,
+.input-group-text,
+.search-input {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+    color: var(--istilo-navy);
+}
+
+.form-control::placeholder,
+.search-input::placeholder {
+    color: rgba(30, 58, 95, 0.56);
+}
+
+.form-control:focus,
+.form-select:focus,
+.search-input:focus,
+.form-check-input:focus,
+.btn:focus-visible {
+    border-color: var(--istilo-orange);
+    box-shadow: 0 0 0 0.2rem rgba(242, 140, 40, 0.2);
+}
+
+.form-check-input:checked,
+.progress-bar {
+    border-color: var(--istilo-orange);
+    background-color: var(--istilo-orange);
+}
+
+.alert-warning,
+.alert-danger,
+.badge.text-bg-warning,
+.badge.bg-warning,
+.badge.text-bg-danger,
+.badge.bg-danger,
+.status-low,
+.status-packing,
+.status-waiting,
+.pill-new,
+.status-pending,
+.status-error,
+.status-failed,
+.needs-fix {
+    border-color: var(--istilo-orange);
+    background: rgba(242, 140, 40, 0.14);
+    color: var(--istilo-navy);
+}
+
+.alert-success,
+.alert-info,
+.alert-primary,
+.badge.text-bg-success,
+.badge.bg-success,
+.badge.text-bg-primary,
+.badge.bg-primary,
+.status-in-stock,
+.status-shipped,
+.status-new,
+.status-review,
+.status-layout,
+.status-complete,
+.status-progress,
+.status-badge,
+.finished-badge,
+.queue-count,
+.jobs-count,
+.task-count {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.side-link.active,
+.nav-item.active,
+.quality-nav-link.active,
+.quality-nav-link.current,
+.studio-nav-link.selected,
+.studio-nav-link.active {
+    background: var(--istilo-orange);
+    color: var(--istilo-white);
+}
+
+.welcome-panel {
+    background: var(--istilo-navy);
+    color: var(--istilo-white);
+}
+
+.login-page,
+.signup-page {
+    background: var(--istilo-canvas);
+}
+
+.login-page .form-panel,
+.signup-page .signup-form {
+    background: var(--istilo-white);
+}
+
+.stat-card-peach,
+.stat-card-lilac,
+.stat-card-sage,
+.stat-card-yellow,
+.stat-peach,
+.stat-lilac,
+.stat-sage,
+.stat-cream,
+.stat-blue,
+.stat-green,
+.sidebar-note,
+.dashboard-note,
+.production-note,
+.quality-reminder,
+.task-count,
+.task-check-done,
+.avatar-pink,
+.avatar-blue,
+.avatar-yellow,
+.avatar-green,
+.avatar-peach,
+.swatch-cream,
+.swatch-blue,
+.swatch-green,
+.swatch-lilac,
+.swatch-peach,
+.swatch-yellow {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+
+.text-muted,
+.text-secondary,
+.text-body-secondary,
+.page-subtitle,
+.header-subtitle,
+.form-text,
+.form-hint,
+.form-footnote,
+.dashboard-footer,
+.today-label,
+.date-label,
+.section-kicker,
+.table th,
+.table td {
+    color: var(--istilo-slate);
+}
+
+.text-warning,
+.text-danger,
+.text-success {
+    color: var(--istilo-navy) !important;
+}
+
+.btn:disabled,
+.btn.disabled,
+.materials-add-button:disabled,
+.materials-use-button:disabled {
+    border-color: var(--istilo-border);
+    background: var(--istilo-light-blue);
+    color: rgba(30, 58, 95, 0.56);
+    opacity: 1;
+}
+
+.dropdown-menu,
+.modal-content {
+    border-color: var(--istilo-border);
+    background: var(--istilo-white);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active {
+    background: var(--istilo-light-blue);
+    color: var(--istilo-navy);
+}
+

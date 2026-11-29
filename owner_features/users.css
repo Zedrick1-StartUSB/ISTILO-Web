@@ -127,6 +127,52 @@
 .avatar-lilac { background: #eee7f2; color: #806b8e; }
 .avatar-peach { background: #f5e5d9; color: #9a6d55; }
 
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.user-actions form {
+    margin: 0;
+}
+
+.user-actions .btn-update-user,
+.user-actions .btn-delete-user {
+    min-width: 66px;
+    border: 1px solid var(--istilo-navy, #1E3A5F);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-actions .btn-update-user {
+    background: var(--istilo-navy, #1E3A5F);
+    color: var(--istilo-white, #FFFFFF);
+}
+
+.user-actions .btn-delete-user {
+    border-color: var(--istilo-orange, #F28C28);
+    background: var(--istilo-orange, #F28C28);
+    color: var(--istilo-white, #FFFFFF);
+}
+
+.user-actions .btn-update-user:hover,
+.user-actions .btn-delete-user:hover {
+    filter: brightness(0.92);
+}
+
+.user-actions .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.optional-label {
+    color: var(--istilo-slate, #64748B);
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
 @media (max-width: 900px) {
     .page-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));

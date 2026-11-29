@@ -8,10 +8,11 @@ require "../../auth.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6eee5">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Login | little label</title>
     <link rel="stylesheet" href="../../bootstrap_template/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/login.css?v=2">
+    <link rel="stylesheet" href="../../shared_theme.css?v=6">
 </head>
 <body>
     <main class="login-page">
@@ -20,17 +21,21 @@ require "../../auth.php";
                 <section class="col-lg-6 welcome-panel" aria-labelledby="welcome-title">
                     <div class="welcome-copy">
                         <p class="eyebrow">YOUR NEW FAVOURITE CORNER</p>
-                        <h1 id="welcome-title">Good clothes.<br><span>Good moods.</span></h1>
+                        <div class="welcome-headline-row">
+                            <h1 id="welcome-title">Good clothes.<br><span>Good moods.</span></h1>
+                            <aside class="fashion-note-card" aria-label="Fashion note">
+                                <small>YOUR STYLE</small>
+                                <strong>Wear what feels like you.</strong>
+                            </aside>
+                        </div>
                         <p class="welcome-description">A little bit of everything you love to wear. Come on in!</p>
                     </div>
 
                     <div class="outfit-art" aria-hidden="true">
                         <div class="product-card product-card-back">
-                            <span class="product-emoji">🧢</span>
                             <span class="product-name">weekend cap</span>
                         </div>
                         <div class="product-card product-card-front">
-                            <span class="product-emoji">👕</span>
                             <span class="product-name">the everyday tee</span>
                         </div>
                     </div>
@@ -52,10 +57,9 @@ require "../../auth.php";
                                 <label for="password" class="form-label">Password</label>
                                 <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" >
                             </div><br>
-                            <button class="btn login-button w-100" type="submit" name="login">Log in <span aria-hidden="true">→</span></button>
+                            <button class="btn login-button w-100" type="submit" name="login">Log in</button>
                         </form>
 
-                        <p class="signup-prompt">New around here? <a class="text-link signup-link" href="signup.php">Create an account</a></p>
                     </div>
                 </section>
             </div>

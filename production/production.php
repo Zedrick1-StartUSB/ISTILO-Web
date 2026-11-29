@@ -25,10 +25,11 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Production Desk</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="production.css?v=2">
+    <link rel="stylesheet" href="../shared_theme.css?v=6">
 </head>
 <body>
     <div class="production-app">
@@ -40,7 +41,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
             <p class="side-label">WORKSPACE</p>
             <nav class="production-nav" aria-label="Production workspace">
                 <a class="nav-item active" href="#incoming" aria-current="page">Job Orders</a>
-                <a class="nav-item" href="attendance.php"><span>◷</span> Attendance</a>
+                <a class="nav-item" href="attendance.php">Attendance</a>
             </nav>
             <form class="production-logout" method="POST">
                 <button class="btn btn-danger" name="logout" type="submit">Logout</button>

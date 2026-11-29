@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
-
 :root {
-    --ink: #302c28;
-    --muted: #89827a;
-    --paper: #fffefa;
-    --page: #f8f5ef;
-    --line: #eee9e1;
-    --pink: #c77971;
+    --ink: #223047;
+    --muted: #6f8095;
+    --paper: #ffffff;
+    --page: #f5f7fa;
+    --line: #dfe6ee;
+    --pink: #2c7a78;
 }
 
 * {
@@ -39,7 +37,7 @@ a {
     width: 235px;
     flex-direction: column;
     padding: 27px 19px 16px;
-    border-right: 1px solid #eeeae3;
+    border-right: 1px solid var(--line);
     background: var(--paper);
 }
 
@@ -50,9 +48,9 @@ a {
     width: 100%;
     margin: 0 0 32px;
     padding: 10px 9px;
-    border: 1px solid #eee6de;
+    border: 1px solid #dce9e8;
     border-radius: 11px;
-    background: linear-gradient(135deg, #f8eee8, #f7f6f0);
+    background: linear-gradient(135deg, #eaf5f3, #f5f1e9);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -64,10 +62,10 @@ a {
     height: 35px;
     flex: 0 0 35px;
     place-items: center;
-    border: 1px solid #a96059;
+    border: 1px solid #246664;
     border-radius: 50%;
-    background: #a96059;
-    color: #fffefa;
+    background: #246664;
+    color: #ffffff;
     font-family: "DM Serif Display", Georgia, serif;
     font-size: 19px;
 }

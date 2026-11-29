@@ -15,10 +15,11 @@ require "admin_backend.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Admin Panel | Istilo@Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="admin_panel.css">
+    <link rel="stylesheet" href="../shared_theme.css?v=10">
     <script src="admin_panel.js" defer></script>
 </head>
 <body>

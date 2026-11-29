@@ -25,10 +25,11 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Quality Assurance | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="../production/production.css?v=2">
+    <link rel="stylesheet" href="../shared_theme.css?v=6">
 </head>
 <body>
     <div class="production-app">

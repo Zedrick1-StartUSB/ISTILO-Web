@@ -326,10 +326,11 @@ if ($attendance_error === "") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Attendance | Production Desk</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="production.css?v=2">
+    <link rel="stylesheet" href="../shared_theme.css?v=6">
 </head>
 <body>
     <div class="production-app">
@@ -341,7 +342,7 @@ if ($attendance_error === "") {
             <p class="side-label">WORKSPACE</p>
             <nav class="production-nav" aria-label="Production workspace">
                 <a class="nav-item" href="production.php">Job Orders</a>
-                <a class="nav-item active" href="attendance.php" aria-current="page"><span>◷</span> Attendance</a>
+                <a class="nav-item active" href="attendance.php" aria-current="page">Attendance</a>
             </nav>
             <form class="production-logout" method="POST">
                 <button class="btn btn-danger" name="logout" type="submit">Logout</button>

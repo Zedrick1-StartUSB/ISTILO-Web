@@ -34,10 +34,12 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Dashboard | little label</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="../shared_theme.css?v=6">
+    <link rel="stylesheet" href="owner_theme.css?v=2">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -47,7 +49,7 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
             <header class="topbar">
                 <div>
                     <p class="today-label"><?= htmlspecialchars(strtoupper(date("l, F j, Y")), ENT_QUOTES, "UTF-8") ?></p>
-                    <h1>Hey, <?= htmlspecialchars($owner_first_name, ENT_QUOTES, "UTF-8") ?> <span aria-hidden="true">☀</span></h1>
+                    <h1>Hey, <?= htmlspecialchars($owner_first_name, ENT_QUOTES, "UTF-8") ?></h1>
                     <p class="page-subtitle">Current business totals from your invoices and work queues.</p>
                 </div>
             </header>
@@ -58,28 +60,26 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
 
             <section class="stats-grid" aria-label="Shop overview">
                 <article class="stat-card stat-card-peach">
-                    <div class="stat-heading"><span>Total materials</span><span class="stat-icon">▧</span></div>
+                    <div class="stat-heading"><span>Total materials</span></div>
                     <p class="stat-value"><?= (int) $owner_material_metrics["material_count"] ?></p>
                     <p class="stat-foot"><span>Material types in inventory</span></p>
                     <div class="stat-decoration decoration-circle"></div>
                 </article>
                 <article class="stat-card stat-card-lilac">
-                    <div class="stat-heading"><span>Job orders</span><span class="stat-icon">▤</span></div>
+                    <div class="stat-heading"><span>Job orders</span></div>
                     <p class="stat-value"><?= count($owner_invoice_table_rows) ?></p>
                     <p class="stat-foot"><span>Records in the invoices table</span></p>
-                    <div class="stat-decoration decoration-star">✳</div>
                 </article>
                 <article class="stat-card stat-card-sage">
-                    <div class="stat-heading"><span>Completed Projects</span><span class="stat-icon">♧</span></div>
+                    <div class="stat-heading"><span>Completed Projects</span></div>
                     <p class="stat-value"><?= $owner_completed_project_count ?></p>
                     <p class="stat-foot"><span class="stat-neutral">Passed quality inspection</span></p>
                     <div class="stat-decoration decoration-ring"></div>
                 </article>
                 <article class="stat-card stat-card-yellow">
-                    <div class="stat-heading"><span>Total employees</span><span class="stat-icon">♡</span></div>
+                    <div class="stat-heading"><span>Total employees</span></div>
                     <p class="stat-value"><?= (int) $owner_user_metrics["team_members"] ?></p>
                     <p class="stat-foot"><span>Registered user accounts</span></p>
-                    <div class="stat-decoration decoration-heart">♡</div>
                 </article>
             </section>
 
@@ -90,7 +90,7 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                             <h2>Current invoices</h2>
                             <p>Invoice details recorded in the system.</p>
                         </div>
-                        <a class="view-all-link" href="orders.php">View all orders <span aria-hidden="true">→</span></a>
+                        <a class="view-all-link" href="orders.php">View all orders</a>
                     </div>
                     <div class="table-responsive">
                         <table class="table orders-table align-middle mb-0">

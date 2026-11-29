@@ -142,3 +142,112 @@
         padding: 45px 27px 65px;
     }
 }
+
+@media (min-width: 992px) {
+    .signup-page {
+        min-height: 100vh;
+        padding: clamp(20px, 4vh, 40px) 0;
+    }
+
+    .signup-card {
+        width: min(100% - 64px, 900px);
+        min-height: 0;
+        border: 0;
+        border-radius: 14px;
+        background: #FFFFFF;
+        box-shadow: none;
+    }
+
+    .signup-welcome,
+    .signup-form {
+        padding-right: 36px;
+        padding-left: 36px;
+    }
+
+    .signup-welcome {
+        min-height: 580px;
+    }
+
+    .signup-form {
+        min-height: 580px;
+    }
+
+    .signup-welcome .welcome-copy {
+        margin-top: 30px;
+    }
+
+    .signup-art {
+        min-height: 185px;
+    }
+
+    .signup-form {
+        padding-top: 34px;
+        padding-bottom: 34px;
+    }
+
+    .signup-form .form-content h2 {
+        font-size: 33px;
+    }
+
+    .terms-option {
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+    .signup-form .existing-account {
+        margin-top: 12px;
+    }
+
+    .signup-form .copyright {
+        bottom: 12px;
+    }
+
+    .signup-card {
+        min-height: 0;
+    }
+}
+
+.signup-page {
+    background-color: #F8F7F3 !important;
+}
+
+/* Keep the full registration form and its actions inside the visible card. */
+.signup-page .signup-card {
+    height: auto;
+    overflow: visible;
+}
+
+.signup-page .signup-form {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.signup-page .signup-form .form-content {
+    margin: auto;
+}
+
+.signup-page .signup-form .form-intro {
+    margin-bottom: 12px;
+}
+
+.signup-page .signup-form form > div {
+    margin-bottom: 8px !important;
+}
+
+.signup-page .signup-form .form-control {
+    min-height: 38px;
+}
+
+.signup-page .signup-button,
+.signup-page .existing-account {
+    display: block;
+    visibility: visible;
+    position: relative;
+    z-index: 1;
+}
+
+.signup-page .existing-account {
+    margin-bottom: 0;
+}

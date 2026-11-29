@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
-
 :root {
-    --ink: #292521;
-    --muted: #817970;
-    --pink: #eaa5a0;
-    --pink-dark: #bd6966;
-    --cream: #f6eee5;
-    --paper: #fffdfa;
+    --ink: #1E3A5F;
+    --muted: #64748B;
+    --pink: #F28C28;
+    --pink-dark: #1E3A5F;
+    --cream: #F8F7F3;
+    --paper: #FFFFFF;
 }
 
 * {
@@ -35,9 +33,9 @@ body {
     min-height: 650px;
     margin: 0 auto;
     background: var(--paper);
-    border: 1px solid rgba(65, 47, 36, 0.08);
+    border: 1px solid #DCE6F0;
     border-radius: 22px;
-    box-shadow: 0 18px 55px rgba(89, 63, 47, 0.1);
+    box-shadow: 0 18px 55px #1E3A5F1a;
 }
 
 .welcome-panel {
@@ -47,7 +45,7 @@ body {
     flex-direction: column;
     overflow: hidden;
     padding: 38px 44px 25px;
-    background: #f1d8ce;
+    background: #E8F0F8;
 }
 
 .brand {
@@ -82,7 +80,7 @@ body {
 .eyebrow,
 .form-kicker {
     margin: 0 0 13px;
-    color: #825b51;
+    color: #64748B;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.7px;
@@ -101,10 +99,44 @@ body {
     font-style: italic;
 }
 
+.welcome-headline-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.welcome-headline-row h1 {
+    flex: 1 1 auto;
+}
+
+.fashion-note-card {
+    display: grid;
+    flex: 0 0 112px;
+    gap: 7px;
+    margin: 0 0 4px;
+    padding: 12px 11px;
+    border-left: 3px solid var(--pink);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.fashion-note-card small {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.fashion-note-card strong {
+    color: #FFFFFF;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
 .welcome-description {
     max-width: 290px;
     margin: 17px 0 0;
-    color: #66574f;
+    color: #64748B;
     font-size: 14px;
     line-height: 1.7;
 }
@@ -123,7 +155,7 @@ body {
     position: absolute;
     width: 190px;
     height: 190px;
-    border: 1px dashed rgba(131, 88, 75, 0.3);
+    border: 1px dashed #1E3A5F4d;
     border-radius: 50%;
 }
 
@@ -132,7 +164,7 @@ body {
     inset: 14px;
     content: "";
     border-radius: 50%;
-    background: #e9b9a7;
+    background: #E8F0F8;
 }
 
 .product-card {
@@ -144,15 +176,15 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(55, 39, 32, 0.1);
+    border: 1px solid #DCE6F0;
     border-radius: 8px;
-    background: #fffaf4;
-    box-shadow: 0 9px 22px rgba(92, 59, 45, 0.12);
+    background: #FFFFFF;
+    box-shadow: 0 9px 22px #1E3A5F1f;
 }
 
 .product-card-back {
     transform: translate(-66px, -7px) rotate(-11deg);
-    background: #e8eee1;
+    background: #E8F0F8;
 }
 
 .product-card-front {
@@ -166,7 +198,7 @@ body {
 
 .product-name {
     margin-top: 16px;
-    color: #6d625a;
+    color: #64748B;
     font-size: 10px;
     font-weight: 600;
 }
@@ -174,7 +206,7 @@ body {
 .sparkle {
     position: absolute;
     z-index: 2;
-    color: #9c6558;
+    color: #F28C28;
 }
 
 .sparkle-one {
@@ -193,7 +225,7 @@ body {
     position: absolute;
     right: 6%;
     bottom: 11px;
-    color: #825b51;
+    color: #64748B;
     font-family: "DM Serif Display", Georgia, serif;
     font-size: 15px;
     font-style: italic;
@@ -202,7 +234,7 @@ body {
 
 .welcome-footer {
     margin: 18px 0 0;
-    color: #705e55;
+    color: #64748B;
     font-size: 11px;
 }
 
@@ -252,19 +284,19 @@ body {
 .form-control {
     min-height: 47px;
     padding: 12px 14px;
-    border-color: #e6dfd8;
+    border-color: #DCE6F0;
     border-radius: 7px;
     background: #fff;
     font-size: 13px;
 }
 
 .form-control::placeholder {
-    color: #b1aaa3;
+    color: #94A3B8;
 }
 
 .form-control:focus {
     border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(234, 165, 160, 0.2);
+    box-shadow: 0 0 0 3px #F28C2833;
 }
 
 .form-options {
@@ -287,7 +319,7 @@ body {
     width: 14px;
     height: 14px;
     margin: 0;
-    border-color: #c9bdb3;
+    border-color: #DCE6F0;
 }
 
 .remember-option .form-check-input:checked {
@@ -302,7 +334,7 @@ body {
 }
 
 .text-link:hover {
-    color: #96524f;
+    color: #D97712;
     text-decoration: underline;
 }
 
@@ -310,7 +342,7 @@ body {
     min-height: 47px;
     border: 0;
     border-radius: 7px;
-    background: var(--pink-dark);
+    background: #1E3A5F;
     color: #fff;
     font-size: 13px;
     font-weight: 700;
@@ -323,14 +355,14 @@ body {
 }
 
 .login-button:hover {
-    background: #a95855;
+    background: #D97712;
     color: #fff;
     transform: translateY(-1px);
 }
 
 .signup-prompt,
 .guest-note {
-    color: #827a73;
+    color: #64748B;
     font-size: 15px;
     text-align: center;
 }
@@ -348,7 +380,7 @@ body {
     align-items: center;
     gap: 13px;
     margin: 22px 0;
-    color: #a69c93;
+    color: #94A3B8;
     font-size: 10px;
 }
 
@@ -357,7 +389,7 @@ body {
     height: 1px;
     flex: 1;
     content: "";
-    background: #eee8e2;
+    background: #DCE6F0;
 }
 
 .guest-note {
@@ -374,7 +406,7 @@ body {
     bottom: 17px;
     left: 20px;
     margin: 0;
-    color: #a59c94;
+    color: #94A3B8;
     font-size: 9px;
     text-align: center;
 }
@@ -400,6 +432,11 @@ body {
         min-height: 570px;
         padding: 54px 40px;
     }
+}
+
+/* Color the space around the login card, not the form panel. */
+.login-page {
+    background-color: #F8F7F3 !important;
 }
 
 @media (max-width: 575.98px) {
@@ -466,3 +503,151 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+
+@media (min-width: 992px) {
+    .login-page {
+        min-height: 100vh;
+        padding: clamp(24px, 5vh, 56px) 0;
+    }
+
+    .login-card {
+        width: min(100% - 64px, 840px);
+        height: min(560px, calc(100vh - 80px));
+        min-height: 0;
+        border: 0;
+        border-radius: 14px;
+        background: #FFFFFF;
+        box-shadow: none;
+    }
+
+    .welcome-panel,
+    .form-panel {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .welcome-panel {
+        padding: 26px 30px 18px;
+    }
+
+    .welcome-copy {
+        margin-top: 24px;
+    }
+
+    .welcome-copy h1 {
+        font-size: clamp(34px, 3.6vw, 44px);
+    }
+
+    .fashion-note-card {
+        flex-basis: 104px;
+        padding: 10px;
+    }
+
+    .outfit-art {
+        min-height: 160px;
+    }
+
+    .sun {
+        width: 140px;
+        height: 140px;
+    }
+
+    .product-card {
+        width: 108px;
+        height: 128px;
+    }
+
+    .form-panel {
+        padding: 28px clamp(24px, 3.5vw, 42px);
+    }
+
+    .form-content h2 {
+        font-size: 33px;
+    }
+
+    .form-intro {
+        margin-bottom: 18px;
+    }
+
+    .form-control,
+    .login-button {
+        min-height: 42px;
+    }
+
+    .form-options {
+        margin: 10px 0 18px;
+    }
+
+    .signup-prompt {
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .login-page:not(.signup-page) {
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    .login-page:not(.signup-page) .login-card {
+        height: auto;
+        min-height: 0;
+        width: min(100% - 40px, 560px);
+    }
+
+    .login-page:not(.signup-page) .welcome-panel {
+        height: auto;
+        min-height: 0;
+        padding: 20px 24px 12px;
+    }
+
+    .login-page:not(.signup-page) .welcome-copy {
+        margin-top: 12px;
+    }
+
+    .login-page:not(.signup-page) .welcome-copy h1 {
+        font-size: 34px;
+    }
+
+    .login-page:not(.signup-page) .welcome-description {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .login-page:not(.signup-page) .outfit-art {
+        min-height: 80px;
+        margin-top: 4px;
+    }
+
+    .login-page:not(.signup-page) .product-card {
+        width: 96px;
+        height: 104px;
+    }
+
+    .login-page:not(.signup-page) .product-name {
+        margin-top: 8px;
+    }
+
+    .login-page:not(.signup-page) .form-panel {
+        height: auto;
+        min-height: 0;
+        padding: 24px 27px 28px;
+    }
+
+    .login-page:not(.signup-page) .form-intro {
+        margin-bottom: 16px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .welcome-headline-row {
+        display: block;
+    }
+
+    .fashion-note-card {
+        width: fit-content;
+        max-width: 190px;
+        margin-top: 13px;
+    }
+}
+

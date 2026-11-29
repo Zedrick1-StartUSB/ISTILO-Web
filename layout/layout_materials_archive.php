@@ -191,11 +191,12 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
+    <meta name="theme-color" content="#1E3A5F">
     <title>Archive | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="layout_artist.css?v=2">
     <link rel="stylesheet" href="layout_materials.css">
+    <link rel="stylesheet" href="../shared_theme.css?v=7">
 </head>
 <body>
     <div class="studio-shell">
@@ -207,9 +208,9 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 
             <p class="menu-label">WORKSPACE</p>
             <nav class="studio-nav" aria-label="Layout workspace">
-                <a class="studio-nav-link" href="layout_work.php"><span aria-hidden="true">⌂</span> Dashboard</a>
-                <a class="studio-nav-link" href="layout_materials.php"><span aria-hidden="true">◇</span> Materials</a>
-                <a class="studio-nav-link selected" href="layout_materials_archive.php" aria-current="page"><span aria-hidden="true">▤</span> Archive</a>
+                <a class="studio-nav-link" href="layout_work.php">Dashboard</a>
+                <a class="studio-nav-link" href="layout_materials.php">Materials</a>
+                <a class="studio-nav-link selected" href="layout_materials_archive.php" aria-current="page">Archive</a>
             </nav>
 
             <form class="studio-logout" method="POST">
@@ -242,7 +243,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         </div>
                         <form class="materials-search" method="get" role="search">
                             <label class="visually-hidden" for="archiveSearch">Search archived materials</label>
-                            <span aria-hidden="true">⌕</span>
                             <input id="archiveSearch" type="search" name="search" placeholder="Search archive..." value="<?= htmlspecialchars($archive_search, ENT_QUOTES, "UTF-8") ?>">
                             <?php if ($archive_search !== ""): ?>
                                 <a class="materials-clear-search" href="layout_materials_archive.php">Clear</a>
@@ -277,7 +277,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                         <?php foreach ($archived_materials as $row): ?>
                                             <tr>
                                                 <td>
-                                                    <span class="materials-name-mark" aria-hidden="true">✦</span>
                                                     <strong><?= htmlspecialchars((string) ($row["material"] ?? ""), ENT_QUOTES, "UTF-8") ?></strong>
                                                 </td>
                                                 <td><span class="materials-quantity"><?= htmlspecialchars((string) ($row["quantity"] ?? "0"), ENT_QUOTES, "UTF-8") ?></span></td>
@@ -295,7 +294,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                         <tr>
                                             <td colspan="3">
                                                 <div class="materials-empty-state">
-                                                    <span aria-hidden="true">▤</span>
                                                     <strong><?= $archive_search !== "" ? "No matching archived materials" : "Your archive is empty" ?></strong>
                                                     <p><?= $archive_search !== "" ? "Try another search term or clear the search." : "Materials you remove from inventory will appear here." ?></p>
                                                 </div>
