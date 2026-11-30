@@ -4,7 +4,7 @@ declare(strict_types=1);
 $isLocal = in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1'], true);
 $hostname = "loalhost";
 $username = "u778979584_istilo_sytem";
-$password = "lu/ptM^3";
+$password = "Iu/ptM^3";
 $dbname = "u778979584_istilo_sytem";
 
 if ($username === '' || $dbname === '') {
