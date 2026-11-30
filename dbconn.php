@@ -1,16 +1,11 @@
 <?php
 declare(strict_types=1);
 
-/*
- * Configure ISTILO_DB_HOST, ISTILO_DB_NAME, ISTILO_DB_USER and
- * ISTILO_DB_PASSWORD in the hosting control panel where possible.
- * The local fallback keeps the existing XAMPP setup working.
- */
 $isLocal = in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1'], true);
-$hostname = getenv('ISTILO_DB_HOST') ?: 'localhost';
-$username = getenv('ISTILO_DB_USER') ?: ($isLocal ? 'root' : '');
-$password = getenv('ISTILO_DB_PASSWORD') ?: '';
-$dbname = getenv('ISTILO_DB_NAME') ?: ($isLocal ? 'istilo_system' : '');
+$hostname = "loalhost";
+$username = "u778979584_istilo_sytem";
+$password = "lu/ptM^3";
+$dbname = "u778979584_istilo_sytem";
 
 if ($username === '' || $dbname === '') {
     error_log('ISTILO database configuration is missing. Set ISTILO_DB_HOST, ISTILO_DB_NAME, ISTILO_DB_USER and ISTILO_DB_PASSWORD.');
