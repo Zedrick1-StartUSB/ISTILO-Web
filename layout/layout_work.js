@@ -10,12 +10,8 @@ document.addEventListener("DOMContentLoaded", function () {
             var details = {
                 invoice: trigger.dataset.invoice || "",
                 customer: trigger.dataset.customer || "",
-                contact: trigger.dataset.contact || "",
-                address: trigger.dataset.address || "",
-                landmarks: trigger.dataset.landmarks || "",
                 service: trigger.dataset.service || "",
                 quantity: trigger.dataset.quantity || "",
-                price: trigger.dataset.price || "",
                 due: trigger.dataset.due || "",
                 notes: trigger.dataset.notes || ""
             };

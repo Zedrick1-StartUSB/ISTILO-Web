@@ -29,15 +29,14 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <meta name="theme-color" content="#1E3A5F">
     <title>Dashboard | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
-    <link rel="stylesheet" href="layout_artist.css?v=2">
-    <link rel="stylesheet" href="../shared_theme.css?v=7">
+    <link rel="stylesheet" href="layout_artist.css?v=5">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
 </head>
 <body>
     <div class="studio-shell work-page-shell">
         <aside class="studio-sidebar">
-            <a class="studio-brand" href="layout_work.php">
-                <span class="brand-mark">I</span>
-                <span>ISTILO<small>@ NASUGBU ENTERPRISES</small></span>
+            <a class="studio-brand logo-link" href="layout_work.php">
+                <img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
             </a>
 
             <p class="menu-label">WORKSPACE</p>
@@ -173,12 +172,8 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                                         data-bs-target="#viewWorkModal"
                                                         data-invoice="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
                                                         data-customer="<?= htmlspecialchars((string) ($row["customer_name"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
-                                                        data-contact="<?= htmlspecialchars((string) ($row["contact_number"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
-                                                        data-address="<?= htmlspecialchars((string) ($row["customer_address"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
-                                                        data-landmarks="<?= htmlspecialchars((string) ($row["landmarks"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
                                                         data-service="<?= htmlspecialchars((string) ($row["services"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
                                                         data-quantity="<?= htmlspecialchars((string) ($row["quantity"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
-                                                        data-price="<?= htmlspecialchars((string) ($row["price"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
                                                         data-due="<?= htmlspecialchars((string) ($row["completion_date"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
                                                         data-notes="<?= htmlspecialchars((string) ($row["notes"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
                                                         data-file="<?= htmlspecialchars($referenceFileUrl, ENT_QUOTES, "UTF-8") ?>"
@@ -219,16 +214,12 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                 </div>
                 <div class="modal-body">
                     <div class="work-detail-grid">
-                        <div><span>Invoice ID: </span><strong data-work-detail="invoice"></strong></div>
-                        <div><span>Customer Name: </span><strong data-work-detail="customer"></strong></div>
-                        <div><span>Contact: </span><strong data-work-detail="contact"></strong></div>
-                        <div><span>Service: </span><strong data-work-detail="service"></strong></div>
-                        <div><span>Quantity: </span><strong data-work-detail="quantity"></strong></div>
-                        <div><span>Total: </span><strong data-work-detail="price"></strong></div>
-                        <div><span>Due date: </span><strong data-work-detail="due"></strong></div>
-                        <div class="work-detail-wide"><span>Address: </span><strong data-work-detail="address"></strong></div>
-                        <div class="work-detail-wide"><span>Landmarks: </span><strong data-work-detail="landmarks"></strong></div>
-                        <div class="work-detail-wide"><span>Notes: </span><strong data-work-detail="notes"></strong></div>
+                        <div><span>Invoice ID</span><strong data-work-detail="invoice"></strong></div>
+                        <div><span>Customer</span><strong data-work-detail="customer"></strong></div>
+                        <div><span>Service</span><strong data-work-detail="service"></strong></div>
+                        <div><span>Quantity</span><strong data-work-detail="quantity"></strong></div>
+                        <div><span>Due date</span><strong data-work-detail="due"></strong></div>
+                        <div class="work-detail-wide"><span>Job notes</span><strong data-work-detail="notes"></strong></div>
                     </div>
                     <section class="work-reference-section" id="workReferenceSection" hidden>
                         <h4>Passing Receipt</h4>
@@ -280,6 +271,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     </div>
 
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
-    <script src="layout_work.js"></script>
+    <script src="layout_work.js?v=2"></script>
 </body>
 </html>

@@ -9,10 +9,10 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . ".." .
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1E3A5F">
-    <title>Login | little label</title>
+    <title>Login | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="../css/login.css?v=2">
-    <link rel="stylesheet" href="../../shared_theme.css?v=6">
+    <link rel="stylesheet" href="../../shared_theme.css?v=11">
 </head>
 <body>
     <main class="login-page">
@@ -43,6 +43,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . ".." .
 
                 <section class="col-lg-6 form-panel" aria-labelledby="login-title">
                     <div class="form-content">
+                        <img class="system-logo login-logo" src="../../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
                         <p class="form-kicker">HEY, WELCOME BACK!</p>
                         <h2 id="login-title">Log in</h2>
                         <p class="form-intro">Pick up right where your style left off.</p>

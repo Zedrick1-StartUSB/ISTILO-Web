@@ -423,46 +423,6 @@ a {
     color: #897454;
 }
 
-.stat-decoration {
-    position: absolute;
-    opacity: 0.25;
-}
-
-.decoration-circle {
-    right: -17px;
-    bottom: -34px;
-    width: 92px;
-    height: 92px;
-    border: 1px solid #ba796b;
-    border-radius: 50%;
-    box-shadow: 0 0 0 9px rgba(186, 121, 107, 0.12), 0 0 0 19px rgba(186, 121, 107, 0.1);
-}
-
-.decoration-star {
-    right: 8px;
-    bottom: -25px;
-    color: #796795;
-    font-size: 92px;
-    line-height: 1;
-}
-
-.decoration-ring {
-    right: 15px;
-    bottom: -45px;
-    width: 105px;
-    height: 105px;
-    border: 12px solid #78916c;
-    border-radius: 50%;
-}
-
-.decoration-heart {
-    right: 14px;
-    bottom: -33px;
-    color: #b59150;
-    font-size: 100px;
-    line-height: 1;
-}
-
 .content-grid {
     margin-bottom: 17px;
 }

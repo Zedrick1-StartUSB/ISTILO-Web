@@ -115,28 +115,33 @@
     flex: 1;
     border: 0;
     outline: 0;
-    color: #514a43;
+    color: #1e3a5f;
     font: inherit;
-    font-size: 11px;
-}
-
-.materials-search input::placeholder {
-    color: #b0a79e;
-}
-
-.materials-search button {
-    min-height: 27px;
-    padding: 0 9px;
-    border: 0;
-    border-radius: 5px;
-    background: #f5e9e4;
-    color: #975e56;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 700;
 }
 
-.materials-search button:hover {
-    background: #efddd6;
+.studio-main .materials-panel-heading .materials-search input::placeholder {
+    color: #74869b;
+    font-weight: 600;
+}
+
+.studio-main .materials-panel-heading .materials-search button {
+    min-height: 27px;
+    padding: 0 12px;
+    border: 1px solid #f28c28;
+    border-radius: 5px;
+    background: #f28c28;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.studio-main .materials-panel-heading .materials-search button:hover {
+    border-color: #1e3a5f;
+    background: #1e3a5f;
+    color: #fff;
 }
 
 .materials-clear-search {
@@ -146,6 +151,26 @@
 
 .materials-table {
     font-size: 12px;
+}
+
+.materials-table th:last-child,
+.materials-table td:last-child {
+    width: 1%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.archive-materials-table th:last-child,
+.archive-materials-table td:last-child {
+    width: 140px;
+    min-width: 140px;
+    text-align: center;
+}
+
+.archive-materials-table .materials-actions {
+    width: 100%;
+    margin: 0;
+    justify-content: center;
 }
 
 .materials-table th {
@@ -191,14 +216,21 @@
 
 .materials-actions {
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: center;
     gap: 7px;
 }
 
 .materials-update-button {
-    border-color: #e6dfd5;
-    background: #f8f5ef;
-    color: #71685f;
+    border-color: #b8cce0;
+    background: #eaf2fa;
+    color: #285b88;
+}
+
+.materials-update-button:hover {
+    border-color: #8eafd0;
+    background: #dceaf7;
+    color: #214b70;
 }
 
 .materials-use-button {
@@ -207,10 +239,10 @@
     align-items: center;
     justify-content: center;
     padding: 0 12px;
-    border: 1px solid #dfe7d8;
+    border: 1px solid #c5dbc4;
     border-radius: 7px;
-    background: #edf2e8;
-    color: #627650;
+    background: #e8f4e8;
+    color: #347044;
     font: inherit;
     font-size: 11px;
     font-weight: 700;
@@ -218,8 +250,9 @@
 }
 
 .materials-use-button:hover {
-    border-color: #cddac2;
-    background: #e2eadb;
+    border-color: #a8cdaa;
+    background: #d9edd9;
+    color: #285b36;
 }
 
 .materials-use-button:disabled {
@@ -230,14 +263,52 @@
 }
 
 .materials-delete-button {
-    border-color: #ead9d5;
-    background: #fbf0ed;
-    color: #a96059;
+    border-color: #e5c2bd;
+    background: #fff0ee;
+    color: #a63f36;
 }
 
 .materials-delete-button:hover {
-    border-color: #e3c6c0;
-    background: #f5e3df;
+    border-color: #d69e97;
+    background: #fbe0dc;
+    color: #87332c;
+}
+
+/* Keep each inventory action identifiable even when shared theme button rules load later. */
+body .materials-actions .materials-update-button {
+    border-color: #b8cce0 !important;
+    background: #eaf2fa !important;
+    color: #285b88 !important;
+}
+
+body .materials-actions .materials-use-button {
+    border-color: #c5dbc4 !important;
+    background: #e8f4e8 !important;
+    color: #347044 !important;
+}
+
+body .materials-actions .materials-delete-button {
+    border-color: #e5c2bd !important;
+    background: #fff0ee !important;
+    color: #a63f36 !important;
+}
+
+body .materials-actions .materials-update-button:hover {
+    border-color: #8eafd0 !important;
+    background: #dceaf7 !important;
+    color: #214b70 !important;
+}
+
+body .materials-actions .materials-use-button:hover {
+    border-color: #a8cdaa !important;
+    background: #d9edd9 !important;
+    color: #285b36 !important;
+}
+
+body .materials-actions .materials-delete-button:hover {
+    border-color: #d69e97 !important;
+    background: #fbe0dc !important;
+    color: #87332c !important;
 }
 
 .materials-empty-state {
@@ -302,6 +373,25 @@
     font-size: 12px;
 }
 
+.materials-quantity-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.materials-quantity-fields .form-select {
+    min-height: 38px;
+    border-color: #e6dfd5;
+    font-size: 12px;
+}
+
+@media (max-width: 420px) {
+    .materials-quantity-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
 .materials-use-copy,
 .materials-available,
 .materials-delete-copy {
@@ -349,5 +439,10 @@
     .materials-actions {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .materials-table th:last-child,
+    .materials-table td:last-child {
+        white-space: normal;
     }
 }

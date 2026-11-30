@@ -28,15 +28,14 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <meta name="theme-color" content="#1E3A5F">
     <title>Production Desk</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
-    <link rel="stylesheet" href="production.css?v=2">
-    <link rel="stylesheet" href="../shared_theme.css?v=6">
+    <link rel="stylesheet" href="production.css?v=3">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
 </head>
 <body>
     <div class="production-app">
         <aside class="production-sidebar">
-            <a class="brand" href="production.php">
-                <span class="brand-stamp">I</span>
-                <span>ISTILO<small>@ NASUGBU ENTERPRISES</small></span>
+            <a class="brand logo-link" href="production.php">
+                <img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
             </a>
             <p class="side-label">WORKSPACE</p>
             <nav class="production-nav" aria-label="Production workspace">
@@ -148,14 +147,35 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                             <?php elseif (count($production_working_rows) > 0): ?>
                                 <?php foreach ($production_working_rows as $row): ?>
                                     <?php
-                                    $workFileName = basename((string) ($row["work_file_name"] ?? ""));
-                                    $workFileExtension = strtolower(pathinfo($workFileName, PATHINFO_EXTENSION));
-                                    $workFilePath = __DIR__ . DIRECTORY_SEPARATOR . "uploads" . DIRECTORY_SEPARATOR . $workFileName;
-                                    $workFileUrl = $workFileName !== ""
-                                        && in_array($workFileExtension, ["pdf", "jpg", "jpeg", "png"], true)
-                                        && is_file($workFilePath)
-                                            ? "uploads/" . rawurlencode($workFileName)
-                                            : "";
+                                    $productionFiles = [];
+                                    $fileSources = [
+                                        "Admin" => [
+                                            (string) ($row["admin_file_name"] ?? ""),
+                                            __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "admin" . DIRECTORY_SEPARATOR . "uploads",
+                                            "../admin/uploads/",
+                                        ],
+                                        "Layout artist" => [
+                                            (string) ($row["work_file_name"] ?? ""),
+                                            __DIR__ . DIRECTORY_SEPARATOR . "uploads",
+                                            "uploads/",
+                                        ],
+                                    ];
+                                    foreach ($fileSources as $source => [$storedName, $uploadDirectory, $urlPrefix]) {
+                                        $fileName = basename($storedName);
+                                        $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+                                        if (
+                                            $fileName !== ""
+                                            && in_array($fileExtension, ["pdf", "jpg", "jpeg", "png"], true)
+                                            && is_file($uploadDirectory . DIRECTORY_SEPARATOR . $fileName)
+                                        ) {
+                                            $productionFiles[] = [
+                                                "source" => $source,
+                                                "name" => $fileName,
+                                                "url" => $urlPrefix . rawurlencode($fileName),
+                                                "type" => $fileExtension === "pdf" ? "PDF document" : "Image",
+                                            ];
+                                        }
+                                    }
                                     ?>
                                     <tr>
                                         <td><?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
@@ -163,11 +183,14 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                         <td><?= htmlspecialchars((string) ($row["services"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
                                         <td><?= htmlspecialchars((string) ($row["quantity"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
                                         <td>
-                                            <?php if ($workFileUrl !== ""): ?>
-                                                <a class="production-file-link" href="<?= htmlspecialchars($workFileUrl, ENT_QUOTES, "UTF-8") ?>" target="_blank" rel="noopener">Open file</a>
-                                            <?php else: ?>
-                                                <span>No file</span>
-                                            <?php endif; ?>
+                                            <button
+                                                class="production-file-link production-view-files-button"
+                                                type="button"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#productionFilesModal"
+                                                data-invoice="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>"
+                                                data-files="<?= htmlspecialchars((string) json_encode($productionFiles, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG), ENT_QUOTES, "UTF-8") ?>"
+                                            >View files</button>
                                         </td>
                                         <td>
                                             <button
@@ -225,6 +248,26 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
             </div>
         </div>
     </div>
+    <div class="modal fade" id="productionFilesModal" tabindex="-1" aria-labelledby="productionFilesModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content production-files-modal">
+                <div class="modal-header">
+                    <div>
+                        <p class="overline mb-1">ATTACHMENTS</p>
+                        <h2 class="modal-title h5 mb-0" id="productionFilesModalTitle">Production files</h2>
+                        <p class="small text-muted mb-0">Invoice <span id="productionFilesInvoice"></span></p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="productionFilesList" class="production-files-list"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
@@ -240,6 +283,54 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                 document.getElementById("productionSendInvoiceId").value = invoiceId;
                 document.getElementById("productionSendInvoiceLabel").textContent = invoiceId;
                 departmentSelect.value = "";
+            });
+
+            var filesModal = document.getElementById("productionFilesModal");
+            filesModal.addEventListener("show.bs.modal", function (event) {
+                var trigger = event.relatedTarget;
+                if (!trigger) {
+                    return;
+                }
+
+                var files = [];
+                try {
+                    files = JSON.parse(trigger.dataset.files || "[]");
+                } catch (error) {
+                    files = [];
+                }
+
+                document.getElementById("productionFilesInvoice").textContent = trigger.dataset.invoice || "";
+                var list = document.getElementById("productionFilesList");
+                list.replaceChildren();
+                if (files.length === 0) {
+                    var empty = document.createElement("p");
+                    empty.className = "production-files-empty mb-0";
+                    empty.textContent = "No Admin or Layout artist files are available for this invoice.";
+                    list.appendChild(empty);
+                    return;
+                }
+
+                files.forEach(function (file) {
+                    var item = document.createElement("article");
+                    item.className = "production-file-card";
+                    var details = document.createElement("div");
+                    var source = document.createElement("strong");
+                    source.textContent = file.source || "File";
+                    var name = document.createElement("span");
+                    name.className = "production-file-name";
+                    name.textContent = file.name || "Attachment";
+                    var type = document.createElement("small");
+                    type.textContent = file.type || "File";
+                    details.append(source, name, type);
+                    var link = document.createElement("a");
+                    link.className = "btn btn-sm btn-primary";
+                    link.href = file.url || "#";
+                    link.target = "_blank";
+                    link.rel = "noopener";
+                    link.textContent = "Open file";
+                    item.append(details, link);
+                    list.appendChild(item);
+                });
             });
         });
     </script>

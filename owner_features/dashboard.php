@@ -35,11 +35,11 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1E3A5F">
-    <title>Dashboard | little label</title>
+    <title>Dashboard | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=6">
-    <link rel="stylesheet" href="owner_theme.css?v=2">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="owner_theme.css?v=6">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -63,7 +63,6 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                     <div class="stat-heading"><span>Total materials</span></div>
                     <p class="stat-value"><?= (int) $owner_material_metrics["material_count"] ?></p>
                     <p class="stat-foot"><span>Material types in inventory</span></p>
-                    <div class="stat-decoration decoration-circle"></div>
                 </article>
                 <article class="stat-card stat-card-lilac">
                     <div class="stat-heading"><span>Job orders</span></div>
@@ -74,7 +73,6 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                     <div class="stat-heading"><span>Completed Projects</span></div>
                     <p class="stat-value"><?= $owner_completed_project_count ?></p>
                     <p class="stat-foot"><span class="stat-neutral">Passed quality inspection</span></p>
-                    <div class="stat-decoration decoration-ring"></div>
                 </article>
                 <article class="stat-card stat-card-yellow">
                     <div class="stat-heading"><span>Total employees</span></div>

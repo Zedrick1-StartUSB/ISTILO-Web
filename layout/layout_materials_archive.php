@@ -38,7 +38,7 @@ try {
                 $transaction_started = true;
 
                 $lock_archived = $conn->prepare(
-                    "SELECT `material` FROM `layout_materials_archive` "
+                    "SELECT `material`, `measurement` FROM `layout_materials_archive` "
                     . "WHERE `archive_id` = ? FOR UPDATE"
                 );
                 if ($lock_archived === false) {
@@ -53,7 +53,7 @@ try {
                     $lock_archived->close();
                     throw new RuntimeException("This archived material is no longer available.");
                 }
-                $lock_archived->bind_result($restored_material);
+                $lock_archived->bind_result($restored_material, $restored_measurement);
                 if (!$lock_archived->fetch()) {
                     $lock_archived->close();
                     throw new mysqli_sql_exception("The archived material could not be read.");
@@ -78,8 +78,8 @@ try {
                 $find_duplicate->close();
 
                 $restore_material = $conn->prepare(
-                    "INSERT INTO `layout_materials_holder` (`material`, `quantity`) "
-                    . "SELECT `material`, `quantity` FROM `layout_materials_archive` "
+                    "INSERT INTO `layout_materials_holder` (`material`, `quantity`, `measurement`) "
+                    . "SELECT `material`, `quantity`, `measurement` FROM `layout_materials_archive` "
                     . "WHERE `archive_id` = ?"
                 );
                 if ($restore_material === false) {
@@ -142,7 +142,7 @@ try {
     if ($archive_search !== "") {
         $search_pattern = "%" . $archive_search . "%";
         $query = $conn->prepare(
-            "SELECT `archive_id`, `material`, `quantity` FROM `layout_materials_archive` "
+            "SELECT `archive_id`, `material`, `quantity`, `measurement` FROM `layout_materials_archive` "
             . "WHERE `material` LIKE ? ORDER BY `deleted_at` DESC, `archive_id` DESC"
         );
         if ($query === false) {
@@ -159,7 +159,7 @@ try {
         $query->close();
     } else {
         $result = $conn->query(
-            "SELECT `archive_id`, `material`, `quantity` FROM `layout_materials_archive` "
+            "SELECT `archive_id`, `material`, `quantity`, `measurement` FROM `layout_materials_archive` "
             . "ORDER BY `deleted_at` DESC, `archive_id` DESC"
         );
         if ($result === false) {
@@ -195,15 +195,14 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <title>Archive | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="layout_artist.css?v=2">
-    <link rel="stylesheet" href="layout_materials.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=7">
+    <link rel="stylesheet" href="layout_materials.css?v=3">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
 </head>
 <body>
     <div class="studio-shell">
         <aside class="studio-sidebar">
-            <a class="studio-brand" href="layout_work.php">
-                <span class="brand-mark">I</span>
-                <span>ISTILO<small>@ NASUGBU ENTERPRISES</small></span>
+            <a class="studio-brand logo-link" href="layout_work.php">
+                <img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
             </a>
 
             <p class="menu-label">WORKSPACE</p>
@@ -264,11 +263,12 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                             <p class="alert alert-success" role="status"><?= htmlspecialchars($archive_action_success, ENT_QUOTES, "UTF-8") ?></p>
                         <?php endif; ?>
                         <div class="table-responsive">
-                            <table class="table invoice-list materials-table align-middle mb-0">
+                            <table class="table invoice-list materials-table archive-materials-table align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th scope="col">Material</th>
                                         <th scope="col">Quantity</th>
+                                        <th scope="col">Measurement</th>
                                         <th scope="col">Actions</th>
                                     </tr>
                                 </thead>
@@ -280,6 +280,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                                     <strong><?= htmlspecialchars((string) ($row["material"] ?? ""), ENT_QUOTES, "UTF-8") ?></strong>
                                                 </td>
                                                 <td><span class="materials-quantity"><?= htmlspecialchars((string) ($row["quantity"] ?? "0"), ENT_QUOTES, "UTF-8") ?></span></td>
+                                                <td><?= htmlspecialchars((string) ($row["measurement"] ?? "piece/s"), ENT_QUOTES, "UTF-8") ?></td>
                                                 <td>
                                                     <form class="materials-actions" method="post">
                                                         <input type="hidden" name="archive_action" value="restore">
@@ -292,7 +293,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                         <?php endforeach; ?>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="3">
+                                            <td colspan="4">
                                                 <div class="materials-empty-state">
                                                     <strong><?= $archive_search !== "" ? "No matching archived materials" : "Your archive is empty" ?></strong>
                                                     <p><?= $archive_search !== "" ? "Try another search term or clear the search." : "Materials you remove from inventory will appear here." ?></p>

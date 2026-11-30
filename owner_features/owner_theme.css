@@ -22,6 +22,17 @@
 
 .dashboard-layout .sidebar .brand {
     border-color: rgba(255, 255, 255, 0.24);
+    justify-content: center;
+}
+
+.dashboard-layout .sidebar .brand.logo-link {
+    border-color: transparent;
+}
+
+.dashboard-layout .sidebar .system-logo {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
 }
 
 .dashboard-layout .sidebar .brand-mark {
@@ -128,17 +139,42 @@
 .dashboard-layout .page-stat > span,
 .dashboard-layout .page-stat > small,
 .dashboard-layout .dashboard-footer span {
-    color: rgba(30, 58, 95, 0.72);
+    color: #425a76;
+}
+
+.dashboard-layout .today-label {
+    color: var(--owner-orange);
+    font-weight: 700;
+}
+
+.dashboard-layout .page-subtitle,
+.dashboard-layout .panel-heading p,
+.dashboard-layout .stat-foot,
+.dashboard-layout .page-stat > span,
+.dashboard-layout .page-stat > small {
+    font-weight: 500;
+}
+
+.dashboard-layout .main-content h1,
+.dashboard-layout .main-content h2,
+.dashboard-layout .main-content h3 {
+    color: var(--owner-navy);
+    font-weight: 700;
+}
+
+.dashboard-layout .data-table tbody td,
+.dashboard-layout .history-table tbody td {
+    color: var(--owner-navy);
+}
+
+.dashboard-layout .data-table tbody td strong,
+.dashboard-layout .history-table tbody td strong {
+    color: var(--owner-navy);
+    font-weight: 700;
 }
 
 .dashboard-layout .nav-count,
 .dashboard-layout .task-count,
-.dashboard-layout .status-packing,
-.dashboard-layout .status-shipped,
-.dashboard-layout .status-new,
-.dashboard-layout .status-in-stock,
-.dashboard-layout .status-low,
-.dashboard-layout .status-delivered,
 .dashboard-layout .task-check-done,
 .dashboard-layout .notification-dot {
     background: var(--owner-orange);
@@ -146,13 +182,43 @@
     color: var(--owner-white);
 }
 
+.dashboard-layout .status-pill,
+.dashboard-layout .status-delivered,
+.dashboard-layout .status-in-stock,
+.dashboard-layout .status-low {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-weight: 600;
+}
+
+.dashboard-layout .status-packing,
+.dashboard-layout .status-low {
+    color: var(--owner-orange);
+}
+
+.dashboard-layout .status-shipped,
+.dashboard-layout .status-new,
+.dashboard-layout .status-in-stock,
+.dashboard-layout .status-delivered {
+    color: var(--owner-navy);
+}
+
 .dashboard-layout .avatar,
 .dashboard-layout .customer-avatar,
 .dashboard-layout .user-avatar,
-.dashboard-layout .stat-icon,
-.dashboard-layout .subtle-badge {
+.dashboard-layout .stat-icon {
     background: rgba(30, 58, 95, 0.08);
     color: var(--owner-navy);
+}
+
+.dashboard-layout .subtle-badge {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: rgba(30, 58, 95, 0.72);
 }
 
 .dashboard-layout .chart-bars {

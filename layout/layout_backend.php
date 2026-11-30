@@ -414,13 +414,12 @@ try {
 }
 
 if ($invoiceIdColumn !== "") {
-    $invoiceIdSelection = $invoiceIdColumn === "invoice_id"
-        ? ""
-        : ", i.`" . $invoiceIdColumn . "` AS `invoice_id`";
+    $invoiceIdSelection = "i.`" . $invoiceIdColumn . "` AS `invoice_id`";
 
     try {
         $incomingInvoices = "
-            SELECT i.*" . $invoiceIdSelection . ", lai.`layout_id` AS `layout_id`
+            SELECT " . $invoiceIdSelection . ", i.`customer_name`, i.`services`, i.`quantity`, "
+            . "i.`completion_date`, lai.`layout_id` AS `layout_id`
             FROM `invoices` i
             INNER JOIN `layout_artist_incoming` lai ON i.`" . $invoiceIdColumn . "` = lai.`invoice_id`
             ORDER BY lai.`layout_id` DESC
@@ -439,7 +438,8 @@ if ($invoiceIdColumn !== "") {
 
     try {
         $workingInvoices = "
-            SELECT i.*" . $invoiceIdSelection . "
+            SELECT " . $invoiceIdSelection . ", i.`customer_name`, i.`services`, i.`quantity`, "
+            . "i.`completion_date`, i.`notes`, i.`file`
             FROM `invoices` i
             INNER JOIN `layout_artist_work` law ON i.`" . $invoiceIdColumn . "` = law.`invoice_id`
             ORDER BY i.`" . $invoiceIdColumn . "` DESC

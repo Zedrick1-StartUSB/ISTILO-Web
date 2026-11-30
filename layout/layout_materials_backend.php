@@ -12,9 +12,11 @@ $materials_modal_to_open = "";
 $materials_form_values = [
     "material" => "",
     "quantity" => "",
+    "measurement" => "piece/s",
     "material_key" => "",
     "available_quantity" => "",
 ];
+$material_measurements = ["piece/s", "meter/s", "yard/s", "roll/s", "sheet/s", "box/es", "pack/s"];
 $material_key_column = "material";
 
 try {
@@ -33,8 +35,8 @@ try {
         }
     }
 
-    if (!isset($columns["material"]) || !isset($columns["quantity"])) {
-        throw new mysqli_sql_exception("The layout_materials_holder table must contain material and quantity columns.");
+    if (!isset($columns["material"]) || !isset($columns["quantity"]) || !isset($columns["measurement"])) {
+        throw new mysqli_sql_exception("The layout_materials_holder table must contain material, quantity, and measurement columns.");
     }
     if (count($primaryKeyColumns) === 1) {
         $material_key_column = $primaryKeyColumns[0];
@@ -52,12 +54,14 @@ if ($materials_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
     $action = is_string($_POST["material_action"] ?? null) ? $_POST["material_action"] : "";
     $materialName = is_string($_POST["material"] ?? null) ? trim($_POST["material"]) : "";
     $quantityInput = is_string($_POST["quantity"] ?? null) ? trim($_POST["quantity"]) : "";
+    $measurement = is_string($_POST["measurement"] ?? null) ? trim($_POST["measurement"]) : "";
     $materialKey = is_string($_POST["material_key"] ?? null) ? trim($_POST["material_key"]) : "";
     $availableQuantityInput = is_string($_POST["available_quantity"] ?? null)
         ? trim($_POST["available_quantity"])
         : "";
     $materials_form_values["material"] = $materialName;
     $materials_form_values["quantity"] = $quantityInput;
+    $materials_form_values["measurement"] = $measurement;
     $materials_form_values["material_key"] = $materialKey;
     $materials_form_values["available_quantity"] = $availableQuantityInput;
     $materials_modal_to_open = [
@@ -74,6 +78,8 @@ if ($materials_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
     if ($action === "add" || $action === "update") {
         if ($materialName === "" || $quantity === false) {
             $materials_action_error = "Enter a material name and a whole-number quantity of zero or more.";
+        } elseif (!in_array($measurement, $material_measurements, true)) {
+            $materials_action_error = "Choose a valid material measurement.";
         }
     } elseif ($action === "use" && $quantity === false) {
         $materials_action_error = "Enter a whole-number quantity of at least one to use.";
@@ -110,12 +116,12 @@ if ($materials_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                 $findDuplicate->close();
 
                 $insertMaterial = $conn->prepare(
-                    "INSERT INTO `layout_materials_holder` (`material`, `quantity`) VALUES (?, ?)"
+                    "INSERT INTO `layout_materials_holder` (`material`, `quantity`, `measurement`) VALUES (?, ?, ?)"
                 );
                 if ($insertMaterial === false) {
                     throw new mysqli_sql_exception($conn->error);
                 }
-                $insertMaterial->bind_param("si", $materialName, $quantity);
+                $insertMaterial->bind_param("sis", $materialName, $quantity, $measurement);
                 if (!$insertMaterial->execute()) {
                     throw new mysqli_sql_exception($insertMaterial->error);
                 }
@@ -159,13 +165,13 @@ if ($materials_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                 $findDuplicate->close();
 
                 $updateMaterial = $conn->prepare(
-                    "UPDATE `layout_materials_holder` SET `material` = ?, `quantity` = ? "
+                    "UPDATE `layout_materials_holder` SET `material` = ?, `quantity` = ?, `measurement` = ? "
                     . "WHERE `" . $material_key_column . "` = ?"
                 );
                 if ($updateMaterial === false) {
                     throw new mysqli_sql_exception($conn->error);
                 }
-                $updateMaterial->bind_param("sis", $materialName, $quantity, $materialKey);
+                $updateMaterial->bind_param("siss", $materialName, $quantity, $measurement, $materialKey);
                 if (!$updateMaterial->execute()) {
                     throw new mysqli_sql_exception($updateMaterial->error);
                 }
@@ -240,8 +246,8 @@ if ($materials_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                 $lockMaterial->close();
 
                 $archiveMaterial = $conn->prepare(
-                    "INSERT INTO `layout_materials_archive` (`material`, `quantity`) "
-                    . "SELECT `material`, `quantity` FROM `layout_materials_holder` "
+                    "INSERT INTO `layout_materials_archive` (`material`, `quantity`, `measurement`) "
+                    . "SELECT `material`, `quantity`, `measurement` FROM `layout_materials_holder` "
                     . "WHERE `" . $material_key_column . "` = ?"
                 );
                 if ($archiveMaterial === false) {
@@ -283,6 +289,7 @@ if ($materials_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
             $materials_form_values = [
                 "material" => "",
                 "quantity" => "",
+                "measurement" => "piece/s",
                 "material_key" => "",
                 "available_quantity" => "",
             ];
@@ -314,7 +321,7 @@ if ($materials_error === "") {
         if ($materials_search !== "") {
             $searchPattern = "%" . $materials_search . "%";
             $queryMaterials = $conn->prepare(
-                "SELECT `" . $material_key_column . "` AS `material_key`, `material`, `quantity` "
+                "SELECT `" . $material_key_column . "` AS `material_key`, `material`, `quantity`, `measurement` "
                 . "FROM `layout_materials_holder` WHERE `material` LIKE ? ORDER BY `material` ASC"
             );
             if ($queryMaterials === false) {
@@ -330,7 +337,7 @@ if ($materials_error === "") {
             }
         } else {
             $result = $conn->query(
-                "SELECT `" . $material_key_column . "` AS `material_key`, `material`, `quantity` "
+                "SELECT `" . $material_key_column . "` AS `material_key`, `material`, `quantity`, `measurement` "
                 . "FROM `layout_materials_holder` ORDER BY `material` ASC"
             );
             if ($result === false) {

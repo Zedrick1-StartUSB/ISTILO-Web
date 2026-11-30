@@ -396,20 +396,20 @@ a {
 
 .work-invoice-list th:last-child,
 .work-invoice-list td:last-child {
-    width: 1%;
-    padding-right: 8px;
-    text-align: right;
+    width: auto;
+    padding-right: 16px;
+    text-align: center;
     white-space: nowrap;
 }
 
 .work-invoice-list td:last-child {
-    padding-right: 2px;
+    padding-left: 16px;
 }
 
 .work-invoice-actions {
     display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
     gap: 8px;
     white-space: nowrap;
 }
@@ -444,13 +444,17 @@ a {
 .work-detail-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 18px;
+    gap: 12px;
 }
 
 .work-detail-grid > div {
     display: grid;
     min-width: 0;
-    gap: 4px;
+    gap: 6px;
+    padding: 13px 15px;
+    border: 1px solid var(--istilo-border, #DCE6F0);
+    border-radius: 10px;
+    background: var(--istilo-light-blue, #E8F0F8);
 }
 
 .work-detail-grid span,
@@ -460,11 +464,19 @@ a {
     font-size: 11px;
 }
 
+.work-detail-grid span {
+    color: var(--istilo-slate, #64748B);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
 .work-detail-grid strong {
     overflow-wrap: anywhere;
-    color: #514a43;
+    color: var(--istilo-navy, #1E3A5F);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .work-detail-wide {

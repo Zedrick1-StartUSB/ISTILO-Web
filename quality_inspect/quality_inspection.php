@@ -28,19 +28,21 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <meta name="theme-color" content="#1E3A5F">
     <title>Quality Assurance | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../production/production.css?v=2">
-    <link rel="stylesheet" href="../shared_theme.css?v=6">
+    <link rel="stylesheet" href="../production/production.css?v=4">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
 </head>
 <body>
     <div class="production-app">
         <aside class="production-sidebar">
-            <a class="brand" href="quality_inspection.php">
-                <span class="brand-stamp">I</span>
-                <span>ISTILO<small>@ NASUGBU ENTERPRISES</small></span>
+            <a class="brand logo-link" href="quality_inspection.php">
+                <img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
             </a>
             <p class="side-label">WORKSPACE</p>
             <nav class="production-nav" aria-label="Quality assurance workspace">
                 <a class="nav-item active" href="#incoming" aria-current="page">Job Orders</a>
+                <button class="nav-item qa-completed-trigger" type="button" data-open-qa-completed>
+                    <span aria-hidden="true">✓</span>Completed Projects
+                </button>
             </nav>
             <form class="production-logout" method="POST">
                 <button class="btn btn-danger" name="logout" type="submit">Logout</button>
@@ -134,8 +136,8 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                             <td><?= htmlspecialchars((string) ($row["services"] ?? "N/A"), ENT_QUOTES, "UTF-8") ?></td>
                                             <td><?= htmlspecialchars((string) ($row["quantity"] ?? "N/A"), ENT_QUOTES, "UTF-8") ?></td>
                                             <td>
-                                                <div class="d-flex flex-wrap gap-2">
-                                                    <form method="post">
+                                                <div class="qa-work-actions">
+                                                    <form method="post" action="quality_inspection.php" onsubmit="return confirm('Complete QA for this invoice?')">
                                                         <button class="btn btn-success btn-sm" type="submit" name="complete" value="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>">Complete</button>
                                                     </form>
                                                     <button
@@ -159,6 +161,57 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
             </section>
         </main>
     </div>
+
+    <dialog class="qa-completed-dialog" id="qaCompletedDialog" aria-labelledby="qaCompletedTitle">
+        <div class="qa-completed-heading">
+            <div>
+                <p class="overline mb-1">COMPLETED WORK</p>
+                <h2 id="qaCompletedTitle">Completed projects</h2>
+                <p>Projects completed by Quality Assurance.</p>
+            </div>
+            <button class="qa-completed-close" type="button" data-close-qa-completed aria-label="Close completed projects">×</button>
+        </div>
+        <div class="qa-completed-content">
+            <?php if ($qa_completed_error !== ""): ?>
+                <p class="alert alert-danger" role="alert"><?= htmlspecialchars($qa_completed_error, ENT_QUOTES, "UTF-8") ?></p>
+            <?php else: ?>
+                <label class="visually-hidden" for="qaCompletedSearch">Search completed projects</label>
+                <input class="form-control qa-completed-search" id="qaCompletedSearch" type="search" placeholder="Search by invoice, customer, or service" autocomplete="off">
+                <div class="table-responsive">
+                    <table class="table qa-completed-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">INVOICE NO.</th>
+                                <th scope="col">CUSTOMER</th>
+                                <th scope="col">SERVICES</th>
+                                <th scope="col">COMPLETION DATE</th>
+                                <th scope="col">TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($qa_completed_projects as $row): ?>
+                                <?php $searchText = implode(" ", array_map("strval", [$row["invoice_id"] ?? "", $row["customer_name"] ?? "", $row["services"] ?? "", $row["completion_date"] ?? "", $row["price"] ?? ""])); ?>
+                                <tr data-qa-completed-row data-search="<?= htmlspecialchars($searchText, ENT_QUOTES, "UTF-8") ?>">
+                                    <td><?= htmlspecialchars((string) ($row["invoice_id"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars((string) ($row["customer_name"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars((string) ($row["services"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars((string) ($row["completion_date"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars((string) ($row["price"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                            <tr data-qa-completed-empty <?= $qa_completed_projects !== [] ? "hidden" : "" ?>>
+                                <td colspan="5" class="qa-completed-empty">No completed projects found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class="qa-completed-footer">
+            <span>Completion status is managed by Quality Assurance.</span>
+            <button class="btn btn-outline-secondary" type="button" data-close-qa-completed>Close</button>
+        </div>
+    </dialog>
 
     <div class="modal fade" id="qaSendWorkModal" tabindex="-1" aria-labelledby="qaSendWorkModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -192,7 +245,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     </div>
 
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
-    <script src="quality_inspection.js?v=2"></script>
+    <script src="quality_inspection.js?v=3"></script>
     <?php if ($qa_action_error !== "" && $qa_send_modal_values["invoice_id"] !== ""): ?>
         <script>
             document.addEventListener("DOMContentLoaded", function () {

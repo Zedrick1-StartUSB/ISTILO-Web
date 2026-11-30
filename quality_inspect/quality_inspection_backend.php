@@ -39,8 +39,10 @@ function getQaInvoiceIdColumn(mysqli $conn): string
 
 $qa_incoming_rows = [];
 $qa_working_rows = [];
+$qa_completed_projects = [];
 $qa_incoming_error = "";
 $qa_working_error = "";
+$qa_completed_error = "";
 $qa_action_error = "";
 $qa_action_success = "";
 $qa_send_modal_values = [
@@ -193,36 +195,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["send_qa_work"])) {
                 );
             }
 
-            $markQaPassed = $conn->prepare(
-                "UPDATE `invoices` SET `pass_qa` = 'PASS' WHERE `" . $statusIdColumn . "` = ?"
-            );
-            if ($markQaPassed === false) {
-                throw new mysqli_sql_exception($conn->error);
-            }
-            $markQaPassed->bind_param("s", $invoiceId);
-            if (!$markQaPassed->execute()) {
-                throw new mysqli_sql_exception($markQaPassed->error);
-            }
-            $markQaPassed->close();
-
-            $verifyQaPassed = $conn->prepare(
-                "SELECT 1 FROM `invoices` "
-                . "WHERE `" . $statusIdColumn . "` = ? AND `pass_qa` = 'PASS' FOR UPDATE"
-            );
-            if ($verifyQaPassed === false) {
-                throw new mysqli_sql_exception($conn->error);
-            }
-            $verifyQaPassed->bind_param("s", $invoiceId);
-            if (!$verifyQaPassed->execute()) {
-                throw new mysqli_sql_exception($verifyQaPassed->error);
-            }
-            $verifyQaPassed->store_result();
-            if ($verifyQaPassed->num_rows !== 1) {
-                $verifyQaPassed->close();
-                throw new mysqli_sql_exception("The invoice QA status could not be updated.");
-            }
-            $verifyQaPassed->close();
-
             $removeQaWork = $conn->prepare(
                 "DELETE FROM `qa_work` WHERE `invoice_id` = ?"
             );
@@ -371,23 +343,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete"])) {
             }
             $lockQaWork->close();
 
-            $copyToShipping = $conn->prepare(
-                "INSERT INTO `completed_for_shipping` (`invoice_id`) "
-                . "SELECT `invoice_id` FROM `qa_work` WHERE `invoice_id` = ?"
-            );
-            if ($copyToShipping === false) {
-                throw new mysqli_sql_exception($conn->error);
-            }
-            $copyToShipping->bind_param("s", $invoiceId);
-            if (!$copyToShipping->execute()) {
-                throw new mysqli_sql_exception($copyToShipping->error);
-            }
-            if ($copyToShipping->affected_rows !== 1) {
-                $copyToShipping->close();
-                throw new mysqli_sql_exception("The invoice could not be sent for shipping.");
-            }
-            $copyToShipping->close();
-
             $statusIdColumn = getQaInvoiceIdColumn($conn);
             $markQaPassed = $conn->prepare(
                 "UPDATE `invoices` SET `pass_qa` = 'PASS' WHERE `" . $statusIdColumn . "` = ?"
@@ -439,7 +394,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete"])) {
                 throw new mysqli_sql_exception($conn->error);
             }
             $transactionStarted = false;
-            $qa_action_success = "Invoice completed and sent for shipping.";
+            $qa_action_success = "QA completed for invoice #" . $invoiceId . ".";
         } catch (mysqli_sql_exception $exception) {
             if ($transactionStarted) {
                 try {
@@ -525,4 +480,21 @@ if ($invoiceIdColumn !== "") {
         error_log("Unable to load QA Work invoices: " . $exception->getMessage());
         $qa_working_error = "QA work could not be loaded.";
     }
+}
+
+try {
+    $completedProjects = $conn->query(
+        "SELECT `invoice_id`, `customer_name`, `services`, `completion_date`, `price` "
+        . "FROM `completed_job_orders` ORDER BY `completion_date` ASC, `invoice_id` DESC LIMIT 5"
+    );
+    if ($completedProjects === false) {
+        throw new mysqli_sql_exception($conn->error);
+    }
+    while ($row = $completedProjects->fetch_assoc()) {
+        $qa_completed_projects[] = $row;
+    }
+    $completedProjects->free();
+} catch (mysqli_sql_exception $exception) {
+    error_log("Unable to load completed projects for QA: " . $exception->getMessage());
+    $qa_completed_error = "Completed projects could not be loaded.";
 }

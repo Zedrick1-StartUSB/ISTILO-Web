@@ -44,6 +44,56 @@
     --bs-link-hover-color: #F28C28;
 }
 
+.system-logo {
+    display: block;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.studio-sidebar .system-logo,
+.production-sidebar .system-logo {
+    width: 80px;
+    height: 80px;
+}
+
+.admin-app .system-logo {
+    width: 64px;
+    height: 64px;
+}
+
+.sidebar .brand,
+.studio-sidebar .studio-brand,
+.production-sidebar .brand,
+.quality-sidebar .quality-brand {
+    justify-content: center;
+}
+
+.logo-link {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.quality-sidebar .quality-brand {
+    width: 100%;
+    margin-left: 0;
+}
+
+.admin-app .topbar {
+    position: relative;
+}
+
+.admin-app .topbar > .brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
 * {
     box-sizing: border-box;
 }

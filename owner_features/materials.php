@@ -26,12 +26,12 @@ $material_swatch_classes = ["swatch-cream", "swatch-blue", "swatch-pink", "swatc
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1E3A5F">
-    <title>Materials | little label</title>
+    <title>Materials | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="materials.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=6">
-    <link rel="stylesheet" href="owner_theme.css?v=2">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="owner_theme.css?v=6">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -93,7 +93,7 @@ $material_swatch_classes = ["swatch-cream", "swatch-blue", "swatch-pink", "swatc
                     </table>
                 </div>
             </section>
-            <footer class="dashboard-footer">little label owner workspace</footer>
+            <footer class="dashboard-footer">ISTILO owner workspace</footer>
         </main>
     </div>
 </body>

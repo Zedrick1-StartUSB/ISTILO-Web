@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("updateMaterialKey").value = trigger.dataset.materialKey || "";
             document.getElementById("updateMaterialName").value = trigger.dataset.material || "";
             document.getElementById("updateMaterialQuantity").value = trigger.dataset.quantity || "0";
+            document.getElementById("updateMaterialMeasurement").value = trigger.dataset.measurement || "piece/s";
         });
     }
 

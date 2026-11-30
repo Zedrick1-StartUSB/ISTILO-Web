@@ -354,6 +354,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["create-invoice"])) {
     ]);
     $completionDateValue = DateTime::createFromFormat("!Y-m-d", $completionDate);
     $validDate = $completionDateValue !== false && $completionDateValue->format("Y-m-d") === $completionDate;
+    $notPastDate = $validDate && $completionDate >= date("Y-m-d");
 
     if (
         $customerName === ""
@@ -362,9 +363,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["create-invoice"])) {
         || $services === ""
         || $quantity === false
         || !preg_match('/\A\d+(?:\.\d{1,2})?\z/', $priceInput)
-        || !$validDate
+        || !$notPastDate
     ) {
-        $invoice_error = "Complete all required fields with a valid quantity, amount, and target date.";
+        $invoice_error = $validDate && !$notPastDate
+            ? "The target completion date cannot be in the past."
+            : "Complete all required fields with a valid quantity, amount, and target date.";
     } else {
         $referenceFileName = "";
         $referenceFilePath = "";

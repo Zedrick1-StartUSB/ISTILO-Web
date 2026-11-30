@@ -16,16 +16,16 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1E3A5F">
-    <title>Admin Panel | Istilo@Nasugbu Enterprises</title>
+    <title>Admin Panel | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="admin_panel.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=10">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
     <script src="admin_panel.js" defer></script>
 </head>
 <body>
     <div class="admin-app">
         <header class="topbar">
-            <a class="brand" href="#create-invoice">Istilo@Nasugbu Enterprises</a>
+            <a class="brand logo-link" href="#create-invoice" aria-label="ISTILO @ Nasugbu Enterprises"><img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises"></a>
             <span class="workspace-label"><span></span> ADMIN WORKSPACE</span>
             <form method="POST">
                 <button class="btn btn-danger" name="logout">Logout</button>
@@ -122,7 +122,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                     </div>
                                     <div class="col-md-6">
                                         <label for="due-date" class="form-label">Target completion date</label>
-                                        <input type="date" class="form-control" id="due-date" name="due_date" required>
+                                        <input type="date" class="form-control" id="due-date" name="due_date" min="<?= htmlspecialchars(date("Y-m-d"), ENT_QUOTES, "UTF-8") ?>" required>
                                     </div>
                                     <div class="col-12">
                                         <label for="job-notes" class="form-label">Job order notes <span class="optional">(optional)</span></label>

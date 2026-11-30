@@ -30,15 +30,14 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <title>Materials | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="layout_artist.css?v=2">
-    <link rel="stylesheet" href="layout_materials.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=7">
+    <link rel="stylesheet" href="layout_materials.css?v=2">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
 </head>
 <body>
     <div class="studio-shell">
         <aside class="studio-sidebar">
-            <a class="studio-brand" href="layout_work.php">
-                <span class="brand-mark">I</span>
-                <span>ISTILO<small>@ NASUGBU ENTERPRISES</small></span>
+            <a class="studio-brand logo-link" href="layout_work.php">
+                <img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
             </a>
 
             <p class="menu-label">WORKSPACE</p>
@@ -107,6 +106,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                     <tr>
                                         <th scope="col">Material</th>
                                         <th scope="col">Quantity</th>
+                                        <th scope="col">Measurement</th>
                                         <th scope="col">Actions</th>
                                     </tr>
                                 </thead>
@@ -123,6 +123,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                                     <strong><?= htmlspecialchars($materialName, ENT_QUOTES, "UTF-8") ?></strong>
                                                 </td>
                                                 <td><span class="materials-quantity"><?= htmlspecialchars($materialQuantity, ENT_QUOTES, "UTF-8") ?></span></td>
+                                                <td><?= htmlspecialchars((string) ($row["measurement"] ?? "piece/s"), ENT_QUOTES, "UTF-8") ?></td>
                                                 <td>
                                                     <div class="materials-actions">
                                                         <button
@@ -133,6 +134,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                                             data-material-key="<?= htmlspecialchars($materialKey, ENT_QUOTES, "UTF-8") ?>"
                                                             data-material="<?= htmlspecialchars($materialName, ENT_QUOTES, "UTF-8") ?>"
                                                             data-quantity="<?= htmlspecialchars($materialQuantity, ENT_QUOTES, "UTF-8") ?>"
+                                                            data-measurement="<?= htmlspecialchars((string) ($row["measurement"] ?? "piece/s"), ENT_QUOTES, "UTF-8") ?>"
                                                         >Update</button>
                                                         <button
                                                             class="materials-action-button materials-use-button"
@@ -191,8 +193,20 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         <input type="hidden" name="search" value="<?= htmlspecialchars($materials_search, ENT_QUOTES, "UTF-8") ?>">
                         <label class="form-label" for="newMaterialName">Material name</label>
                         <input class="form-control" id="newMaterialName" name="material" type="text" maxlength="255" value="<?= htmlspecialchars($materials_modal_to_open === "addMaterialModal" ? $materials_form_values["material"] : "", ENT_QUOTES, "UTF-8") ?>" required>
-                        <label class="form-label mt-3" for="newMaterialQuantity">Starting quantity</label>
-                        <input class="form-control" id="newMaterialQuantity" name="quantity" type="number" min="0" step="1" value="<?= htmlspecialchars($materials_modal_to_open === "addMaterialModal" ? $materials_form_values["quantity"] : "", ENT_QUOTES, "UTF-8") ?>" required>
+                        <div class="materials-quantity-fields">
+                            <div>
+                                <label class="form-label mt-3" for="newMaterialQuantity">Starting quantity</label>
+                                <input class="form-control" id="newMaterialQuantity" name="quantity" type="number" min="0" step="1" value="<?= htmlspecialchars($materials_modal_to_open === "addMaterialModal" ? $materials_form_values["quantity"] : "", ENT_QUOTES, "UTF-8") ?>" required>
+                            </div>
+                            <div>
+                                <label class="form-label mt-3" for="newMaterialMeasurement">Measurement</label>
+                                <select class="form-select" id="newMaterialMeasurement" name="measurement" required>
+                                    <?php foreach ($material_measurements as $measurementOption): ?>
+                                        <option value="<?= htmlspecialchars($measurementOption, ENT_QUOTES, "UTF-8") ?>" <?= ($materials_modal_to_open === "addMaterialModal" ? $materials_form_values["measurement"] : "piece/s") === $measurementOption ? "selected" : "" ?>><?= htmlspecialchars($measurementOption, ENT_QUOTES, "UTF-8") ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="materials-action-button" data-bs-dismiss="modal">Cancel</button>
@@ -220,8 +234,20 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         <input type="hidden" name="search" value="<?= htmlspecialchars($materials_search, ENT_QUOTES, "UTF-8") ?>">
                         <label class="form-label" for="updateMaterialName">Material name</label>
                         <input class="form-control" id="updateMaterialName" name="material" type="text" maxlength="255" value="<?= htmlspecialchars($materials_modal_to_open === "updateMaterialModal" ? $materials_form_values["material"] : "", ENT_QUOTES, "UTF-8") ?>" required>
-                        <label class="form-label mt-3" for="updateMaterialQuantity">Quantity</label>
-                        <input class="form-control" id="updateMaterialQuantity" name="quantity" type="number" min="0" step="1" value="<?= htmlspecialchars($materials_modal_to_open === "updateMaterialModal" ? $materials_form_values["quantity"] : "", ENT_QUOTES, "UTF-8") ?>" required>
+                        <div class="materials-quantity-fields">
+                            <div>
+                                <label class="form-label mt-3" for="updateMaterialQuantity">Quantity</label>
+                                <input class="form-control" id="updateMaterialQuantity" name="quantity" type="number" min="0" step="1" value="<?= htmlspecialchars($materials_modal_to_open === "updateMaterialModal" ? $materials_form_values["quantity"] : "", ENT_QUOTES, "UTF-8") ?>" required>
+                            </div>
+                            <div>
+                                <label class="form-label mt-3" for="updateMaterialMeasurement">Measurement</label>
+                                <select class="form-select" id="updateMaterialMeasurement" name="measurement" required>
+                                    <?php foreach ($material_measurements as $measurementOption): ?>
+                                        <option value="<?= htmlspecialchars($measurementOption, ENT_QUOTES, "UTF-8") ?>" <?= ($materials_modal_to_open === "updateMaterialModal" ? $materials_form_values["measurement"] : "piece/s") === $measurementOption ? "selected" : "" ?>><?= htmlspecialchars($measurementOption, ENT_QUOTES, "UTF-8") ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="materials-action-button" data-bs-dismiss="modal">Cancel</button>
@@ -291,7 +317,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     </div>
 
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
-    <script src="layout_materials.js"></script>
+    <script src="layout_materials.js?v=2"></script>
     <?php if ($materials_modal_to_open !== ""): ?>
         <script>
             document.addEventListener("DOMContentLoaded", function () {

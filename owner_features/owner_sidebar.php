@@ -17,9 +17,8 @@ if (preg_match('/\s+(\S)/', $owner_sidebar_name, $owner_sidebar_matches) === 1) 
 }
 ?>
 <aside class="sidebar">
-    <a class="brand" href="dashboard.php" aria-label="little label owner dashboard">
-        <span class="brand-mark">l.</span>
-        <span>little label</span>
+    <a class="brand logo-link" href="dashboard.php" aria-label="ISTILO owner dashboard">
+        <img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
     </a>
 
     <p class="nav-caption">MENU</p>

@@ -1,4 +1,59 @@
 document.addEventListener("DOMContentLoaded", function () {
+    var completedDialog = document.getElementById("qaCompletedDialog");
+    var completedSearch = document.getElementById("qaCompletedSearch");
+    var completedRows = completedDialog
+        ? Array.from(completedDialog.querySelectorAll("[data-qa-completed-row]"))
+        : [];
+    var completedEmpty = completedDialog
+        ? completedDialog.querySelector("[data-qa-completed-empty]")
+        : null;
+
+    document.querySelectorAll("[data-open-qa-completed]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            if (completedDialog && typeof completedDialog.showModal === "function") {
+                completedDialog.showModal();
+                if (completedSearch) {
+                    completedSearch.focus();
+                }
+            }
+        });
+    });
+
+    document.querySelectorAll("[data-close-qa-completed]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            if (completedDialog && completedDialog.open) {
+                completedDialog.close();
+            }
+        });
+    });
+
+    if (completedDialog) {
+        completedDialog.addEventListener("click", function (event) {
+            if (event.target === completedDialog) {
+                completedDialog.close();
+            }
+        });
+    }
+
+    if (completedSearch) {
+        completedSearch.addEventListener("input", function () {
+            var query = completedSearch.value.trim().toLocaleLowerCase();
+            var visibleCount = 0;
+
+            completedRows.forEach(function (row) {
+                var matches = (row.dataset.search || "").toLocaleLowerCase().includes(query);
+                row.hidden = !matches;
+                if (matches) {
+                    visibleCount += 1;
+                }
+            });
+
+            if (completedEmpty) {
+                completedEmpty.hidden = visibleCount > 0;
+            }
+        });
+    }
+
     var sendModal = document.getElementById("qaSendWorkModal");
     if (!sendModal) {
         return;

@@ -405,7 +405,8 @@ if ($invoiceIdColumn !== "") {
 
     try {
         $workingInvoices = "
-            SELECT i.*" . $invoiceIdSelection . ", pw.`work_file` AS `work_file_name`
+            SELECT i.*" . $invoiceIdSelection . ", pw.`work_file` AS `work_file_name`, "
+            . "i.`file` AS `admin_file_name`
             FROM `invoices` i
             INNER JOIN `production_work` pw ON i.`" . $invoiceIdColumn . "` = pw.`invoice_id`
             ORDER BY i.`" . $invoiceIdColumn . "` DESC

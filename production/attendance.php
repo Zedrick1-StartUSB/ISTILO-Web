@@ -330,14 +330,13 @@ if ($attendance_error === "") {
     <title>Attendance | Production Desk</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="production.css?v=2">
-    <link rel="stylesheet" href="../shared_theme.css?v=6">
+    <link rel="stylesheet" href="../shared_theme.css?v=11">
 </head>
 <body>
     <div class="production-app">
         <aside class="production-sidebar">
-            <a class="brand" href="production.php">
-                <span class="brand-stamp">I</span>
-                <span>ISTILO<small>@ NASUGBU ENTERPRISES</small></span>
+            <a class="brand logo-link" href="production.php">
+                <img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises">
             </a>
             <p class="side-label">WORKSPACE</p>
             <nav class="production-nav" aria-label="Production workspace">
