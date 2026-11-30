@@ -1,13 +1,13 @@
 <?php
 session_start();
-require "../logout.php";
+require_once __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "logout.php";
 
 if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "production") {
     header("Location: /ISTILO_SYSTEM/Login/html/login.php");
     exit();
 }
 
-require "production_backend.php";
+require_once __DIR__ . DIRECTORY_SEPARATOR . "production_backend.php";
 
 $profileName = trim((string) ($_SESSION["fullname"] ?? ""));
 if ($profileName === "") {

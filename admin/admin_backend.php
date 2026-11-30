@@ -8,7 +8,7 @@ if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "admin") {
     exit("Forbidden");
 }
 
-require_once "../dbconn.php";
+require_once __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "dbconn.php";
 require_once __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "invoice_transfer.php";
 
 function getInvoiceTableColumns(mysqli $conn, string $tableName): array

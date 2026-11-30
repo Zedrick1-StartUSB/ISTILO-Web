@@ -5,6 +5,6 @@
   <title>Redirecting...</title>
 </head>
 <body>
-  <p>If you are not redirected automatically, <a href="login/html/login.html">click here</a>.</p>
+  <p>If you are not redirected automatically, <a href="Login/html/login.php">click here</a>.</p>
 </body>
 </html>

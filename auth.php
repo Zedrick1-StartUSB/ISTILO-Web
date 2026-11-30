@@ -1,6 +1,6 @@
 <?php
 session_start();
-require "dbconn.php";
+require_once __DIR__ . DIRECTORY_SEPARATOR . "dbconn.php";
 
 
 // Auth

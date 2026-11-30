@@ -1,14 +1,14 @@
 <?php
 session_start();
 
-require "../logout.php";
+require_once __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "logout.php";
 
 if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "layout") {
     header("Location: /ISTILO_SYSTEM/Login/html/login.php");
     exit();
 }
 
-require "layout_materials_backend.php";
+require_once __DIR__ . DIRECTORY_SEPARATOR . "layout_materials_backend.php";
 
 $profileName = trim((string) ($_SESSION["fullname"] ?? ""));
 if ($profileName === "") {
