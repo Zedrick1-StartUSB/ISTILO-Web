@@ -45,22 +45,38 @@
 
 .history-panel {
     padding-bottom: 0;
+    min-width: 0;
+}
+
+.history-search-control {
+    flex: 0 1 300px;
+    min-width: 220px;
+}
+
+.history-search {
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
 }
 
 .history-table-wrap {
-    overflow-x: auto;
-    margin: 0 -20px;
+    width: 100%;
+    max-width: 100%;
+    max-height: clamp(240px, 55vh, 520px);
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: contain;
 }
 
 .history-table {
     width: 100%;
-    min-width: 850px;
+    min-width: 640px;
     border-collapse: collapse;
 }
 
 .history-table th,
 .history-table td {
-    padding: 12px 14px;
+    padding: 8px 12px;
     border-bottom: 1px solid #f1ede7;
     color: #6f675f;
     font-size: 10px;
@@ -69,6 +85,9 @@
 }
 
 .history-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     background: #fbf8f2;
     color: #514a43;
     font-weight: 700;
@@ -113,6 +132,12 @@
 
     .page-panel-heading {
         align-items: flex-start;
+    }
+
+    .history-search-control {
+        width: 100%;
+        min-width: 0;
+        flex-basis: auto;
     }
 
     .history-table-wrap {

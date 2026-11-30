@@ -40,7 +40,7 @@ if (preg_match('/\s+(\S)/', $owner_sidebar_name, $owner_sidebar_matches) === 1) 
         <span class="avatar"><?= htmlspecialchars($owner_sidebar_initials, ENT_QUOTES, "UTF-8") ?></span>
         <span class="owner-profile-copy">
             <strong><?= htmlspecialchars($owner_sidebar_name, ENT_QUOTES, "UTF-8") ?></strong>
-            <small><?= $owner_sidebar_username !== "" ? "@" . htmlspecialchars($owner_sidebar_username, ENT_QUOTES, "UTF-8") . " · " : "" ?>Owner account</small>
+            <small>Department · Owner</small>
         </span>
     </div>
 </aside>

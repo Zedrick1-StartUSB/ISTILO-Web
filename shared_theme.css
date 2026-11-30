@@ -508,6 +508,16 @@ h6,
     color: var(--istilo-navy);
 }
 
+/* Keep profile initials visible against the dark navigation surfaces. */
+body .studio-sidebar .artist-avatar,
+body .production-sidebar .maker-avatar,
+body .production-sidebar .inspector-avatar,
+body .dashboard-layout .sidebar .owner-profile .avatar {
+    border-color: var(--istilo-orange) !important;
+    background-color: var(--istilo-orange) !important;
+    color: var(--istilo-white) !important;
+}
+
 /* Layout panel brand: remove the legacy rose treatment and match the navy sidebar. */
 .studio-sidebar .studio-brand {
     border-color: rgba(255, 255, 255, 0.24);
@@ -1058,6 +1068,11 @@ h6,
 .admin-app .logs-panel .invoice-table thead th {
     background: var(--istilo-white);
     color: var(--istilo-navy);
+    font-weight: 700;
+}
+
+.admin-app .logs-panel .invoice-table tbody td {
+    font-weight: 700;
 }
 
 .admin-app .logs-panel .invoice-table tbody tr:hover td {

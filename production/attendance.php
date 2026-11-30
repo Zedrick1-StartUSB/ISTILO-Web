@@ -94,6 +94,7 @@ try {
 if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
     $action = is_string($_POST["attendance_action"] ?? null) ? $_POST["attendance_action"] : "";
     $employeeName = is_string($_POST["emp_name"] ?? null) ? trim($_POST["emp_name"]) : "";
+    $newEmployeeName = is_string($_POST["new_emp_name"] ?? null) ? trim($_POST["new_emp_name"]) : "";
     $task = is_string($_POST["task"] ?? null) ? trim($_POST["task"]) : "";
     $attendanceKey = is_string($_POST["attendance_key"] ?? null)
         ? trim($_POST["attendance_key"])
@@ -113,6 +114,19 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
         }
     } elseif ($action === "save_task") {
         $attendance_modal_to_open = "assignedTaskModal";
+        if ($attendanceKey === "") {
+            $attendance_action_error = "The employee could not be identified.";
+        }
+    } elseif ($action === "rename_employee") {
+        $attendance_modal_to_open = "manageEmployeeModal";
+        if ($attendanceKey === "") {
+            $attendance_action_error = "The employee could not be identified.";
+        } elseif ($newEmployeeName === "") {
+            $attendance_action_error = "Enter an employee name.";
+        } elseif (strlen($newEmployeeName) > 255) {
+            $attendance_action_error = "Employee names must be 255 characters or fewer.";
+        }
+    } elseif ($action === "delete_employee") {
         if ($attendanceKey === "") {
             $attendance_action_error = "The employee could not be identified.";
         }
@@ -165,7 +179,7 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                     throw new mysqli_sql_exception("The employee could not be added.");
                 }
                 $insertEmployee->close();
-                $attendance_action_success = "Employee added to Production attendance.";
+                $attendance_action_success = "";
             } else {
                 $lockEmployee = $conn->prepare(
                     "SELECT `emp_name`, `time_int`, `time_out` FROM `production_attendance` "
@@ -209,6 +223,65 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                     $updateTask->close();
                     $attendance_action_success = "Assigned task saved for " . $lockedEmployeeName . ".";
                     $attendance_modal_to_open = "";
+                } elseif ($action === "rename_employee") {
+                    if ($newEmployeeName === $lockedEmployeeName) {
+                        $attendance_action_success = "No name changes were made for " . $lockedEmployeeName . ".";
+                        $attendance_modal_to_open = "";
+                    } else {
+                        $findDuplicate = $conn->prepare(
+                            "SELECT 1 FROM `production_attendance` WHERE `emp_name` = ? "
+                            . "AND `" . $attendance_key_column . "` <> ? FOR UPDATE"
+                        );
+                        if ($findDuplicate === false) {
+                            throw new mysqli_sql_exception($conn->error);
+                        }
+                        $findDuplicate->bind_param("ss", $newEmployeeName, $attendanceKey);
+                        if (!$findDuplicate->execute()) {
+                            throw new mysqli_sql_exception($findDuplicate->error);
+                        }
+                        $findDuplicate->store_result();
+                        if ($findDuplicate->num_rows > 0) {
+                            $findDuplicate->close();
+                            throw new RuntimeException("An employee with that name already exists.");
+                        }
+                        $findDuplicate->close();
+
+                        $renameEmployee = $conn->prepare(
+                            "UPDATE `production_attendance` SET `emp_name` = ? "
+                            . "WHERE `" . $attendance_key_column . "` = ?"
+                        );
+                        if ($renameEmployee === false) {
+                            throw new mysqli_sql_exception($conn->error);
+                        }
+                        $renameEmployee->bind_param("ss", $newEmployeeName, $attendanceKey);
+                        if (!$renameEmployee->execute()) {
+                            throw new mysqli_sql_exception($renameEmployee->error);
+                        }
+                        if ($renameEmployee->affected_rows > 1) {
+                            $renameEmployee->close();
+                            throw new RuntimeException("The employee identifier does not uniquely identify one record.");
+                        }
+                        $renameEmployee->close();
+                        $attendance_action_success = "Employee renamed to " . $newEmployeeName . ".";
+                    }
+                    $attendance_modal_to_open = "";
+                } elseif ($action === "delete_employee") {
+                    $deleteEmployee = $conn->prepare(
+                        "DELETE FROM `production_attendance` WHERE `" . $attendance_key_column . "` = ?"
+                    );
+                    if ($deleteEmployee === false) {
+                        throw new mysqli_sql_exception($conn->error);
+                    }
+                    $deleteEmployee->bind_param("s", $attendanceKey);
+                    if (!$deleteEmployee->execute()) {
+                        throw new mysqli_sql_exception($deleteEmployee->error);
+                    }
+                    if ($deleteEmployee->affected_rows !== 1) {
+                        $deleteEmployee->close();
+                        throw new RuntimeException("The employee could not be deleted because the record was not found.");
+                    }
+                    $deleteEmployee->close();
+                    $attendance_action_success = $lockedEmployeeName . " was deleted from Production attendance.";
                 } elseif ($action === "check_in") {
                     $hasTimeIn = hasAttendanceTime($lockedTimeIn);
                     $hasTimeOut = hasAttendanceTime($lockedTimeOut);
@@ -330,7 +403,7 @@ if ($attendance_error === "") {
     <title>Attendance | Production Desk</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="production.css?v=2">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
 </head>
 <body>
     <div class="production-app">
@@ -348,7 +421,7 @@ if ($attendance_error === "") {
             </form>
             <div class="maker-profile">
                 <span class="maker-avatar"><?= htmlspecialchars($profileInitials, ENT_QUOTES, "UTF-8") ?></span>
-                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small><?= $profileUsername !== "" ? "@" . htmlspecialchars($profileUsername, ENT_QUOTES, "UTF-8") . " · " : "" ?>Production account</small></span>
+                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small>Department · Production</small></span>
             </div>
         </aside>
 
@@ -359,7 +432,7 @@ if ($attendance_error === "") {
                     <h1>Attendance</h1>
                     <p class="welcome-subtitle">A clear view of today's team attendance.</p>
                 </div>
-                <span class="badge rounded-pill text-bg-secondary px-3 py-2"><?= htmlspecialchars(date("l, F j, Y")) ?></span>
+                <span class="badge text-bg-secondary attendance-date-badge"><?= htmlspecialchars(date("l, F j, Y")) ?></span>
             </header>
 
             <section class="card shadow-sm border-0" aria-labelledby="todayAttendanceTitle">
@@ -369,7 +442,8 @@ if ($attendance_error === "") {
                         <h2 class="h5 mb-0" id="todayAttendanceTitle">Today's attendance</h2>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <span class="badge rounded-pill text-bg-success"><?= $checked_in_count ?> / <?= count($attendance_rows) ?> checked in</span>
+                        <span class="badge rounded-pill text-bg-primary">+ <?= count($attendance_rows) ?> employees</span>
+                        <span class="badge text-bg-success attendance-count-badge"><?= $checked_in_count ?> / <?= count($attendance_rows) ?> checked in</span>
                         <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#addEmployeeModal" <?= $attendance_error !== "" ? "disabled" : "" ?>>Add employee</button>
                     </div>
                 </div>
@@ -382,14 +456,12 @@ if ($attendance_error === "") {
                                 <th scope="col">Check-in</th>
                                 <th scope="col">Check-out</th>
                                 <th scope="col">Assigned Task</th>
-                                <th scope="col">Action</th>
+                                <th scope="col" class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php if ($attendance_action_error !== ""): ?>
                                 <tr><td colspan="6"><div class="alert alert-danger mb-0" role="alert"><?= htmlspecialchars($attendance_action_error, ENT_QUOTES, "UTF-8") ?></div></td></tr>
-                            <?php elseif ($attendance_action_success !== ""): ?>
-                                <tr><td colspan="6"><div class="alert alert-success mb-0" role="status"><?= htmlspecialchars($attendance_action_success, ENT_QUOTES, "UTF-8") ?></div></td></tr>
                             <?php endif; ?>
                             <?php if ($attendance_error !== ""): ?>
                                 <tr><td colspan="6" class="text-danger"><?= htmlspecialchars($attendance_error, ENT_QUOTES, "UTF-8") ?></td></tr>
@@ -426,7 +498,8 @@ if ($attendance_error === "") {
                                                 data-task="<?= htmlspecialchars($assignedTask, ENT_QUOTES, "UTF-8") ?>"
                                             >View</button>
                                         </td>
-                                        <td>
+                                        <td class="text-center">
+                                            <div class="d-flex flex-wrap justify-content-center gap-2">
                                             <form method="post">
                                                 <input type="hidden" name="attendance_key" value="<?= htmlspecialchars($attendanceKey, ENT_QUOTES, "UTF-8") ?>">
                                                 <?php if ($hasTimeIn && !$hasTimeOut): ?>
@@ -437,6 +510,15 @@ if ($attendance_error === "") {
                                                     <button class="btn btn-sm btn-success" type="submit" name="attendance_action" value="check_in">Check in</button>
                                                 <?php endif; ?>
                                             </form>
+                                            <button
+                                                class="btn btn-sm btn-navy"
+                                                type="button"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#manageEmployeeModal"
+                                                data-attendance-key="<?= htmlspecialchars($attendanceKey, ENT_QUOTES, "UTF-8") ?>"
+                                                data-employee="<?= htmlspecialchars($employeeName, ENT_QUOTES, "UTF-8") ?>"
+                                            >Manage employee</button>
+                                            </div>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -504,6 +586,37 @@ if ($attendance_error === "") {
         </div>
     </div>
 
+    <div class="modal fade" id="manageEmployeeModal" tabindex="-1" aria-labelledby="manageEmployeeModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <p class="overline mb-1">TEAM ROSTER</p>
+                        <h2 class="modal-title h5 mb-0" id="manageEmployeeModalTitle">Manage employee</h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="post" id="renameEmployeeForm" class="mb-4">
+                        <input type="hidden" name="attendance_action" value="rename_employee">
+                        <input type="hidden" name="attendance_key" id="manageEmployeeRenameKey">
+                        <label class="form-label" for="manageEmployeeName">Employee name</label>
+                        <input class="form-control" id="manageEmployeeName" name="new_emp_name" type="text" maxlength="255" required>
+                    </form>
+                    <hr>
+                    <form method="post" onsubmit="return confirm('Delete this employee and their attendance record? This action cannot be undone.');">
+                        <input type="hidden" name="attendance_action" value="delete_employee">
+                        <input type="hidden" name="attendance_key" id="manageEmployeeDeleteKey">
+                        <button class="btn btn-outline-danger" type="submit">Delete employee</button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" type="submit" form="renameEmployeeForm">Save name</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
     <script>
         var assignedTaskModal = document.getElementById("assignedTaskModal");
@@ -518,6 +631,19 @@ if ($attendance_error === "") {
             document.getElementById("assignedTaskEmployee").textContent = employeeName;
             document.getElementById("assignedTaskEmployeeInput").value = employeeName;
             document.getElementById("assignedTaskDescription").value = trigger.dataset.task || "";
+        });
+        var manageEmployeeModal = document.getElementById("manageEmployeeModal");
+        manageEmployeeModal.addEventListener("show.bs.modal", function (event) {
+            var trigger = event.relatedTarget;
+            if (!trigger) {
+                return;
+            }
+
+            var employeeName = trigger.dataset.employee || "";
+            var attendanceKey = trigger.dataset.attendanceKey || "";
+            document.getElementById("manageEmployeeName").value = employeeName;
+            document.getElementById("manageEmployeeRenameKey").value = attendanceKey;
+            document.getElementById("manageEmployeeDeleteKey").value = attendanceKey;
         });
         <?php if ($attendance_modal_to_open !== ""): ?>
         document.addEventListener("DOMContentLoaded", function () {

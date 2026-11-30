@@ -30,7 +30,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <title>Dashboard | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="layout_artist.css?v=5">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
 </head>
 <body>
     <div class="studio-shell work-page-shell">
@@ -52,7 +52,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 
             <div class="artist-profile">
                 <span class="artist-avatar"><?= htmlspecialchars($profileInitials, ENT_QUOTES, "UTF-8") ?></span>
-                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small><?= $profileUsername !== "" ? "@" . htmlspecialchars($profileUsername, ENT_QUOTES, "UTF-8") . " · " : "" ?>Layout account</small></span>
+                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small>Department · Layout</small></span>
             </div>
         </aside>
 
@@ -91,12 +91,12 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                     <th scope="col">ACTION</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="layout-incoming-rows" data-live-error="<?= htmlspecialchars($layout_incoming_error, ENT_QUOTES, "UTF-8") ?>">
                                 <?php if ($layout_incoming_error !== ""): ?>
                                     <tr><td colspan="6"><?= htmlspecialchars($layout_incoming_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                                 <?php elseif (count($layout_incoming_rows) > 0): ?>
                                     <?php foreach ($layout_incoming_rows as $row): ?>
-                                        <tr>
+                                        <tr data-live-key="<?= htmlspecialchars((string) ($row["layout_id"] ?? "") . ":" . (string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>">
                                             <td><?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
                                             <td><?= htmlspecialchars((string) ($row["customer_name"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
                                             <td><?= htmlspecialchars((string) ($row["services"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
@@ -271,6 +271,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     </div>
 
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
-    <script src="layout_work.js?v=2"></script>
+    <script src="layout_work.js?v=3"></script>
 </body>
 </html>

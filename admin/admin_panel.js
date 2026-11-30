@@ -78,4 +78,28 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     });
+
+    document.querySelectorAll("#reference-image").forEach(function (input) {
+        var uploadLabel = input.closest(".upload-area");
+        var uploadName = uploadLabel ? uploadLabel.querySelector("strong") : null;
+        if (!uploadName) {
+            return;
+        }
+
+        var defaultUploadName = uploadName.textContent;
+        input.addEventListener("change", function () {
+            uploadName.textContent = input.files && input.files.length
+                ? input.files[0].name
+                : defaultUploadName;
+        });
+
+        var form = input.closest("form");
+        if (form) {
+            form.addEventListener("reset", function () {
+                window.setTimeout(function () {
+                    uploadName.textContent = defaultUploadName;
+                }, 0);
+            });
+        }
+    });
 });

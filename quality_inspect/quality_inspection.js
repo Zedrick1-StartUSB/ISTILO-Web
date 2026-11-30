@@ -41,7 +41,9 @@ document.addEventListener("DOMContentLoaded", function () {
             var visibleCount = 0;
 
             completedRows.forEach(function (row) {
-                var matches = (row.dataset.search || "").toLocaleLowerCase().includes(query);
+                var matches = /^\d+$/.test(query)
+                    ? (row.dataset.invoiceId || "").trim() === query
+                    : (row.dataset.search || "").toLocaleLowerCase().includes(query);
                 row.hidden = !matches;
                 if (matches) {
                     visibleCount += 1;

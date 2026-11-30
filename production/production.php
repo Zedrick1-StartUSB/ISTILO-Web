@@ -29,7 +29,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <title>Production Desk</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="production.css?v=3">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
 </head>
 <body>
     <div class="production-app">
@@ -47,7 +47,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
             </form>
             <div class="maker-profile">
                 <span class="maker-avatar"><?= htmlspecialchars($profileInitials, ENT_QUOTES, "UTF-8") ?></span>
-                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small><?= $profileUsername !== "" ? "@" . htmlspecialchars($profileUsername, ENT_QUOTES, "UTF-8") . " · " : "" ?>Production account</small></span>
+                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small>Department · Production</small></span>
             </div>
         </aside>
 
@@ -59,7 +59,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                     <h1 id="incoming-title">Job Orders</h1>
                     <p class="welcome-subtitle">Invoices sent to Production by Admin or Layout.</p>
                 </div>
-                <div class="work-status"><span></span> Ready to make</div>
             </header>
             <?php if ($production_action_error !== ""): ?>
                 <p class="alert alert-danger" role="alert"><?= htmlspecialchars($production_action_error, ENT_QUOTES, "UTF-8") ?></p>

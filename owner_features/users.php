@@ -239,8 +239,8 @@ $user_role_labels = [
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="users.css?v=2">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
-    <link rel="stylesheet" href="owner_theme.css?v=6">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
+    <link rel="stylesheet" href="owner_theme.css?v=7">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -249,7 +249,6 @@ $user_role_labels = [
         <main class="main-content">
             <header class="page-header">
                 <div>
-                    <p class="today-label">SHOP MANAGEMENT</p>
                     <h1>Users</h1>
                     <p class="page-subtitle">Meet the people who help make your little shop work.</p>
                 </div>
@@ -267,10 +266,11 @@ $user_role_labels = [
             <?php endif; ?>
 
             <section class="page-stats" aria-label="Team summary">
-                <article class="page-stat"><span>Team members</span><strong><?= (int) $owner_user_metrics["team_members"] ?></strong><small>Registered accounts</small></article>
-                <article class="page-stat"><span>Owners &amp; admins</span><strong><?= (int) $owner_user_metrics["admins"] ?></strong><small>Management access</small></article>
-                <article class="page-stat"><span>Production</span><strong><?= (int) $owner_user_metrics["production"] ?></strong><small>Production accounts</small></article>
-                <article class="page-stat"><span>Layout &amp; QA</span><strong><?= (int) $owner_user_metrics["design_qa"] ?></strong><small>Design and inspection</small></article>
+                <article class="page-stat"><span>Owner accounts</span><strong><?= (int) $owner_user_metrics["owners"] ?></strong><small>Owner access</small></article>
+                <article class="page-stat"><span>Admin accounts</span><strong><?= (int) $owner_user_metrics["admins"] ?></strong><small>Administrator access</small></article>
+                <article class="page-stat"><span>Layout accounts</span><strong><?= (int) $owner_user_metrics["layout"] ?></strong><small>Layout team</small></article>
+                <article class="page-stat"><span>Production accounts</span><strong><?= (int) $owner_user_metrics["production"] ?></strong><small>Production team</small></article>
+                <article class="page-stat"><span>QA accounts</span><strong><?= (int) $owner_user_metrics["qa"] ?></strong><small>Quality assurance team</small></article>
             </section>
 
             <section class="panel page-panel" id="users-table">

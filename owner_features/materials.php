@@ -30,8 +30,8 @@ $material_swatch_classes = ["swatch-cream", "swatch-blue", "swatch-pink", "swatc
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="materials.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
-    <link rel="stylesheet" href="owner_theme.css?v=6">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
+    <link rel="stylesheet" href="owner_theme.css?v=7">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -40,7 +40,6 @@ $material_swatch_classes = ["swatch-cream", "swatch-blue", "swatch-pink", "swatc
         <main class="main-content">
             <header class="page-header">
                 <div>
-                    <p class="today-label">SHOP MANAGEMENT</p>
                     <h1>Materials</h1>
                     <p class="page-subtitle">A quick check-in on the things that make your products.</p>
                 </div>

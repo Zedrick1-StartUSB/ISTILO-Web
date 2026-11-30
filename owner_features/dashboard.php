@@ -38,8 +38,8 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
     <title>Dashboard | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
-    <link rel="stylesheet" href="owner_theme.css?v=6">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
+    <link rel="stylesheet" href="owner_theme.css?v=7">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -48,10 +48,10 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
         <main class="main-content" id="overview">
             <header class="topbar">
                 <div>
-                    <p class="today-label"><?= htmlspecialchars(strtoupper(date("l, F j, Y")), ENT_QUOTES, "UTF-8") ?></p>
                     <h1>Hey, <?= htmlspecialchars($owner_first_name, ENT_QUOTES, "UTF-8") ?></h1>
                     <p class="page-subtitle">Current business totals from your invoices and work queues.</p>
                 </div>
+                <p class="today-label owner-date"><?= htmlspecialchars(date("l, F j, Y"), ENT_QUOTES, "UTF-8") ?></p>
             </header>
 
             <?php if ($owner_data_error !== ""): ?>
@@ -77,7 +77,7 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                 <article class="stat-card stat-card-yellow">
                     <div class="stat-heading"><span>Total employees</span></div>
                     <p class="stat-value"><?= (int) $owner_user_metrics["team_members"] ?></p>
-                    <p class="stat-foot"><span>Registered user accounts</span></p>
+                    <p class="stat-foot"><span>Registered user accounts · Production: <?= (int) $owner_user_metrics["production"] ?></span></p>
                 </article>
             </section>
 

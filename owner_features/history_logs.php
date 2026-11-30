@@ -28,8 +28,8 @@ try {
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="history_logs.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
-    <link rel="stylesheet" href="owner_theme.css?v=6">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
+    <link rel="stylesheet" href="owner_theme.css?v=7">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -38,7 +38,6 @@ try {
         <main class="main-content">
             <header class="page-header">
                 <div>
-                    <p class="today-label">SHOP MANAGEMENT</p>
                     <h1>History logs</h1>
                     <p class="page-subtitle">Review invoice changes and the department status fields that were updated.</p>
                 </div>
@@ -52,6 +51,10 @@ try {
             <section class="panel page-panel history-panel" aria-labelledby="history-title">
                 <div class="panel-heading page-panel-heading">
                     <div><h2 id="history-title">Invoice history</h2><p>Each row records an insert or update made to an invoice.</p></div>
+                    <div class="history-search-control">
+                        <label class="visually-hidden" for="historyInvoiceSearch">Search by invoice ID</label>
+                        <input class="form-control history-search" id="historyInvoiceSearch" type="search" placeholder="Search by invoice ID" autocomplete="off">
+                    </div>
                 </div>
 
                 <div class="history-table-wrap">
@@ -60,22 +63,21 @@ try {
                             <tr>
                                 <th scope="col">Invoice</th>
                                 <th scope="col">Customer</th>
-                                <th scope="col">Qty</th>
                                 <th scope="col">Updated department</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php if ($owner_history_logs === []): ?>
-                                <tr><td class="history-empty" colspan="4">No history has been recorded yet.</td></tr>
+                                <tr data-history-empty><td class="history-empty" colspan="3">No history has been recorded yet.</td></tr>
                             <?php else: ?>
                                 <?php foreach ($owner_history_logs as $log): ?>
-                                    <tr>
+                                    <tr data-history-row data-invoice-id="<?= htmlspecialchars((string) ($log["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>">
                                         <td>#<?= htmlspecialchars((string) ($log["invoice_id"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
                                         <td><?= htmlspecialchars((string) ($log["customer_name"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
-                                        <td><?= htmlspecialchars((string) ($log["qty"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
                                         <td><?= htmlspecialchars((string) ($log["updated_dept"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
                                     </tr>
                                 <?php endforeach; ?>
+                                <tr data-history-empty hidden><td class="history-empty" colspan="3">No matching invoice IDs.</td></tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
@@ -84,5 +86,24 @@ try {
             <footer class="dashboard-footer">ISTILO owner workspace</footer>
         </main>
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var search = document.getElementById("historyInvoiceSearch");
+            var rows = Array.from(document.querySelectorAll("[data-history-row]"));
+            var emptyRow = document.querySelector("[data-history-empty]");
+            if (!search) return;
+
+            search.addEventListener("input", function () {
+                var invoiceId = search.value.trim().replace(/^#/, "").toLocaleLowerCase();
+                var visibleCount = 0;
+                rows.forEach(function (row) {
+                    var matches = invoiceId === "" || (row.dataset.invoiceId || "").trim().toLocaleLowerCase() === invoiceId;
+                    row.hidden = !matches;
+                    if (matches) visibleCount += 1;
+                });
+                if (emptyRow) emptyRow.hidden = visibleCount > 0 || rows.length === 0;
+            });
+        });
+    </script>
 </body>
 </html>

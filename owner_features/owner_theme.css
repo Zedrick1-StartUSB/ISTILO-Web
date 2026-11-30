@@ -64,6 +64,12 @@
     color: var(--owner-white);
 }
 
+.dashboard-layout .sidebar .owner-profile .avatar {
+    border-color: var(--owner-orange) !important;
+    background-color: var(--owner-orange) !important;
+    color: var(--owner-white) !important;
+}
+
 .dashboard-layout .sidebar .owner-logout .btn {
     background: var(--owner-orange);
     border-color: var(--owner-orange);
@@ -145,6 +151,10 @@
 .dashboard-layout .today-label {
     color: var(--owner-orange);
     font-weight: 700;
+}
+
+.dashboard-layout .today-label.owner-date {
+    color: #fff;
 }
 
 .dashboard-layout .page-subtitle,

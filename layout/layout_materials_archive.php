@@ -196,7 +196,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="layout_artist.css?v=2">
     <link rel="stylesheet" href="layout_materials.css?v=3">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
 </head>
 <body>
     <div class="studio-shell">
@@ -218,7 +218,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 
             <div class="artist-profile">
                 <span class="artist-avatar"><?= htmlspecialchars($profileInitials, ENT_QUOTES, "UTF-8") ?></span>
-                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small><?= $profileUsername !== "" ? "@" . htmlspecialchars($profileUsername, ENT_QUOTES, "UTF-8") . " · " : "" ?>Layout account</small></span>
+                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small>Department · Layout</small></span>
             </div>
         </aside>
 

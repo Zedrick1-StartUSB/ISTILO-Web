@@ -198,19 +198,25 @@ function ownerBuildUserMetrics(array $users): array
 {
     $metrics = [
         "team_members" => count($users),
+        "owners" => 0,
         "admins" => 0,
+        "layout" => 0,
         "production" => 0,
-        "design_qa" => 0,
+        "qa" => 0,
     ];
 
     foreach ($users as $user) {
         $role = strtolower(trim((string) ($user["role"] ?? "")));
-        if ($role === "admin" || $role === "owner") {
+        if ($role === "owner") {
+            $metrics["owners"]++;
+        } elseif ($role === "admin") {
             $metrics["admins"]++;
+        } elseif ($role === "layout") {
+            $metrics["layout"]++;
         } elseif ($role === "production") {
             $metrics["production"]++;
-        } elseif ($role === "layout" || $role === "qa") {
-            $metrics["design_qa"]++;
+        } elseif ($role === "qa") {
+            $metrics["qa"]++;
         }
     }
 

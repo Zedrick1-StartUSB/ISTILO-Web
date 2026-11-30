@@ -19,7 +19,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
     <title>Admin Panel | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="admin_panel.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
     <script src="admin_panel.js" defer></script>
 </head>
 <body>
@@ -28,7 +28,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
             <a class="brand logo-link" href="#create-invoice" aria-label="ISTILO @ Nasugbu Enterprises"><img class="system-logo" src="../istilo-logo.jpg" alt="ISTILO @ Nasugbu Enterprises"></a>
             <span class="workspace-label"><span></span> ADMIN WORKSPACE</span>
             <form method="POST">
-                <button class="btn btn-danger" name="logout">Logout</button>
+                <button class="btn btn-danger" name="logout" type="submit">Logout</button>
             </form>
         </header>
 

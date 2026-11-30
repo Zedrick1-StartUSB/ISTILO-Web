@@ -29,7 +29,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
     <title>Quality Assurance | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="../production/production.css?v=4">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
 </head>
 <body>
     <div class="production-app">
@@ -49,7 +49,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
             </form>
             <div class="maker-profile">
                 <span class="maker-avatar"><?= htmlspecialchars($profileInitials, ENT_QUOTES, "UTF-8") ?></span>
-                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small><?= $profileUsername !== "" ? "@" . htmlspecialchars($profileUsername, ENT_QUOTES, "UTF-8") . " · " : "" ?>QA account</small></span>
+                <span><strong><?= htmlspecialchars($profileName, ENT_QUOTES, "UTF-8") ?></strong><small>Department · Quality Assurance</small></span>
             </div>
         </aside>
 
@@ -61,7 +61,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         <h1 id="qa-title">Quality Check Desk</h1>
                         <p class="welcome-subtitle">Review job orders sent by Production and manage accepted QA work.</p>
                     </div>
-                    <div class="work-status"><span></span> Ready to inspect</div>
                 </header>
 
                 <?php if ($qa_action_error !== ""): ?>
@@ -191,7 +190,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         <tbody>
                             <?php foreach ($qa_completed_projects as $row): ?>
                                 <?php $searchText = implode(" ", array_map("strval", [$row["invoice_id"] ?? "", $row["customer_name"] ?? "", $row["services"] ?? "", $row["completion_date"] ?? "", $row["price"] ?? ""])); ?>
-                                <tr data-qa-completed-row data-search="<?= htmlspecialchars($searchText, ENT_QUOTES, "UTF-8") ?>">
+                                <tr data-qa-completed-row data-invoice-id="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>" data-search="<?= htmlspecialchars($searchText, ENT_QUOTES, "UTF-8") ?>">
                                     <td><?= htmlspecialchars((string) ($row["invoice_id"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
                                     <td><?= htmlspecialchars((string) ($row["customer_name"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
                                     <td><?= htmlspecialchars((string) ($row["services"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
@@ -206,10 +205,6 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                     </table>
                 </div>
             <?php endif; ?>
-        </div>
-        <div class="qa-completed-footer">
-            <span>Completion status is managed by Quality Assurance.</span>
-            <button class="btn btn-outline-secondary" type="button" data-close-qa-completed>Close</button>
         </div>
     </dialog>
 

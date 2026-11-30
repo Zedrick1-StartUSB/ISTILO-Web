@@ -29,8 +29,8 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="orders.css">
-    <link rel="stylesheet" href="../shared_theme.css?v=11">
-    <link rel="stylesheet" href="owner_theme.css?v=6">
+    <link rel="stylesheet" href="../shared_theme.css?v=12">
+    <link rel="stylesheet" href="owner_theme.css?v=7">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -39,7 +39,6 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
         <main class="main-content">
             <header class="page-header">
                 <div>
-                    <p class="today-label">SHOP MANAGEMENT</p>
                     <h1>Orders</h1>
                     <p class="page-subtitle">Keep track of what customers are waiting for.</p>
                 </div>
