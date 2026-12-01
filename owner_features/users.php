@@ -238,7 +238,7 @@ $user_role_labels = [
     <title>Users | ISTILO @ Nasugbu Enterprises</title>
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
-    <link rel="stylesheet" href="users.css?v=2">
+    <link rel="stylesheet" href="users.css?v=3">
     <link rel="stylesheet" href="../shared_theme.css?v=12">
     <link rel="stylesheet" href="owner_theme.css?v=7">
 </head>
