@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . DIRECTORY_SEPARATOR . "dbconn.php";
+require_once __DIR__ . DIRECTORY_SEPARATOR . "app_paths.php";
 
 
 // Auth
@@ -8,19 +9,19 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "dbconn.php";
 if(isset($_SESSION["username"]) && isset($_SESSION["role"])){
 
     if($_SESSION["role"] == "admin"){
-        header("Location: /admin/admin_panel.php");
+        header("Location: " . app_url("admin/admin_panel.php"));
         exit();
     }else if($_SESSION["role"] == "layout"){
-        header("Location: /layout/layout_work.php");
+        header("Location: " . app_url("layout/layout_work.php"));
         exit();
     }else if($_SESSION["role"] == "production"){
-        header("Location: /production/production.php");
+        header("Location: " . app_url("production/production.php"));
         exit();
     }else if($_SESSION["role"] == "qa"){
-        header("Location: /quality_inspect/quality_inspection.php");
+        header("Location: " . app_url("quality_inspect/quality_inspection.php"));
         exit();
     }else if($_SESSION["role"] == "owner"){
-        header("Location: /owner_features/dashboard.php");
+        header("Location: " . app_url("owner_features/dashboard.php"));
         exit();
     }
 }
@@ -44,7 +45,6 @@ if(isset($_POST["login"])){
             $user = $result->fetch_assoc();
 
             if(password_verify($login_password, $user['encrypted_password'])) {
-                echo "Success";
 
                 $_SESSION["user_id"]  = $user['user_id'] ?? $user['id'] ?? null;
                 $_SESSION["username"] = $user['username'];
@@ -52,19 +52,19 @@ if(isset($_POST["login"])){
                 $_SESSION["role"] = $user["role"];
 
                 if($_SESSION["role"] == "admin"){
-                    header("Location: /admin/admin_panel.php");
+                    header("Location: " . app_url("admin/admin_panel.php"));
                     exit();
                 }else if($_SESSION["role"] == "layout"){
-                    header("Location: /layout/layout_work.php");
+                    header("Location: " . app_url("layout/layout_work.php"));
                     exit();
                 }else if($_SESSION["role"] == "production"){
-                    header("Location: /production/production.php");
+                    header("Location: " . app_url("production/production.php"));
                     exit();
                 }else if($_SESSION["role"] == "qa"){
-                    header("Location: /quality_inspect/quality_inspection.php");
+                    header("Location: " . app_url("quality_inspect/quality_inspection.php"));
                     exit();
                 }else if($_SESSION["role"] == "owner"){
-                    header("Location: /owner_features/dashboard.php");
+                    header("Location: " . app_url("owner_features/dashboard.php"));
                     exit();
                 }
             }
