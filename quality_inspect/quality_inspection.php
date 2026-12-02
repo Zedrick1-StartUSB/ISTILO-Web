@@ -74,7 +74,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                         <h2 class="h5 mb-0" id="qa-incoming-title">Incoming from Production</h2>
                     </div>
                     <div class="table-responsive">
-                        <table class="table production-invoice-list qa-invoice-list qa-incoming-list mb-0">
+                        <table class="table production-invoice-list qa-invoice-list qa-work-list mb-0">
                             <thead>
                                 <tr>
                                     <th scope="col">Invoice ID</th>
@@ -84,7 +84,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                     <th scope="col">Action</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="qa-incoming-rows">
                                 <?php if ($qa_incoming_error !== ""): ?>
                                     <tr><td colspan="5" class="production-empty-state"><?= htmlspecialchars($qa_incoming_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                                 <?php elseif (count($qa_incoming_rows) > 0): ?>
@@ -95,9 +95,11 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                             <td><?= htmlspecialchars((string) ($row["services"] ?? "N/A"), ENT_QUOTES, "UTF-8") ?></td>
                                             <td><?= htmlspecialchars((string) ($row["quantity"] ?? "N/A"), ENT_QUOTES, "UTF-8") ?></td>
                                             <td>
-                                                <form method="post">
-                                                    <button class="btn btn-success btn-sm" type="submit" name="accept" value="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>">Accept</button>
-                                                </form>
+                                                <div class="qa-work-actions">
+                                                    <form method="post">
+                                                        <button class="btn btn-success btn-sm" type="submit" name="accept" value="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>">Accept</button>
+                                                    </form>
+                                                </div>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -124,7 +126,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                     <th scope="col">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="qa-work-rows">
                                 <?php if ($qa_working_error !== ""): ?>
                                         <tr><td colspan="5" class="production-empty-state"><?= htmlspecialchars($qa_working_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                                 <?php elseif (count($qa_working_rows) > 0): ?>
@@ -187,7 +189,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                 <th scope="col">TOTAL</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="qa-completed-rows">
                             <?php foreach ($qa_completed_projects as $row): ?>
                                 <?php $searchText = implode(" ", array_map("strval", [$row["invoice_id"] ?? "", $row["customer_name"] ?? "", $row["services"] ?? "", $row["completion_date"] ?? "", $row["price"] ?? ""])); ?>
                                 <tr data-qa-completed-row data-invoice-id="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>" data-search="<?= htmlspecialchars($searchText, ENT_QUOTES, "UTF-8") ?>">
@@ -241,6 +243,8 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
     <script src="quality_inspection.js?v=3"></script>
+    <script src="../live_table_refresh.js"></script>
+    <script src="quality_live_refresh.js"></script>
     <?php if ($qa_action_error !== "" && $qa_send_modal_values["invoice_id"] !== ""): ?>
         <script>
             document.addEventListener("DOMContentLoaded", function () {

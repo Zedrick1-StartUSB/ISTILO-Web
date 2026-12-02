@@ -64,7 +64,7 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
                 <div class="table-responsive">
                     <table class="table data-table align-middle mb-0">
                         <thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>DUE DATE</th><th>SERVICE</th><th>QTY</th><th>TOTAL</th><th>STATUS</th></tr></thead>
-                        <tbody>
+                        <tbody id="owner-orders-rows">
                             <?php if ($owner_orders !== []): ?>
                                 <?php foreach ($owner_orders as $order): ?>
                                     <?php
@@ -91,5 +91,7 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
             <footer class="dashboard-footer">ISTILO owner workspace</footer>
         </main>
     </div>
+    <script src="../live_table_refresh.js"></script>
+    <script src="owner_live_refresh.js"></script>
 </body>
 </html>

@@ -198,7 +198,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                         <th scope="col">ACTION</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="admin-invoice-rows">
                                     <?php if ($invoice_load_error !== ""): ?>
                                         <tr><td colspan="5"><?= htmlspecialchars($invoice_load_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                                     <?php elseif ($select_invoice_sql->num_rows > 0): ?>
@@ -263,7 +263,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                         <th scope="col">TOTAL</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="admin-completed-rows">
                                     <?php if ($completed_projects_sql->num_rows > 0): ?>
                                         <?php while ($row = $completed_projects_sql->fetch_assoc()): ?>
                                             <tr>
@@ -327,7 +327,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                         <th scope="col">VIEW</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="admin-to-ship-rows">
                                     <?php if ($to_ship_sql->num_rows > 0): ?>
                                         <?php while ($row = $to_ship_sql->fetch_assoc()): ?>
                                             <?php
@@ -471,5 +471,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
             </dialog>
         </main>
     </div>
+    <script src="../live_table_refresh.js"></script>
+    <script src="admin_live_refresh.js"></script>
 </body>
 </html>

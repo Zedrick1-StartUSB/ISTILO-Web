@@ -1,19 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
     var completedDialog = document.getElementById("qaCompletedDialog");
     var completedSearch = document.getElementById("qaCompletedSearch");
-    var completedRows = completedDialog
-        ? Array.from(completedDialog.querySelectorAll("[data-qa-completed-row]"))
-        : [];
-    var completedEmpty = completedDialog
-        ? completedDialog.querySelector("[data-qa-completed-empty]")
-        : null;
-
     document.querySelectorAll("[data-open-qa-completed]").forEach(function (button) {
         button.addEventListener("click", function () {
             if (completedDialog && typeof completedDialog.showModal === "function") {
                 completedDialog.showModal();
                 if (completedSearch) {
                     completedSearch.focus();
+                    completedSearch.dispatchEvent(new Event("input"));
                 }
             }
         });
@@ -39,6 +33,12 @@ document.addEventListener("DOMContentLoaded", function () {
         completedSearch.addEventListener("input", function () {
             var query = completedSearch.value.trim().toLocaleLowerCase();
             var visibleCount = 0;
+            var completedRows = completedDialog
+                ? Array.from(completedDialog.querySelectorAll("[data-qa-completed-row]"))
+                : [];
+            var completedEmpty = completedDialog
+                ? completedDialog.querySelector("[data-qa-completed-empty]")
+                : null;
 
             completedRows.forEach(function (row) {
                 var matches = /^\d+$/.test(query)

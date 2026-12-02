@@ -141,7 +141,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                     <th scope="col">ACTIONS</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="layout-working-rows">
                                 <?php if ($layout_working_error !== ""): ?>
                                     <tr><td colspan="6"><?= htmlspecialchars($layout_working_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                                 <?php elseif (count($layout_working_rows) > 0): ?>
@@ -272,5 +272,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
 
     <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
     <script src="layout_work.js?v=3"></script>
+    <script src="../live_table_refresh.js"></script>
+    <script src="layout_live_refresh.js"></script>
 </body>
 </html>

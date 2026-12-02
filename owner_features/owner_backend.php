@@ -90,9 +90,60 @@ function ownerLoadInvoiceTableRows(mysqli $conn): array
 {
     return ownerFetchAllRows(
         $conn,
-        "SELECT `invoice_id`, `customer_name`, `services`, `completion_date`, `price` "
-        . "FROM `invoices` ORDER BY `completion_date` ASC, `invoice_id` DESC"
+        "
+        SELECT
+            i.`invoice_id`,
+            i.`customer_name`,
+            i.`services`,
+            i.`completion_date`,
+            i.`price`,
+            CASE
+                WHEN EXISTS (
+                    SELECT 1 FROM `completed_job_orders` cjo WHERE cjo.`invoice_id` = i.`invoice_id`
+                ) THEN 'Complete'
+                WHEN EXISTS (
+                    SELECT 1 FROM `qa_work` qw WHERE qw.`invoice_id` = i.`invoice_id`
+                ) OR EXISTS (
+                    SELECT 1 FROM `qa_incoming` qi WHERE qi.`invoice_id` = i.`invoice_id`
+                ) THEN 'checking'
+                WHEN EXISTS (
+                    SELECT 1 FROM `layout_artist_work` law WHERE law.`invoice_id` = i.`invoice_id`
+                ) OR EXISTS (
+                    SELECT 1 FROM `layout_artist_incoming` lai WHERE lai.`invoice_id` = i.`invoice_id`
+                ) OR EXISTS (
+                    SELECT 1 FROM `production_work` pw WHERE pw.`invoice_id` = i.`invoice_id`
+                ) OR EXISTS (
+                    SELECT 1 FROM `production_incoming` pi WHERE pi.`invoice_id` = i.`invoice_id`
+                ) THEN 'Inprogress'
+                ELSE '—'
+            END AS `project_status`
+        FROM `invoices` i
+
+        UNION ALL
+
+        SELECT
+            cjo.`invoice_id`,
+            cjo.`customer_name`,
+            cjo.`services`,
+            cjo.`completion_date`,
+            cjo.`price`,
+            'Complete' AS `project_status`
+        FROM `completed_job_orders` cjo
+        WHERE NOT EXISTS (
+            SELECT 1 FROM `invoices` i WHERE i.`invoice_id` = cjo.`invoice_id`
+        )
+        ORDER BY `completion_date` ASC, `invoice_id` DESC
+        "
     );
+}
+
+function ownerCountInvoices(mysqli $conn): int
+{
+    $rows = ownerFetchAllRows(
+        $conn,
+        "SELECT COUNT(*) AS `invoice_count` FROM `invoices`"
+    );
+    return (int) ($rows[0]["invoice_count"] ?? 0);
 }
 
 function ownerCountCompletedProjects(mysqli $conn): int

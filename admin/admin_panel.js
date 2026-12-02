@@ -14,46 +14,50 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     var invoiceDetailsDialog = document.getElementById("invoice-details-dialog");
-    document.querySelectorAll("[data-view-invoice]").forEach(function (button) {
-        button.addEventListener("click", function () {
-            if (!invoiceDetailsDialog || typeof invoiceDetailsDialog.showModal !== "function") {
-                return;
+    document.addEventListener("click", function (event) {
+        var button = event.target instanceof Element
+            ? event.target.closest("[data-view-invoice]")
+            : null;
+        if (!invoiceDetailsDialog || typeof invoiceDetailsDialog.showModal !== "function") {
+            return;
+        }
+        if (!button) {
+            return;
+        }
+
+        var invoiceDetails;
+        try {
+            invoiceDetails = JSON.parse(button.getAttribute("data-invoice-details") || "{}");
+        } catch (error) {
+            console.error("Unable to read invoice details.", error);
+            return;
+        }
+
+        invoiceDetailsDialog.querySelectorAll("[data-invoice-detail]").forEach(function (field) {
+            var name = field.getAttribute("data-invoice-detail");
+            var value = invoiceDetails[name];
+            if (value === null || typeof value === "undefined" || value === "") {
+                value = "—";
             }
 
-            var invoiceDetails;
-            try {
-                invoiceDetails = JSON.parse(button.getAttribute("data-invoice-details") || "{}");
-            } catch (error) {
-                console.error("Unable to read invoice details.", error);
-                return;
+            if (name === "price" && Number.isFinite(Number(value))) {
+                value = new Intl.NumberFormat("en-PH", {
+                    style: "currency",
+                    currency: "PHP",
+                }).format(Number(value));
             }
 
-            invoiceDetailsDialog.querySelectorAll("[data-invoice-detail]").forEach(function (field) {
-                var name = field.getAttribute("data-invoice-detail");
-                var value = invoiceDetails[name];
-                if (value === null || typeof value === "undefined" || value === "") {
-                    value = "—";
-                }
-
-                if (name === "price" && Number.isFinite(Number(value))) {
-                    value = new Intl.NumberFormat("en-PH", {
-                        style: "currency",
-                        currency: "PHP",
-                    }).format(Number(value));
-                }
-
-                field.textContent = String(value);
-            });
-
-            var completeInvoiceInput = document.getElementById("complete-project-invoice-id");
-            if (completeInvoiceInput) {
-                completeInvoiceInput.value = String(invoiceDetails.invoice_id || "");
-            }
-
-            if (!invoiceDetailsDialog.open) {
-                invoiceDetailsDialog.showModal();
-            }
+            field.textContent = String(value);
         });
+
+        var completeInvoiceInput = document.getElementById("complete-project-invoice-id");
+        if (completeInvoiceInput) {
+            completeInvoiceInput.value = String(invoiceDetails.invoice_id || "");
+        }
+
+        if (!invoiceDetailsDialog.open) {
+            invoiceDetailsDialog.showModal();
+        }
     });
 
     document.querySelectorAll("[data-complete-project-form]").forEach(function (form) {

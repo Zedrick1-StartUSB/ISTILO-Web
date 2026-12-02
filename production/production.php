@@ -82,7 +82,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                 <th scope="col">Action</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="production-incoming-rows">
                             <?php if ($production_incoming_error !== ""): ?>
                                 <tr><td colspan="6" class="production-empty-state"><?= htmlspecialchars($production_incoming_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                             <?php elseif (count($production_incoming_rows) > 0): ?>
@@ -140,7 +140,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                 <th scope="col">Action</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="production-work-rows">
                             <?php if ($production_working_error !== ""): ?>
                                 <tr><td colspan="6" class="production-empty-state"><?= htmlspecialchars($production_working_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                             <?php elseif (count($production_working_rows) > 0): ?>
@@ -343,5 +343,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
             });
         </script>
     <?php endif; ?>
+    <script src="../live_table_refresh.js"></script>
+    <script src="production_live_refresh.js"></script>
 </body>
 </html>

@@ -9,12 +9,14 @@ if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "owner") {
 
 $owner_data_error = "";
 $owner_invoice_table_rows = [];
+$owner_invoice_count = 0;
 $owner_materials = [];
 $owner_users = [];
 $owner_completed_project_count = 0;
 try {
     require_once __DIR__ . DIRECTORY_SEPARATOR . "owner_backend.php";
     $owner_invoice_table_rows = ownerLoadInvoiceTableRows($conn);
+    $owner_invoice_count = ownerCountInvoices($conn);
     $owner_completed_project_count = ownerCountCompletedProjects($conn);
     $owner_materials = ownerLoadMaterials($conn);
     $owner_users = ownerLoadUsers($conn);
@@ -66,7 +68,7 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                 </article>
                 <article class="stat-card stat-card-lilac">
                     <div class="stat-heading"><span>Job orders</span></div>
-                    <p class="stat-value"><?= count($owner_invoice_table_rows) ?></p>
+                    <p class="stat-value"><?= $owner_invoice_count ?></p>
                     <p class="stat-foot"><span>Records in the invoices table</span></p>
                 </article>
                 <article class="stat-card stat-card-sage">
@@ -99,9 +101,10 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                                     <th>SERVICES</th>
                                     <th>COMPLETION DATE</th>
                                     <th>PRICE</th>
+                                    <th>PROJECT STATUS</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="owner-project-rows">
                                 <?php if ($owner_invoice_table_rows !== []): ?>
                                     <?php foreach ($owner_invoice_table_rows as $invoice): ?>
                                         <tr>
@@ -110,10 +113,11 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                                             <td><?= htmlspecialchars((string) ($invoice["services"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
                                             <td><?= htmlspecialchars(ownerFormatDate($invoice["completion_date"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
                                             <td><strong><?= htmlspecialchars(ownerFormatMoney($invoice["price"] ?? null), ENT_QUOTES, "UTF-8") ?></strong></td>
+                                            <td><?= htmlspecialchars((string) ($invoice["project_status"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <tr><td colspan="5">No invoice records are available.</td></tr>
+                                    <tr><td colspan="6">No invoice records are available.</td></tr>
                                 <?php endif; ?>
                             </tbody>
                         </table>
@@ -122,5 +126,7 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
             </section>
         </main>
     </div>
+    <script src="../live_table_refresh.js"></script>
+    <script src="owner_live_refresh.js"></script>
 </body>
 </html>
