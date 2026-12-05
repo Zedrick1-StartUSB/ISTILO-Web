@@ -269,14 +269,17 @@ function ownerBuildMaterialMetrics(array $materials): array
         "material_count" => count($materials),
         "total_units" => 0,
         "in_stock" => 0,
+        "low_stock" => 0,
         "out_of_stock" => 0,
     ];
 
     foreach ($materials as $material) {
-        $quantity = (int) ($material["quantity"] ?? 0);
+        $quantity = max(0, (int) ($material["quantity"] ?? 0));
         $metrics["total_units"] += $quantity;
-        if ($quantity > 0) {
+        if ($quantity >= 16) {
             $metrics["in_stock"]++;
+        } elseif ($quantity > 0) {
+            $metrics["low_stock"]++;
         } else {
             $metrics["out_of_stock"]++;
         }

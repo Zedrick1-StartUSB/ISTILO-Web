@@ -53,8 +53,9 @@ $material_swatch_classes = ["swatch-cream", "swatch-blue", "swatch-pink", "swatc
             <section class="page-stats" aria-label="Materials summary">
                 <article class="page-stat"><span>Material types</span><strong><?= (int) $owner_material_metrics["material_count"] ?></strong><small>In inventory</small></article>
                 <article class="page-stat"><span>Total units</span><strong><?= (int) $owner_material_metrics["total_units"] ?></strong><small>Recorded quantity</small></article>
-                <article class="page-stat"><span>In stock</span><strong><?= (int) $owner_material_metrics["in_stock"] ?></strong><small>Types with quantity above zero</small></article>
-                <article class="page-stat"><span>Out of stock</span><strong><?= (int) $owner_material_metrics["out_of_stock"] ?></strong><small>Types at zero quantity</small></article>
+                <article class="page-stat"><span>In stock</span><strong><?= (int) $owner_material_metrics["in_stock"] ?></strong><small>16 or more units</small></article>
+                <article class="page-stat"><span>Low stock</span><strong><?= (int) $owner_material_metrics["low_stock"] ?></strong><small>1–15 units</small></article>
+                <article class="page-stat"><span>Out of stock</span><strong><?= (int) $owner_material_metrics["out_of_stock"] ?></strong><small>Zero units</small></article>
             </section>
 
             <section class="panel page-panel" id="materials-table">
@@ -69,9 +70,17 @@ $material_swatch_classes = ["swatch-cream", "swatch-blue", "swatch-pink", "swatc
                             <?php if ($owner_materials !== []): ?>
                                 <?php foreach ($owner_materials as $index => $material): ?>
                                     <?php
-                                    $quantity = (int) ($material["quantity"] ?? 0);
-                                    $materialStatus = $quantity > 0 ? "In stock" : "Out of stock";
-                                    $materialStatusClass = $quantity > 0 ? "status-in-stock" : "status-low";
+                                    $quantity = max(0, (int) ($material["quantity"] ?? 0));
+                                    if ($quantity === 0) {
+                                        $materialStatus = "Out of stock";
+                                        $materialStatusClass = "status-out-of-stock";
+                                    } elseif ($quantity <= 15) {
+                                        $materialStatus = "Low stock";
+                                        $materialStatusClass = "status-low";
+                                    } else {
+                                        $materialStatus = "In stock";
+                                        $materialStatusClass = "status-in-stock";
+                                    }
                                     $swatchClass = $material_swatch_classes[$index % count($material_swatch_classes)];
                                     ?>
                                     <tr>

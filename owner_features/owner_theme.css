@@ -205,7 +205,8 @@
 }
 
 .dashboard-layout .status-packing,
-.dashboard-layout .status-low {
+.dashboard-layout .status-low,
+.dashboard-layout .status-out-of-stock {
     color: var(--owner-orange);
 }
 

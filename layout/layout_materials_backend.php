@@ -210,7 +210,7 @@ if ($materials_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                 }
 
                 $useMaterial = $conn->prepare(
-                    "UPDATE `layout_materials_holder` SET `quantity` = `quantity` - ? "
+                    "UPDATE `layout_materials_holder` SET `quantity` = GREATEST(0, `quantity` - ?) "
                     . "WHERE `" . $material_key_column . "` = ? AND `quantity` >= ?"
                 );
                 if ($useMaterial === false) {
