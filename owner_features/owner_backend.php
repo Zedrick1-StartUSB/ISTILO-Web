@@ -86,6 +86,46 @@ function ownerLoadHistoryLogs(mysqli $conn): array
     );
 }
 
+function ownerLoadProductionAttendanceHistory(mysqli $conn, string $date): array
+{
+    $statement = $conn->prepare(
+        "SELECT history.`emp_name`, history.`time_int`, history.`time_out`, "
+        . "CASE WHEN history.`time_out` >= history.`time_int` "
+        . "THEN TIMESTAMPDIFF(SECOND, history.`time_int`, history.`time_out`) ELSE NULL END AS `worked_seconds` "
+        . "FROM `production_attendance_history` history "
+        . "WHERE DATE(history.`time_int`) = ? "
+        . "ORDER BY history.`time_int` DESC, history.`emp_name` ASC"
+    );
+    if ($statement === false) {
+        throw new mysqli_sql_exception($conn->error);
+    }
+
+    $statement->bind_param("s", $date);
+    if (!$statement->execute()) {
+        throw new mysqli_sql_exception($statement->error);
+    }
+    if (!$statement->store_result()) {
+        throw new mysqli_sql_exception($statement->error);
+    }
+    $statement->bind_result(
+        $employeeName,
+        $timeIn,
+        $timeOut,
+        $workedSeconds
+    );
+    $rows = [];
+    while ($statement->fetch()) {
+        $rows[] = [
+            "emp_name" => $employeeName,
+            "time_int" => $timeIn,
+            "time_out" => $timeOut,
+            "worked_seconds" => $workedSeconds,
+        ];
+    }
+    $statement->close();
+    return $rows;
+}
+
 function ownerLoadInvoiceTableRows(mysqli $conn): array
 {
     return ownerFetchAllRows(

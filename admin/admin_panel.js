@@ -13,6 +13,99 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    var invoiceEditDialog = document.getElementById("admin-invoice-edit-dialog");
+    var invoiceEditForm = document.getElementById("admin-invoice-update-form");
+    var invoiceDeleteId = document.getElementById("delete-invoice-id");
+    var invoiceEditImage = document.getElementById("edit-reference-image");
+    var invoiceEditImageName = document.getElementById("edit-reference-image-name");
+    var currentInvoiceImageName = "Choose an image to upload";
+
+    document.addEventListener("click", function (event) {
+        var button = event.target instanceof Element
+            ? event.target.closest("[data-edit-invoice]")
+            : null;
+        if (!button || !invoiceEditDialog || typeof invoiceEditDialog.showModal !== "function") {
+            return;
+        }
+
+        var invoiceDetails;
+        try {
+            invoiceDetails = JSON.parse(button.getAttribute("data-invoice-details") || "{}");
+        } catch (error) {
+            console.error("Unable to read invoice details for editing.", error);
+            return;
+        }
+
+        if (!invoiceEditForm || !invoiceDeleteId) {
+            return;
+        }
+
+        invoiceEditForm.reset();
+        var fields = {
+            invoice_id: "edit-invoice-id",
+            customer_name: "edit-customer-name",
+            contact_number: "edit-customer-number",
+            customer_address: "edit-shipping-address",
+            landmarks: "edit-landmarks",
+            services: "edit-product-service",
+            quantity: "edit-quantity",
+            price: "edit-total-price",
+            completion_date: "edit-due-date",
+            notes: "edit-job-notes",
+        };
+        Object.keys(fields).forEach(function (name) {
+            var input = document.getElementById(fields[name]);
+            if (input) {
+                input.value = invoiceDetails[name] === null || typeof invoiceDetails[name] === "undefined"
+                    ? ""
+                    : String(invoiceDetails[name]);
+            }
+        });
+
+        var invoiceId = String(invoiceDetails.invoice_id || "");
+        invoiceDeleteId.value = invoiceId;
+        var invoiceIdLabel = invoiceEditDialog.querySelector("[data-edit-invoice-id-label]");
+        if (invoiceIdLabel) {
+            invoiceIdLabel.textContent = invoiceId;
+        }
+        if (invoiceEditImage) {
+            invoiceEditImage.value = "";
+        }
+        var fileName = String(invoiceDetails.file || "");
+        currentInvoiceImageName = fileName
+            ? "Current image: " + fileName
+            : "Choose an image to upload";
+        if (invoiceEditImageName) {
+            invoiceEditImageName.textContent = currentInvoiceImageName;
+        }
+
+        if (!invoiceEditDialog.open) {
+            invoiceEditDialog.showModal();
+        }
+    });
+
+    if (invoiceEditImage) {
+        invoiceEditImage.addEventListener("change", function () {
+            if (invoiceEditImage.files && invoiceEditImage.files.length) {
+                if (invoiceEditImageName) {
+                    invoiceEditImageName.textContent = invoiceEditImage.files[0].name;
+                }
+            } else if (invoiceEditImageName) {
+                invoiceEditImageName.textContent = currentInvoiceImageName;
+            }
+        });
+    }
+
+    var invoiceDeleteForm = document.getElementById("admin-invoice-delete-form");
+    if (invoiceDeleteForm) {
+        invoiceDeleteForm.addEventListener("submit", function (event) {
+            var invoiceId = invoiceDeleteId ? invoiceDeleteId.value : "";
+            if (!window.confirm("Delete invoice #" + invoiceId + "? This cannot be undone.")) {
+                event.preventDefault();
+            }
+        });
+    }
+
     var invoiceDetailsDialog = document.getElementById("invoice-details-dialog");
     document.addEventListener("click", function (event) {
         var button = event.target instanceof Element

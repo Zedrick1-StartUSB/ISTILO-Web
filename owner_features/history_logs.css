@@ -104,6 +104,40 @@
     text-align: center;
 }
 
+.production-workers-date-filter {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.production-workers-date-filter > div {
+    flex: 0 1 280px;
+}
+
+.production-workers-date-filter .form-label {
+    margin-bottom: 5px;
+}
+
+.production-workers-date-copy {
+    margin: 0 0 9px;
+    color: #81786f;
+    font-size: 11px;
+}
+
+.production-workers-table-wrap {
+    max-height: min(56vh, 500px);
+}
+
+.production-workers-table {
+    min-width: 720px;
+}
+
+.production-workers-table th,
+.production-workers-table td {
+    vertical-align: middle;
+}
+
 @media (max-width: 760px) {
     .page-header {
         margin-bottom: 20px;
@@ -143,5 +177,14 @@
     .history-table-wrap {
         margin-right: -13px;
         margin-left: -13px;
+    }
+
+    .production-workers-date-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .production-workers-date-filter > div {
+        flex-basis: auto;
     }
 }

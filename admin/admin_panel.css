@@ -564,6 +564,12 @@ textarea.form-control {
     box-shadow: 0 24px 70px rgba(34, 48, 39, 0.22);
 }
 
+#completed-project-dialog,
+#to-ship-dialog {
+    width: min(1320px, calc(100vw - 32px));
+    max-height: min(82vh, 780px);
+}
+
 .completed-project-dialog::backdrop {
     background: rgba(42, 55, 46, 0.5);
     backdrop-filter: blur(3px);
@@ -724,6 +730,151 @@ textarea.form-control {
 .invoice-details-content {
     max-height: min(58vh, 560px);
     overflow-y: auto;
+}
+
+.admin-invoice-edit-dialog {
+    height: min(88vh, 820px);
+}
+
+.admin-invoice-edit-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-invoice-edit-dialog > .completed-project-modal-heading,
+.admin-invoice-edit-footer {
+    flex: 0 0 auto;
+}
+
+.admin-invoice-edit-dialog > #admin-invoice-update-form {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+}
+
+.admin-invoice-edit-dialog > #admin-invoice-delete-form {
+    display: none;
+}
+
+.admin-invoice-log-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.invoice-table.admin-invoice-log-table thead th {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.admin-invoice-log-table th,
+.admin-invoice-log-table td {
+    width: 20%;
+    overflow-wrap: anywhere;
+    text-align: center;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+.invoice-table.admin-invoice-log-table tbody td {
+    white-space: normal;
+}
+
+.admin-invoice-log-table tbody td.h6 {
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.admin-invoice-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.admin-invoice-send-form {
+    margin: 0;
+}
+
+.admin-invoice-send-form .form-select {
+    width: 100%;
+    text-align: center;
+    text-align-last: center;
+}
+
+.admin-invoice-actions > .invoice-view-button {
+    align-self: center;
+}
+
+.admin-invoice-actions > .btn-success,
+.admin-invoice-actions > .invoice-view-button {
+    display: inline-flex;
+    width: 72px;
+    min-width: 72px;
+    height: 30px;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.admin-invoice-edit-content {
+    display: grid;
+    min-height: 0;
+    flex: 1 1 auto;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.admin-invoice-edit-content .form-card {
+    margin: 0;
+}
+
+.invoice-edit-id {
+    padding: 10px 12px;
+    border: 1px solid #e6ece5;
+    border-radius: 8px;
+    background: #f7faf7;
+    color: #78867c;
+    font-size: 10px;
+}
+
+.invoice-edit-id strong {
+    color: #435249;
+}
+
+.admin-invoice-edit-footer {
+    justify-content: space-between;
+    margin-top: 0;
+}
+
+.admin-invoice-edit-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.invoice-delete-button {
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid #e5c7c7;
+    border-radius: 7px;
+    background: #fff1f0;
+    color: #a14343;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.invoice-delete-button:hover {
+    border-color: #d7aaaa;
+    background: #fbe2e0;
 }
 
 .invoice-details-grid {
@@ -1095,6 +1246,15 @@ textarea.form-control {
     .completed-project-modal-footer {
         align-items: flex-start;
         padding: 12px 14px 14px;
+    }
+
+    .admin-invoice-edit-footer {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .admin-invoice-edit-footer-actions {
+        margin-left: auto;
     }
 
     .completed-project-modal-footer > span {

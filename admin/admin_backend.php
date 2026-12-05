@@ -45,6 +45,18 @@ function getInvoiceIdentifierColumn(array $columns): string
     return $primaryKeyColumn;
 }
 
+function removeAdminInvoiceReferenceImage(string $fileName): void
+{
+    if (!preg_match('/\A[a-f0-9]{32}\.(?:jpg|png)\z/', $fileName)) {
+        return;
+    }
+
+    $filePath = __DIR__ . DIRECTORY_SEPARATOR . "uploads" . DIRECTORY_SEPARATOR . $fileName;
+    if (is_file($filePath) && !unlink($filePath)) {
+        error_log("Unable to remove admin invoice reference image: " . $fileName);
+    }
+}
+
 $invoice_error = "";
 $invoice_success = "";
 $invoice_load_error = "";
@@ -55,6 +67,259 @@ $completed_projects_sql = false;
 $to_ship_load_error = "";
 $to_ship_sql = false;
 $show_invoice_logs = isset($_GET["view"]) && is_string($_GET["view"]) && $_GET["view"] === "logs";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update-invoice"])) {
+    $invoiceId = is_string($_POST["update-invoice"]) ? trim($_POST["update-invoice"]) : "";
+    $customerName = is_string($_POST["customer_name"] ?? null) ? trim($_POST["customer_name"]) : "";
+    $contactNumber = is_string($_POST["customer_number"] ?? null) ? trim($_POST["customer_number"]) : "";
+    $customerAddress = is_string($_POST["shipping_address"] ?? null) ? trim($_POST["shipping_address"]) : "";
+    $landmarks = is_string($_POST["landmarks"] ?? null) ? trim($_POST["landmarks"]) : "";
+    $services = is_string($_POST["product-service"] ?? null) ? trim($_POST["product-service"]) : "";
+    $quantityInput = is_string($_POST["quantity"] ?? null) ? trim($_POST["quantity"]) : "";
+    $priceInput = is_string($_POST["total-price"] ?? null) ? trim($_POST["total-price"]) : "";
+    $completionDate = is_string($_POST["due_date"] ?? null) ? trim($_POST["due_date"]) : "";
+    $notes = is_string($_POST["notes"] ?? null) ? trim($_POST["notes"]) : "";
+    $quantity = filter_var($quantityInput, FILTER_VALIDATE_INT, [
+        "options" => ["min_range" => 1],
+    ]);
+    $completionDateValue = DateTime::createFromFormat("!Y-m-d", $completionDate);
+    $validDate = $completionDateValue !== false && $completionDateValue->format("Y-m-d") === $completionDate;
+    $upload = $_FILES["reference_image"] ?? null;
+    $hasReferenceUpload = is_array($upload)
+        && ($upload["error"] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+    $newReferenceFileName = "";
+    $newReferenceFilePath = "";
+
+    if (
+        $invoiceId === ""
+        || $customerName === ""
+        || $contactNumber === ""
+        || $customerAddress === ""
+        || $services === ""
+        || $quantity === false
+        || !preg_match('/\A\d+(?:\.\d{1,2})?\z/', $priceInput)
+        || !$validDate
+    ) {
+        $invoice_action_error = "Complete all required fields with a valid quantity, amount, and target date.";
+    } elseif (
+        $hasReferenceUpload
+        && (
+            !is_array($upload)
+            || ($upload["error"] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
+            || !isset($upload["size"], $upload["tmp_name"])
+            || !is_string($upload["tmp_name"])
+            || (int) $upload["size"] > 10 * 1024 * 1024
+        )
+    ) {
+        $invoice_action_error = "The reference image must be a PNG or JPEG no larger than 10 MB.";
+    } else {
+        if ($hasReferenceUpload) {
+            $fileInfo = new finfo(FILEINFO_MIME_TYPE);
+            $mimeType = $fileInfo->file($upload["tmp_name"]);
+            $allowedMimeTypes = [
+                "image/jpeg" => "jpg",
+                "image/png" => "png",
+            ];
+
+            if (!isset($allowedMimeTypes[$mimeType])) {
+                $invoice_action_error = "The reference image must be a PNG or JPEG no larger than 10 MB.";
+            } else {
+                $uploadDirectory = __DIR__ . DIRECTORY_SEPARATOR . "uploads";
+                if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+                    $invoice_action_error = "The reference image could not be stored. Please try again.";
+                } else {
+                    $newReferenceFileName = bin2hex(random_bytes(16)) . "." . $allowedMimeTypes[$mimeType];
+                    $newReferenceFilePath = $uploadDirectory . DIRECTORY_SEPARATOR . $newReferenceFileName;
+                    if (!move_uploaded_file($upload["tmp_name"], $newReferenceFilePath)) {
+                        $invoice_action_error = "The reference image could not be stored. Please try again.";
+                        $newReferenceFileName = "";
+                        $newReferenceFilePath = "";
+                    }
+                }
+            }
+        }
+
+        if ($invoice_action_error === "") {
+            $transactionStarted = false;
+            $oldReferenceFileName = "";
+            $oldCompletionDate = "";
+            try {
+                $sourceColumns = getInvoiceTableColumns($conn, "admin_invoices");
+                $identifierColumn = getInvoiceIdentifierColumn($sourceColumns);
+                if ($identifierColumn === "" || !preg_match('/\A[A-Za-z0-9_]+\z/', $identifierColumn)) {
+                    throw new mysqli_sql_exception("No valid invoice identifier column was found.");
+                }
+
+                if (!$conn->begin_transaction()) {
+                    throw new mysqli_sql_exception($conn->error);
+                }
+                $transactionStarted = true;
+
+                $lockInvoice = $conn->prepare(
+                    "SELECT `file`, `completion_date` FROM `admin_invoices` "
+                    . "WHERE `" . $identifierColumn . "` = ? FOR UPDATE"
+                );
+                if ($lockInvoice === false) {
+                    throw new mysqli_sql_exception($conn->error);
+                }
+                $lockInvoice->bind_param("s", $invoiceId);
+                if (!$lockInvoice->execute()) {
+                    throw new mysqli_sql_exception($lockInvoice->error);
+                }
+                $lockInvoice->store_result();
+                if ($lockInvoice->num_rows !== 1) {
+                    $lockInvoice->close();
+                    throw new mysqli_sql_exception("The invoice is no longer available in Admin logs.");
+                }
+                $lockInvoice->bind_result($oldReferenceFileName, $oldCompletionDate);
+                if (!$lockInvoice->fetch()) {
+                    $lockInvoice->close();
+                    throw new mysqli_sql_exception("The invoice details could not be loaded.");
+                }
+                $lockInvoice->close();
+
+                if (
+                    $completionDate < date("Y-m-d")
+                    && $completionDate !== (string) $oldCompletionDate
+                ) {
+                    throw new mysqli_sql_exception("The target completion date cannot be in the past.");
+                }
+
+                $referenceFileName = $newReferenceFileName !== ""
+                    ? $newReferenceFileName
+                    : (string) $oldReferenceFileName;
+                $updateInvoice = $conn->prepare(
+                    "UPDATE `admin_invoices` SET `customer_name` = ?, `contact_number` = ?, "
+                    . "`customer_address` = ?, `landmarks` = ?, `services` = ?, `quantity` = ?, "
+                    . "`price` = ?, `completion_date` = ?, `notes` = ?, `file` = ? "
+                    . "WHERE `" . $identifierColumn . "` = ?"
+                );
+                if ($updateInvoice === false) {
+                    throw new mysqli_sql_exception($conn->error);
+                }
+                $price = (float) $priceInput;
+                $updateInvoice->bind_param(
+                    "sssssidssss",
+                    $customerName,
+                    $contactNumber,
+                    $customerAddress,
+                    $landmarks,
+                    $services,
+                    $quantity,
+                    $price,
+                    $completionDate,
+                    $notes,
+                    $referenceFileName,
+                    $invoiceId
+                );
+                if (!$updateInvoice->execute()) {
+                    throw new mysqli_sql_exception($updateInvoice->error);
+                }
+                $updateInvoice->close();
+
+                if (!$conn->commit()) {
+                    throw new mysqli_sql_exception($conn->error);
+                }
+                $transactionStarted = false;
+                if ($newReferenceFileName !== "") {
+                    removeAdminInvoiceReferenceImage((string) $oldReferenceFileName);
+                }
+                $invoice_action_success = "Invoice #" . $invoiceId . " updated successfully.";
+            } catch (mysqli_sql_exception $exception) {
+                if ($transactionStarted) {
+                    try {
+                        $conn->rollback();
+                    } catch (mysqli_sql_exception $rollbackException) {
+                        error_log("Unable to roll back admin invoice update: " . $rollbackException->getMessage());
+                    }
+                }
+                if ($newReferenceFilePath !== "" && is_file($newReferenceFilePath) && !unlink($newReferenceFilePath)) {
+                    error_log("Unable to remove unused admin invoice reference image: " . $newReferenceFileName);
+                }
+                error_log("Unable to update admin invoice: " . $exception->getMessage());
+                $invoice_action_error = "Invoice was not updated: " . $exception->getMessage();
+            }
+        }
+    }
+}
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete-invoice"])) {
+    $invoiceId = is_string($_POST["delete-invoice"]) ? trim($_POST["delete-invoice"]) : "";
+
+    if ($invoiceId === "") {
+        $invoice_action_error = "The invoice could not be identified.";
+    } else {
+        $transactionStarted = false;
+        $referenceFileName = "";
+        try {
+            $sourceColumns = getInvoiceTableColumns($conn, "admin_invoices");
+            $identifierColumn = getInvoiceIdentifierColumn($sourceColumns);
+            if ($identifierColumn === "" || !preg_match('/\A[A-Za-z0-9_]+\z/', $identifierColumn)) {
+                throw new mysqli_sql_exception("No valid invoice identifier column was found.");
+            }
+
+            if (!$conn->begin_transaction()) {
+                throw new mysqli_sql_exception($conn->error);
+            }
+            $transactionStarted = true;
+
+            $lockInvoice = $conn->prepare(
+                "SELECT `file` FROM `admin_invoices` WHERE `" . $identifierColumn . "` = ? FOR UPDATE"
+            );
+            if ($lockInvoice === false) {
+                throw new mysqli_sql_exception($conn->error);
+            }
+            $lockInvoice->bind_param("s", $invoiceId);
+            if (!$lockInvoice->execute()) {
+                throw new mysqli_sql_exception($lockInvoice->error);
+            }
+            $lockInvoice->store_result();
+            if ($lockInvoice->num_rows !== 1) {
+                $lockInvoice->close();
+                throw new mysqli_sql_exception("The invoice is no longer available in Admin logs.");
+            }
+            $lockInvoice->bind_result($referenceFileName);
+            if (!$lockInvoice->fetch()) {
+                $lockInvoice->close();
+                throw new mysqli_sql_exception("The invoice details could not be loaded.");
+            }
+            $lockInvoice->close();
+
+            $deleteInvoice = $conn->prepare(
+                "DELETE FROM `admin_invoices` WHERE `" . $identifierColumn . "` = ?"
+            );
+            if ($deleteInvoice === false) {
+                throw new mysqli_sql_exception($conn->error);
+            }
+            $deleteInvoice->bind_param("s", $invoiceId);
+            if (!$deleteInvoice->execute()) {
+                throw new mysqli_sql_exception($deleteInvoice->error);
+            }
+            if ($deleteInvoice->affected_rows !== 1) {
+                $deleteInvoice->close();
+                throw new mysqli_sql_exception("The invoice could not be removed from Admin logs.");
+            }
+            $deleteInvoice->close();
+
+            if (!$conn->commit()) {
+                throw new mysqli_sql_exception($conn->error);
+            }
+            $transactionStarted = false;
+            removeAdminInvoiceReferenceImage((string) $referenceFileName);
+            $invoice_action_success = "Invoice #" . $invoiceId . " deleted successfully.";
+        } catch (mysqli_sql_exception $exception) {
+            if ($transactionStarted) {
+                try {
+                    $conn->rollback();
+                } catch (mysqli_sql_exception $rollbackException) {
+                    error_log("Unable to roll back admin invoice deletion: " . $rollbackException->getMessage());
+                }
+            }
+            error_log("Unable to delete admin invoice: " . $exception->getMessage());
+            $invoice_action_error = "Invoice was not deleted: " . $exception->getMessage();
+        }
+    }
+}
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete-project"])) {
     $invoiceId = is_string($_POST["complete-project"]) ? trim($_POST["complete-project"]) : "";

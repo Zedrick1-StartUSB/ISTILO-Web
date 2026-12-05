@@ -46,6 +46,65 @@ function hasAttendanceTime($value): bool
         && $time !== "0000-00-00 00:00:00";
 }
 
+function formatAttendanceDateTimeInput($value): string
+{
+    if (!hasAttendanceTime($value)) {
+        return "";
+    }
+
+    $timestamp = strtotime((string) $value);
+    return $timestamp === false ? "" : date("Y-m-d\TH:i:s", $timestamp);
+}
+
+function parseAttendanceDateTimeInput(string $value, ?string &$databaseValue): bool
+{
+    $databaseValue = null;
+    if ($value === "") {
+        return true;
+    }
+
+    $inputFormat = strlen($value) === 16 ? "!Y-m-d\TH:i" : "!Y-m-d\TH:i:s";
+    $displayFormat = strlen($value) === 16 ? "Y-m-d\TH:i" : "Y-m-d\TH:i:s";
+    $dateTime = DateTime::createFromFormat($inputFormat, $value);
+    $errors = DateTime::getLastErrors();
+    if (
+        $dateTime === false
+        || ($errors !== false && ($errors["warning_count"] > 0 || $errors["error_count"] > 0))
+        || $dateTime->format($displayFormat) !== $value
+    ) {
+        return false;
+    }
+
+    $databaseValue = $dateTime->format("Y-m-d H:i:s");
+    return true;
+}
+
+function recordProductionAttendanceHistory(mysqli $conn, string $attendanceKeyColumn, string $attendanceKey): void
+{
+    if (!preg_match('/\A[A-Za-z0-9_]+\z/', $attendanceKeyColumn)) {
+        throw new mysqli_sql_exception("The attendance row identifier is invalid.");
+    }
+
+    $insertHistory = $conn->prepare(
+        "INSERT INTO `production_attendance_history` (`emp_name`, `time_int`, `time_out`) "
+        . "SELECT `emp_name`, `time_int`, `time_out` "
+        . "FROM `production_attendance` WHERE `" . $attendanceKeyColumn . "` = ? "
+        . "AND `time_int` IS NOT NULL AND `time_out` IS NOT NULL"
+    );
+    if ($insertHistory === false) {
+        throw new mysqli_sql_exception($conn->error);
+    }
+    $insertHistory->bind_param("s", $attendanceKey);
+    if (!$insertHistory->execute()) {
+        throw new mysqli_sql_exception($insertHistory->error);
+    }
+    if ($insertHistory->affected_rows !== 1) {
+        $insertHistory->close();
+        throw new mysqli_sql_exception("The attendance history record could not be saved.");
+    }
+    $insertHistory->close();
+}
+
 $attendance_rows = [];
 $attendance_error = "";
 $attendance_action_error = "";
@@ -55,6 +114,8 @@ $attendance_form_values = [
     "emp_name" => "",
     "task" => "",
     "attendance_key" => "",
+    "time_int" => "",
+    "time_out" => "",
 ];
 $attendance_key_column = "emp_name";
 $checked_in_count = 0;
@@ -99,11 +160,21 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
     $attendanceKey = is_string($_POST["attendance_key"] ?? null)
         ? trim($_POST["attendance_key"])
         : "";
+    $timeInInput = is_string($_POST["time_int"] ?? null) ? trim($_POST["time_int"]) : "";
+    $timeOutInput = is_string($_POST["time_out"] ?? null) ? trim($_POST["time_out"]) : "";
+    $timeFieldsAreStrings = is_string($_POST["time_int"] ?? null)
+        && is_string($_POST["time_out"] ?? null);
+    $timeInDatabaseValue = null;
+    $timeOutDatabaseValue = null;
+    $validTimeIn = $timeFieldsAreStrings && parseAttendanceDateTimeInput($timeInInput, $timeInDatabaseValue);
+    $validTimeOut = $timeFieldsAreStrings && parseAttendanceDateTimeInput($timeOutInput, $timeOutDatabaseValue);
 
     $attendance_form_values = [
-        "emp_name" => $employeeName,
+        "emp_name" => $action === "update_employee" ? $newEmployeeName : $employeeName,
         "task" => $task,
         "attendance_key" => $attendanceKey,
+        "time_int" => $timeInInput,
+        "time_out" => $timeOutInput,
     ];
     if ($action === "add_employee") {
         $attendance_modal_to_open = "addEmployeeModal";
@@ -117,7 +188,7 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
         if ($attendanceKey === "") {
             $attendance_action_error = "The employee could not be identified.";
         }
-    } elseif ($action === "rename_employee") {
+    } elseif ($action === "update_employee") {
         $attendance_modal_to_open = "manageEmployeeModal";
         if ($attendanceKey === "") {
             $attendance_action_error = "The employee could not be identified.";
@@ -125,6 +196,16 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
             $attendance_action_error = "Enter an employee name.";
         } elseif (strlen($newEmployeeName) > 255) {
             $attendance_action_error = "Employee names must be 255 characters or fewer.";
+        } elseif (!$validTimeIn || !$validTimeOut) {
+            $attendance_action_error = "Enter valid check-in and check-out date and time values.";
+        } elseif ($timeOutInput !== "" && $timeInInput === "") {
+            $attendance_action_error = "A check-in date and time is required when a check-out is entered.";
+        } elseif (
+            $timeInDatabaseValue !== null
+            && $timeOutDatabaseValue !== null
+            && $timeOutDatabaseValue < $timeInDatabaseValue
+        ) {
+            $attendance_action_error = "Check-out must be later than check-in.";
         }
     } elseif ($action === "delete_employee") {
         if ($attendanceKey === "") {
@@ -223,46 +304,60 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                     $updateTask->close();
                     $attendance_action_success = "Assigned task saved for " . $lockedEmployeeName . ".";
                     $attendance_modal_to_open = "";
-                } elseif ($action === "rename_employee") {
-                    if ($newEmployeeName === $lockedEmployeeName) {
-                        $attendance_action_success = "No name changes were made for " . $lockedEmployeeName . ".";
-                        $attendance_modal_to_open = "";
-                    } else {
-                        $findDuplicate = $conn->prepare(
-                            "SELECT 1 FROM `production_attendance` WHERE `emp_name` = ? "
-                            . "AND `" . $attendance_key_column . "` <> ? FOR UPDATE"
-                        );
-                        if ($findDuplicate === false) {
-                            throw new mysqli_sql_exception($conn->error);
-                        }
-                        $findDuplicate->bind_param("ss", $newEmployeeName, $attendanceKey);
-                        if (!$findDuplicate->execute()) {
-                            throw new mysqli_sql_exception($findDuplicate->error);
-                        }
-                        $findDuplicate->store_result();
-                        if ($findDuplicate->num_rows > 0) {
-                            $findDuplicate->close();
-                            throw new RuntimeException("An employee with that name already exists.");
-                        }
-                        $findDuplicate->close();
+                } elseif ($action === "update_employee") {
+                    $nameChanged = $newEmployeeName !== $lockedEmployeeName;
+                    $timeInChanged = ($lockedTimeIn === null ? null : (string) $lockedTimeIn) !== $timeInDatabaseValue;
+                    $timeOutChanged = ($lockedTimeOut === null ? null : (string) $lockedTimeOut) !== $timeOutDatabaseValue;
+                    $timesChanged = $timeInChanged || $timeOutChanged;
 
-                        $renameEmployee = $conn->prepare(
-                            "UPDATE `production_attendance` SET `emp_name` = ? "
+                    if (!$nameChanged && !$timesChanged) {
+                        $attendance_action_success = "No employee or attendance changes were made for " . $lockedEmployeeName . ".";
+                    } else {
+                        if ($nameChanged) {
+                            $findDuplicate = $conn->prepare(
+                                "SELECT 1 FROM `production_attendance` WHERE `emp_name` = ? "
+                                . "AND `" . $attendance_key_column . "` <> ? FOR UPDATE"
+                            );
+                            if ($findDuplicate === false) {
+                                throw new mysqli_sql_exception($conn->error);
+                            }
+                            $findDuplicate->bind_param("ss", $newEmployeeName, $attendanceKey);
+                            if (!$findDuplicate->execute()) {
+                                throw new mysqli_sql_exception($findDuplicate->error);
+                            }
+                            $findDuplicate->store_result();
+                            if ($findDuplicate->num_rows > 0) {
+                                $findDuplicate->close();
+                                throw new RuntimeException("An employee with that name already exists.");
+                            }
+                            $findDuplicate->close();
+                        }
+
+                        $updateEmployee = $conn->prepare(
+                            "UPDATE `production_attendance` SET `emp_name` = ?, `time_int` = ?, `time_out` = ? "
                             . "WHERE `" . $attendance_key_column . "` = ?"
                         );
-                        if ($renameEmployee === false) {
+                        if ($updateEmployee === false) {
                             throw new mysqli_sql_exception($conn->error);
                         }
-                        $renameEmployee->bind_param("ss", $newEmployeeName, $attendanceKey);
-                        if (!$renameEmployee->execute()) {
-                            throw new mysqli_sql_exception($renameEmployee->error);
+                        $updateEmployee->bind_param(
+                            "ssss",
+                            $newEmployeeName,
+                            $timeInDatabaseValue,
+                            $timeOutDatabaseValue,
+                            $attendanceKey
+                        );
+                        if (!$updateEmployee->execute()) {
+                            throw new mysqli_sql_exception($updateEmployee->error);
                         }
-                        if ($renameEmployee->affected_rows > 1) {
-                            $renameEmployee->close();
-                            throw new RuntimeException("The employee identifier does not uniquely identify one record.");
+                        if ($updateEmployee->affected_rows !== 1) {
+                            $updateEmployee->close();
+                            throw new RuntimeException("The employee attendance details could not be updated.");
                         }
-                        $renameEmployee->close();
-                        $attendance_action_success = "Employee renamed to " . $newEmployeeName . ".";
+                        $updateEmployee->close();
+                        $attendance_action_success = $nameChanged
+                            ? "Employee and attendance details updated for " . $newEmployeeName . "."
+                            : "Attendance times updated for " . $lockedEmployeeName . ".";
                     }
                     $attendance_modal_to_open = "";
                 } elseif ($action === "delete_employee") {
@@ -329,6 +424,7 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                         throw new RuntimeException("The employee identifier does not uniquely identify one record.");
                     }
                     $checkOut->close();
+                    recordProductionAttendanceHistory($conn, $attendance_key_column, $attendanceKey);
                     $attendance_action_success = $lockedEmployeeName . " checked out.";
                 }
             }
@@ -354,7 +450,7 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                 }
             }
             error_log("Unable to save Production attendance action: " . $exception->getMessage());
-            $attendance_action_error = "The attendance change could not be saved. Check the production_attendance table.";
+            $attendance_action_error = "The attendance change could not be saved. Check the attendance and history tables.";
         } catch (RuntimeException $exception) {
             if ($transactionStarted) {
                 try {
@@ -517,6 +613,8 @@ if ($attendance_error === "") {
                                                 data-bs-target="#manageEmployeeModal"
                                                 data-attendance-key="<?= htmlspecialchars($attendanceKey, ENT_QUOTES, "UTF-8") ?>"
                                                 data-employee="<?= htmlspecialchars($employeeName, ENT_QUOTES, "UTF-8") ?>"
+                                                data-time-in="<?= htmlspecialchars(formatAttendanceDateTimeInput($row["time_int"] ?? null), ENT_QUOTES, "UTF-8") ?>"
+                                                data-time-out="<?= htmlspecialchars(formatAttendanceDateTimeInput($row["time_out"] ?? null), ENT_QUOTES, "UTF-8") ?>"
                                             >Manage employee</button>
                                             </div>
                                         </td>
@@ -597,11 +695,21 @@ if ($attendance_error === "") {
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form method="post" id="renameEmployeeForm" class="mb-4">
-                        <input type="hidden" name="attendance_action" value="rename_employee">
-                        <input type="hidden" name="attendance_key" id="manageEmployeeRenameKey">
+                    <form method="post" id="updateEmployeeForm" class="mb-4">
+                        <input type="hidden" name="attendance_action" value="update_employee">
+                        <input type="hidden" name="attendance_key" id="manageEmployeeUpdateKey" value="<?= htmlspecialchars($attendance_modal_to_open === "manageEmployeeModal" ? $attendance_form_values["attendance_key"] : "", ENT_QUOTES, "UTF-8") ?>">
                         <label class="form-label" for="manageEmployeeName">Employee name</label>
-                        <input class="form-control" id="manageEmployeeName" name="new_emp_name" type="text" maxlength="255" required>
+                        <input class="form-control mb-3" id="manageEmployeeName" name="new_emp_name" type="text" maxlength="255" value="<?= htmlspecialchars($attendance_modal_to_open === "manageEmployeeModal" ? $attendance_form_values["emp_name"] : "", ENT_QUOTES, "UTF-8") ?>" required>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="manageEmployeeTimeIn">Time in</label>
+                                <input class="form-control" id="manageEmployeeTimeIn" name="time_int" type="datetime-local" step="1" value="<?= htmlspecialchars($attendance_modal_to_open === "manageEmployeeModal" ? $attendance_form_values["time_int"] : "", ENT_QUOTES, "UTF-8") ?>">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="manageEmployeeTimeOut">Time out</label>
+                                <input class="form-control" id="manageEmployeeTimeOut" name="time_out" type="datetime-local" step="1" value="<?= htmlspecialchars($attendance_modal_to_open === "manageEmployeeModal" ? $attendance_form_values["time_out"] : "", ENT_QUOTES, "UTF-8") ?>">
+                            </div>
+                        </div>
                     </form>
                     <hr>
                     <form method="post" onsubmit="return confirm('Delete this employee and their attendance record? This action cannot be undone.');">
@@ -611,7 +719,7 @@ if ($attendance_error === "") {
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit" form="renameEmployeeForm">Save name</button>
+                    <button class="btn btn-primary" type="submit" form="updateEmployeeForm">Save changes</button>
                 </div>
             </div>
         </div>
@@ -642,8 +750,10 @@ if ($attendance_error === "") {
             var employeeName = trigger.dataset.employee || "";
             var attendanceKey = trigger.dataset.attendanceKey || "";
             document.getElementById("manageEmployeeName").value = employeeName;
-            document.getElementById("manageEmployeeRenameKey").value = attendanceKey;
+            document.getElementById("manageEmployeeUpdateKey").value = attendanceKey;
             document.getElementById("manageEmployeeDeleteKey").value = attendanceKey;
+            document.getElementById("manageEmployeeTimeIn").value = trigger.dataset.timeIn || "";
+            document.getElementById("manageEmployeeTimeOut").value = trigger.dataset.timeOut || "";
         });
         <?php if ($attendance_modal_to_open !== ""): ?>
         document.addEventListener("DOMContentLoaded", function () {

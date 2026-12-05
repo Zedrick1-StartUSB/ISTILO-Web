@@ -188,14 +188,14 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                             </select>
                         </div>
                         <div class="table-responsive">
-                            <table class="table invoice-table align-middle mb-0">
+                            <table class="table invoice-table admin-invoice-log-table align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th scope="col">INVOICE NO.</th>
                                         <th scope="col">CUSTOMER</th>
                                         <th scope="col">TOTAL</th>
                                         <th scope="col">PASS TO</th>
-                                        <th scope="col">ACTION</th>
+                                        <th scope="col">ACTIONS</th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-invoice-rows">
@@ -207,13 +207,30 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                             <?php
                                             $invoiceId = (string) ($row["invoice_id"] ?? "");
                                             $sendFormId = "send-invoice-" . (++$sendFormIndex);
+                                            $invoiceDetails = [
+                                                "invoice_id" => $invoiceId,
+                                                "customer_name" => (string) ($row["customer_name"] ?? ""),
+                                                "contact_number" => (string) ($row["contact_number"] ?? ""),
+                                                "customer_address" => (string) ($row["customer_address"] ?? ""),
+                                                "landmarks" => (string) ($row["landmarks"] ?? ""),
+                                                "services" => (string) ($row["services"] ?? ""),
+                                                "quantity" => (string) ($row["quantity"] ?? ""),
+                                                "price" => (string) ($row["price"] ?? ""),
+                                                "completion_date" => (string) ($row["completion_date"] ?? ""),
+                                                "notes" => (string) ($row["notes"] ?? ""),
+                                                "file" => (string) ($row["file"] ?? ""),
+                                            ];
+                                            $invoiceDetailsJson = json_encode(
+                                                $invoiceDetails,
+                                                JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE
+                                            );
                                             ?>
                                             <tr>
-                                                <td><?= htmlspecialchars($invoiceId, ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars((string) $row["customer_name"], ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars((string) $row["price"], ENT_QUOTES, "UTF-8") ?></td>
+                                                <td class="h6"><?= htmlspecialchars($invoiceId, ENT_QUOTES, "UTF-8") ?></td>
+                                                <td class="h6"><?= htmlspecialchars((string) $row["customer_name"], ENT_QUOTES, "UTF-8") ?></td>
+                                                <td class="h6"><?= htmlspecialchars((string) $row["price"], ENT_QUOTES, "UTF-8") ?></td>
                                                 <td>
-                                                    <form id="<?= $sendFormId ?>" action="" method="POST">
+                                                    <form id="<?= $sendFormId ?>" class="admin-invoice-send-form" action="" method="POST">
                                                         <input type="hidden" name="send-to" value="<?= htmlspecialchars($invoiceId, ENT_QUOTES, "UTF-8") ?>">
                                                         <select name="department" class="form-select form-select-sm" required>
                                                             <option value="" selected disabled>Select department</option>
@@ -223,7 +240,17 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                                         </select>
                                                     </form>
                                                 </td>
-                                                <td><button class="btn btn-success" type="submit" form="<?= $sendFormId ?>">Send</button></td>
+                                                <td>
+                                                    <div class="admin-invoice-actions">
+                                                        <button class="btn btn-success" type="submit" form="<?= $sendFormId ?>">Send</button>
+                                                        <button
+                                                            class="invoice-view-button"
+                                                            type="button"
+                                                            data-edit-invoice
+                                                            data-invoice-details="<?= htmlspecialchars((string) $invoiceDetailsJson, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?>"
+                                                        >Update</button>
+                                                    </div>
+                                                </td>
                                             </tr>
                                         <?php endwhile; ?>
                                     <?php else: ?>
@@ -235,6 +262,108 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                     </section>
                 </div>
             </div>
+
+            <dialog class="completed-project-dialog invoice-details-dialog admin-invoice-edit-dialog" id="admin-invoice-edit-dialog" aria-labelledby="admin-invoice-edit-title">
+                <div class="completed-project-modal-heading">
+                    <div class="completed-project-title-group">
+                        <span class="completed-project-modal-icon" aria-hidden="true">✎</span>
+                        <div>
+                            <p class="panel-kicker">UPDATE RECORD</p>
+                            <h2 id="admin-invoice-edit-title">Update invoice</h2>
+                            <p>Edit the invoice details while it is still in Admin logs.</p>
+                        </div>
+                    </div>
+                    <button class="completed-project-close" type="button" data-close-admin-modal aria-label="Close update invoice">×</button>
+                </div>
+                <form id="admin-invoice-update-form" action="admin_panel.php?view=logs#invoice-logs" method="POST" enctype="multipart/form-data">
+                    <div class="completed-project-modal-content admin-invoice-edit-content">
+                        <input type="hidden" name="update-invoice" id="edit-invoice-id" value="">
+                        <div class="invoice-edit-id">Invoice ID: <strong data-edit-invoice-id-label></strong></div>
+                        <section class="form-card" aria-labelledby="edit-customer-heading">
+                            <div class="card-heading">
+                                <span class="step-number">01</span>
+                                <div>
+                                    <h3 id="edit-customer-heading">Customer information</h3>
+                                    <p>Who is this job order for?</p>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="edit-customer-name" class="form-label">Customer name</label>
+                                    <input type="text" class="form-control" id="edit-customer-name" name="customer_name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="edit-customer-number" class="form-label">Contact number</label>
+                                    <input type="tel" class="form-control" id="edit-customer-number" name="customer_number" required>
+                                </div>
+                                <div class="col-md-7">
+                                    <label for="edit-shipping-address" class="form-label">Address</label>
+                                    <input type="text" class="form-control" id="edit-shipping-address" name="shipping_address" required>
+                                </div>
+                                <div class="col-md-5">
+                                    <label for="edit-landmarks" class="form-label">Nearby landmark <span class="optional">(optional)</span></label>
+                                    <input type="text" class="form-control" id="edit-landmarks" name="landmarks">
+                                </div>
+                            </div>
+                        </section>
+                        <section class="form-card" aria-labelledby="edit-job-heading">
+                            <div class="card-heading">
+                                <span class="step-number">02</span>
+                                <div>
+                                    <h3 id="edit-job-heading">Job order details</h3>
+                                    <p>Add the requested item and quantity.</p>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label for="edit-product-service" class="form-label">Service/s Offered | Accepted</label>
+                                    <input type="text" class="form-control" id="edit-product-service" name="product-service" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="edit-quantity" class="form-label">Quantity</label>
+                                    <input type="number" class="form-control" id="edit-quantity" name="quantity" min="1" step="1" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="edit-total-price" class="form-label">Total Amount (₱)</label>
+                                    <input type="number" class="form-control" id="edit-total-price" name="total-price" min="0" step="0.01" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="edit-due-date" class="form-label">Target completion date</label>
+                                    <input type="date" class="form-control" id="edit-due-date" name="due_date" min="<?= htmlspecialchars(date("Y-m-d"), ENT_QUOTES, "UTF-8") ?>" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="edit-job-notes" class="form-label">Job order notes <span class="optional">(optional)</span></label>
+                                    <textarea class="form-control" id="edit-job-notes" name="notes" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="form-card" aria-labelledby="edit-image-heading">
+                            <div class="card-heading">
+                                <span class="step-number">03</span>
+                                <div>
+                                    <h3 id="edit-image-heading">Reference image</h3>
+                                    <p>Keep the current image or upload a replacement.</p>
+                                </div>
+                            </div>
+                            <label for="edit-reference-image" class="upload-area">
+                                <span class="upload-icon">↑</span>
+                                <span><strong id="edit-reference-image-name">Choose an image to upload</strong><small>PNG, JPG, or JPEG · Maximum 10 MB</small></span>
+                                <input type="file" id="edit-reference-image" name="reference_image" accept="image/png,image/jpeg" data-max-size="10485760">
+                            </label>
+                        </section>
+                    </div>
+                </form>
+                <form id="admin-invoice-delete-form" action="admin_panel.php?view=logs#invoice-logs" method="POST">
+                    <input type="hidden" name="delete-invoice" id="delete-invoice-id" value="">
+                </form>
+                <div class="completed-project-modal-footer admin-invoice-edit-footer">
+                    <button class="invoice-delete-button" type="submit" form="admin-invoice-delete-form">Delete invoice</button>
+                    <div class="admin-invoice-edit-footer-actions">
+                        <button class="completed-project-dismiss" type="button" data-close-admin-modal>Cancel</button>
+                        <button class="project-completed-button" type="submit" form="admin-invoice-update-form">Save changes</button>
+                    </div>
+                </div>
+            </dialog>
 
             <dialog class="completed-project-dialog" id="completed-project-dialog" aria-labelledby="completed-project-title">
                 <div class="completed-project-modal-heading">

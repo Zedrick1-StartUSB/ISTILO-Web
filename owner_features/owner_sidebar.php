@@ -5,6 +5,7 @@ $owner_nav_items = [
     "materials" => ["label" => "Materials", "href" => "materials.php"],
     "users" => ["label" => "Users", "href" => "users.php"],
     "history" => ["label" => "History Logs", "href" => "history_logs.php"],
+    "production_workers" => ["label" => "Production workers", "href" => "history_logs.php?workers=1"],
 ];
 $owner_sidebar_name = trim((string) ($_SESSION["fullname"] ?? ""));
 if ($owner_sidebar_name === "") {

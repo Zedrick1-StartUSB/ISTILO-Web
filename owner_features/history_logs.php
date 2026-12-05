@@ -9,12 +9,54 @@ if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "owner") {
 
 $owner_data_error = "";
 $owner_history_logs = [];
+$owner_production_attendance_history = [];
+$owner_workers_error = "";
+$owner_workers_date = date("Y-m-d");
+$owner_workers_modal_should_open = array_key_exists("workers", $_GET);
+if ($owner_workers_modal_should_open && array_key_exists("workers_date", $_GET)) {
+    $requestedWorkersDate = is_string($_GET["workers_date"]) ? trim($_GET["workers_date"]) : "";
+    $requestedWorkersDateValue = DateTime::createFromFormat("!Y-m-d", $requestedWorkersDate);
+    if (
+        $requestedWorkersDateValue === false
+        || $requestedWorkersDateValue->format("Y-m-d") !== $requestedWorkersDate
+    ) {
+        $owner_workers_error = "Choose a valid date.";
+    } else {
+        $owner_workers_date = $requestedWorkersDate;
+    }
+}
+
 try {
     require_once __DIR__ . DIRECTORY_SEPARATOR . "owner_backend.php";
     $owner_history_logs = ownerLoadHistoryLogs($conn);
 } catch (mysqli_sql_exception $exception) {
     error_log("Unable to load Owner history logs: " . $exception->getMessage());
     $owner_data_error = "History logs could not be loaded. Check that the history_logs table has been created.";
+}
+
+if ($owner_workers_modal_should_open && $owner_workers_error === "") {
+    try {
+        require_once __DIR__ . DIRECTORY_SEPARATOR . "owner_backend.php";
+        $owner_production_attendance_history = ownerLoadProductionAttendanceHistory($conn, $owner_workers_date);
+    } catch (mysqli_sql_exception $exception) {
+        error_log("Unable to load Owner Production attendance history: " . $exception->getMessage());
+        $owner_workers_error = "Production worker history could not be loaded. Check the production attendance history table.";
+    }
+}
+
+function ownerFormatProductionDateTime($value): string
+{
+    if ($value === null) {
+        return "—";
+    }
+
+    $value = trim((string) $value);
+    if ($value === "" || $value === "00:00:00" || $value === "0000-00-00 00:00:00") {
+        return "—";
+    }
+
+    $timestamp = strtotime($value);
+    return $timestamp === false ? (string) $value : date("M j, Y g:i A", $timestamp);
 }
 
 ?>
@@ -33,7 +75,10 @@ try {
 </head>
 <body>
     <div class="dashboard-layout">
-        <?php $owner_active_page = "history"; require __DIR__ . DIRECTORY_SEPARATOR . "owner_sidebar.php"; ?>
+        <?php
+        $owner_active_page = $owner_workers_modal_should_open ? "production_workers" : "history";
+        require __DIR__ . DIRECTORY_SEPARATOR . "owner_sidebar.php";
+        ?>
 
         <main class="main-content">
             <header class="page-header">
@@ -86,6 +131,75 @@ try {
             <footer class="dashboard-footer">ISTILO owner workspace</footer>
         </main>
     </div>
+    <div class="modal fade" id="productionWorkersModal" tabindex="-1" aria-labelledby="productionWorkersModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <p class="overline mb-1">PRODUCTION ATTENDANCE</p>
+                        <h2 class="modal-title h5 mb-0" id="productionWorkersModalTitle">Production workers</h2>
+                    </div>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="production-workers-date-filter" method="GET" action="history_logs.php">
+                        <input type="hidden" name="workers" value="1">
+                        <div>
+                            <label class="form-label" for="productionWorkersDate">Search by date</label>
+                            <input class="form-control" id="productionWorkersDate" name="workers_date" type="date" value="<?= htmlspecialchars($owner_workers_date, ENT_QUOTES, "UTF-8") ?>" required>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </form>
+
+                    <?php if ($owner_workers_error !== ""): ?>
+                        <p class="alert alert-danger mb-0" role="alert"><?= htmlspecialchars($owner_workers_error, ENT_QUOTES, "UTF-8") ?></p>
+                    <?php else: ?>
+                        <p class="production-workers-date-copy">
+                            Attendance records for <?= htmlspecialchars(date("F j, Y", strtotime($owner_workers_date)), ENT_QUOTES, "UTF-8") ?>.
+                        </p>
+                        <div class="history-table-wrap production-workers-table-wrap">
+                            <table class="history-table production-workers-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Employee</th>
+                                        <th scope="col">Time in</th>
+                                        <th scope="col">Time out</th>
+                                        <th scope="col">Hours worked</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php if ($owner_production_attendance_history === []): ?>
+                                        <tr>
+                                            <td class="history-empty" colspan="4">No attendance records found for this date.</td>
+                                        </tr>
+                                    <?php else: ?>
+                                        <?php foreach ($owner_production_attendance_history as $row): ?>
+                                            <?php
+                                            $workedSeconds = $row["worked_seconds"];
+                                            $workedHours = $workedSeconds === null || !is_numeric($workedSeconds)
+                                                ? "—"
+                                                : number_format((int) $workedSeconds / 3600, 2) . " h";
+                                            ?>
+                                            <tr>
+                                                <td><?= htmlspecialchars((string) ($row["emp_name"] ?? "—"), ENT_QUOTES, "UTF-8") ?></td>
+                                                <td><?= htmlspecialchars(ownerFormatProductionDateTime($row["time_int"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
+                                                <td><?= htmlspecialchars(ownerFormatProductionDateTime($row["time_out"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
+                                                <td><?= htmlspecialchars($workedHours, ENT_QUOTES, "UTF-8") ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../bootstrap_template/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             var search = document.getElementById("historyInvoiceSearch");
@@ -104,6 +218,14 @@ try {
                 if (emptyRow) emptyRow.hidden = visibleCount > 0 || rows.length === 0;
             });
         });
+        <?php if ($owner_workers_modal_should_open): ?>
+        document.addEventListener("DOMContentLoaded", function () {
+            var modal = document.getElementById("productionWorkersModal");
+            if (modal) {
+                bootstrap.Modal.getOrCreateInstance(modal).show();
+            }
+        });
+        <?php endif; ?>
     </script>
 </body>
 </html>
