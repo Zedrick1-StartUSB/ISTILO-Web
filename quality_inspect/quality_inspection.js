@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (completedSearch) {
         completedSearch.addEventListener("input", function () {
-            var query = completedSearch.value.trim().toLocaleLowerCase();
+            var query = completedSearch.value.trim().replace(/^#\s*/, "").toLocaleLowerCase();
             var visibleCount = 0;
             var completedRows = completedDialog
                 ? Array.from(completedDialog.querySelectorAll("[data-qa-completed-row]"))
@@ -41,9 +41,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 : null;
 
             completedRows.forEach(function (row) {
-                var matches = /^\d+$/.test(query)
-                    ? (row.dataset.invoiceId || "").trim() === query
-                    : (row.dataset.search || "").toLocaleLowerCase().includes(query);
+                var searchText = (row.dataset.search || "")
+                    .replace(/#\s*/g, "")
+                    .toLocaleLowerCase();
+                var matches = query === "" || searchText.includes(query);
                 row.hidden = !matches;
                 if (matches) {
                     visibleCount += 1;

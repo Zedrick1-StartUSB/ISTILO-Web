@@ -11,7 +11,7 @@ $owner_data_error = "";
 $account_error = "";
 $account_success = "";
 $modal_to_reopen = "create";
-$account_values = ["fullname" => "", "department" => "", "role" => ""];
+$account_values = ["fullname" => "", "username" => "", "department" => "", "role" => ""];
 $edit_values = ["user_id" => "", "fullname" => "", "username" => "", "department" => "", "role" => ""];
 $owner_users = [];
 try {
@@ -19,14 +19,20 @@ try {
 
     if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "create_account") {
         $account_values["fullname"] = is_string($_POST["fullname"] ?? null) ? trim($_POST["fullname"]) : "";
+        $account_values["username"] = is_string($_POST["username"] ?? null) ? trim($_POST["username"]) : "";
         $account_values["department"] = is_string($_POST["department"] ?? null) ? strtolower(trim($_POST["department"])) : "";
         $account_values["role"] = is_string($_POST["role"] ?? null) ? strtolower(trim($_POST["role"])) : "";
+        $username = $account_values["username"];
         $password = is_string($_POST["password"] ?? null) ? $_POST["password"] : "";
         $confirmPassword = is_string($_POST["confirm_password"] ?? null) ? $_POST["confirm_password"] : "";
         $departmentRoles = ["admin" => "admin", "layout" => "layout", "production" => "production", "qa" => "qa", "owner" => "owner"];
 
         if (!hash_equals($_SESSION["owner_account_csrf"] ?? "", is_string($_POST["csrf_token"] ?? null) ? $_POST["csrf_token"] : "")) {
             $account_error = "Your session expired. Refresh the page and try again.";
+        } elseif ($username === "") {
+            $account_error = "Enter a username.";
+        } elseif (mb_strlen($username, "UTF-8") > 20) {
+            $account_error = "Username must be 20 characters or fewer.";
         } elseif ($account_values["fullname"] === "" || $password === "" || $confirmPassword === "") {
             $account_error = "Complete all required fields.";
         } elseif (strlen($account_values["fullname"]) > 50) {
@@ -38,49 +44,39 @@ try {
         } elseif (strlen($password) < 8) {
             $account_error = "Password must be at least 8 characters.";
         } else {
-            $transliteratedName = iconv("UTF-8", "ASCII//TRANSLIT//IGNORE", $account_values["fullname"]);
-            $baseUsername = strtolower($transliteratedName !== false ? $transliteratedName : $account_values["fullname"]);
-            $baseUsername = trim((string) preg_replace('/[^a-z0-9]+/', '.', $baseUsername), ".");
-            if ($baseUsername === "") {
-                $baseUsername = "user";
-            }
-            $baseUsername = substr($baseUsername, 0, 20);
-            $username = $baseUsername;
-            $suffix = 1;
             $findUsername = $conn->prepare("SELECT `username` FROM `users` WHERE `username` = ? LIMIT 1");
             if ($findUsername === false) {
                 throw new mysqli_sql_exception($conn->error);
             }
-            do {
-                $findUsername->bind_param("s", $username);
-                if (!$findUsername->execute()) {
-                    throw new mysqli_sql_exception($findUsername->error);
-                }
-                $findUsername->store_result();
-                $exists = $findUsername->num_rows > 0;
-                $findUsername->free_result();
-                if ($exists) {
-                    $suffixText = (string) $suffix++;
-                    $username = substr($baseUsername, 0, max(1, 19 - strlen($suffixText))) . "." . $suffixText;
-                }
-            } while ($exists);
+            $findUsername->bind_param("s", $username);
+            if (!$findUsername->execute()) {
+                throw new mysqli_sql_exception($findUsername->error);
+            }
+            if (!$findUsername->store_result()) {
+                throw new mysqli_sql_exception($findUsername->error);
+            }
+            $usernameExists = $findUsername->num_rows > 0;
             $findUsername->close();
 
-            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-            if ($hashedPassword === false) {
-                throw new RuntimeException("Password hashing failed.");
+            if ($usernameExists) {
+                $account_error = "That username is already in use.";
+            } else {
+                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+                if ($hashedPassword === false) {
+                    throw new RuntimeException("Password hashing failed.");
+                }
+                $insertUser = $conn->prepare("INSERT INTO `users` (`fullname`, `username`, `department`, `role`, `encrypted_password`) VALUES (?, ?, ?, ?, ?)");
+                if ($insertUser === false) {
+                    throw new mysqli_sql_exception($conn->error);
+                }
+                $insertUser->bind_param("sssss", $account_values["fullname"], $username, $account_values["department"], $account_values["role"], $hashedPassword);
+                if (!$insertUser->execute()) {
+                    throw new mysqli_sql_exception($insertUser->error);
+                }
+                $insertUser->close();
+                $account_success = "Account created. Login username: " . $username;
+                $account_values = ["fullname" => "", "username" => "", "department" => "", "role" => ""];
             }
-            $insertUser = $conn->prepare("INSERT INTO `users` (`fullname`, `username`, `department`, `role`, `encrypted_password`) VALUES (?, ?, ?, ?, ?)");
-            if ($insertUser === false) {
-                throw new mysqli_sql_exception($conn->error);
-            }
-            $insertUser->bind_param("sssss", $account_values["fullname"], $username, $account_values["department"], $account_values["role"], $hashedPassword);
-            if (!$insertUser->execute()) {
-                throw new mysqli_sql_exception($insertUser->error);
-            }
-            $insertUser->close();
-            $account_success = "Account created. Login username: " . $username;
-            $account_values = ["fullname" => "", "department" => "", "role" => ""];
         }
     } elseif ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "update_account") {
         $modal_to_reopen = "edit";
@@ -342,11 +338,12 @@ $user_role_labels = [
                                 <input type="hidden" name="action" value="create_account">
                                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($owner_account_csrf, ENT_QUOTES, "UTF-8") ?>">
                                 <div class="mb-3"><label class="form-label" for="accountName">Name</label><input class="form-control" id="accountName" name="fullname" type="text" maxlength="50" autocomplete="name" required value="<?= htmlspecialchars($account_values["fullname"], ENT_QUOTES, "UTF-8") ?>"></div>
+                                <div class="mb-3"><label class="form-label" for="accountUsername">Username</label><input class="form-control" id="accountUsername" name="username" type="text" maxlength="20" autocomplete="username" required value="<?= htmlspecialchars($account_values["username"], ENT_QUOTES, "UTF-8") ?>"></div>
                                 <div class="mb-3"><label class="form-label" for="accountDepartment">Department</label><select class="form-select" id="accountDepartment" name="department" required><option value="">Choose a department</option><?php foreach (["admin" => "Admin", "layout" => "Layout", "production" => "Production", "qa" => "Quality Assurance", "owner" => "Owner"] as $value => $label): ?><option value="<?= $value ?>" <?= $account_values["department"] === $value ? "selected" : "" ?>><?= $label ?></option><?php endforeach; ?></select></div>
                                 <div class="mb-3"><label class="form-label" for="accountRole">Role</label><select class="form-select" id="accountRole" name="role" required><option value="">Choose a role</option><?php foreach (["admin" => "Administrator", "layout" => "Layout", "production" => "Production", "qa" => "Quality assurance", "owner" => "Owner"] as $value => $label): ?><option value="<?= $value ?>" <?= $account_values["role"] === $value ? "selected" : "" ?>><?= $label ?></option><?php endforeach; ?></select></div>
                                 <div class="mb-3"><label class="form-label" for="accountPassword">Password</label><input class="form-control" id="accountPassword" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
                                 <div><label class="form-label" for="accountConfirmPassword">Confirm password</label><input class="form-control" id="accountConfirmPassword" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required></div>
-                                <p class="form-text mb-0 mt-3">A login username will be generated from the name.</p>
+                                <p class="form-text mb-0 mt-3">Usernames must be unique and 20 characters or fewer.</p>
                             </div>
                             <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Create account</button></div>
                         </form>

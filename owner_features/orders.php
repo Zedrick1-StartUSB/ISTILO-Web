@@ -30,10 +30,10 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="orders.css">
     <link rel="stylesheet" href="../shared_theme.css?v=12">
-    <link rel="stylesheet" href="owner_theme.css?v=7">
+    <link rel="stylesheet" href="owner_theme.css?v=8">
 </head>
 <body>
-    <div class="dashboard-layout">
+    <div class="dashboard-layout owner-viewport-page owner-orders-page">
         <?php $owner_active_page = "orders"; require __DIR__ . DIRECTORY_SEPARATOR . "owner_sidebar.php"; ?>
 
         <main class="main-content">
@@ -59,7 +59,11 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
             <section class="panel page-panel" id="orders-table">
                 <div class="panel-heading page-panel-heading">
                     <div><h2>All invoices</h2><p>Customer orders and their current workflow stage</p></div>
-                    <span class="subtle-badge"><?= (int) $owner_invoice_metrics["invoice_count"] ?> records</span>
+                    <div class="owner-table-tools">
+                        <label class="visually-hidden" for="owner-orders-search">Search by invoice ID</label>
+                        <input class="form-control owner-table-search" id="owner-orders-search" type="search" data-owner-table-search="#owner-orders-rows" placeholder="Search by invoice ID" autocomplete="off">
+                        <span class="subtle-badge"><?= (int) $owner_invoice_metrics["invoice_count"] ?> records</span>
+                    </div>
                 </div>
                 <div class="table-responsive">
                     <table class="table data-table align-middle mb-0">
@@ -82,8 +86,9 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>
-                                <tr><td colspan="7">No invoice records are available.</td></tr>
+                                <tr data-owner-empty><td colspan="7">No invoice records are available.</td></tr>
                             <?php endif; ?>
+                            <tr data-owner-search-empty hidden><td colspan="7">No orders match your search.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -93,5 +98,6 @@ $owner_invoice_metrics = ownerBuildInvoiceMetrics($owner_orders);
     </div>
     <script src="../live_table_refresh.js"></script>
     <script src="owner_live_refresh.js"></script>
+    <script src="owner_table_search.js?v=2"></script>
 </body>
 </html>

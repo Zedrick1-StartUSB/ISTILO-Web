@@ -774,7 +774,7 @@ if ($select_invoice_sql === false && $invoice_load_error === "") {
 try {
     $completed_projects_sql = $conn->query(
         "SELECT `invoice_id`, `customer_name`, `services`, `completion_date`, `price` "
-        . "FROM `completed_job_orders` ORDER BY `completion_date` ASC, `invoice_id` DESC"
+        . "FROM `completed_job_orders` ORDER BY `invoice_id` ASC"
     );
     if ($completed_projects_sql === false) {
         $completed_project_load_error = "Completed projects could not be loaded: " . $conn->error;
@@ -789,7 +789,7 @@ try {
         "SELECT `invoice_id`, `customer_name`, `contact_number`, `customer_address`, `landmarks`, "
         . "`services`, `quantity`, `price`, `completion_date`, `notes`, `file`, "
         . "`pass_admin`, `pass_layout`, `pass_production`, `pass_qa` "
-        . "FROM `invoices` ORDER BY `completion_date` ASC, `invoice_id` DESC"
+        . "FROM `invoices` ORDER BY `invoice_id` ASC"
     );
     if ($to_ship_sql === false) {
         $to_ship_load_error = "Invoices to ship could not be loaded: " . $conn->error;

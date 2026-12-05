@@ -1069,10 +1069,6 @@ textarea.form-control {
     max-width: 320px;
 }
 
-.status-filter {
-    max-width: 160px;
-}
-
 .invoice-table {
     min-width: 720px;
     color: #66746b;
@@ -1262,8 +1258,7 @@ textarea.form-control {
         line-height: 1.5;
     }
 
-    .search-input,
-    .status-filter {
+    .search-input {
         max-width: none;
     }
 

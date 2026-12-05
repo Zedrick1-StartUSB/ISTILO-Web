@@ -179,13 +179,6 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                             <label for="log-search" class="visually-hidden">Search invoices</label>
                             <input class="form-control search-input" id="log-search" type="search"
                                 placeholder="Search customer or invoice number">
-                            <label for="status-filter" class="visually-hidden">Filter by status</label>
-                            <select class="form-select status-filter" id="status-filter">
-                                <option>All statuses</option>
-                                <option>Pending</option>
-                                <option>In progress</option>
-                                <option>Completed</option>
-                            </select>
                         </div>
                         <div class="table-responsive">
                             <table class="table invoice-table admin-invoice-log-table align-middle mb-0">

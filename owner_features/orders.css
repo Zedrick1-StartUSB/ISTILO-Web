@@ -67,25 +67,40 @@
 }
 
 .data-table {
-    min-width: 650px;
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
     color: #766f67;
-    font-size: 10px;
+    font-size: 11px;
+}
+
+.data-table tr > :nth-child(1) { width: 10%; }
+.data-table tr > :nth-child(2) { width: 16%; }
+.data-table tr > :nth-child(3) { width: 14%; }
+.data-table tr > :nth-child(4) { width: 23%; }
+.data-table tr > :nth-child(5) { width: 8%; }
+.data-table tr > :nth-child(6) { width: 12%; }
+.data-table tr > :nth-child(7) { width: 17%; }
+
+.data-table th,
+.data-table td {
+    overflow-wrap: anywhere;
 }
 
 .data-table thead th {
-    padding: 12px 10px;
+    padding: 6px 5px;
     border-bottom-color: #eee9e1;
     color: #a29a91;
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.7px;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .data-table tbody td {
-    padding: 12px 10px;
+    padding: 8px 5px;
     border-bottom-color: #f2eee8;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .data-table tbody tr:last-child td {
@@ -95,6 +110,52 @@
 .data-table td strong {
     color: #514a43;
     font-weight: 600;
+}
+
+.owner-orders-page .main-content {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.owner-orders-page .page-header,
+.owner-orders-page .page-stats,
+.owner-orders-page .dashboard-footer {
+    flex: 0 0 auto;
+}
+
+.owner-orders-page .page-panel {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.owner-orders-page .page-panel-heading {
+    flex: 0 0 auto;
+}
+
+.owner-orders-page .owner-table-search {
+    width: 185px;
+}
+
+.owner-orders-page .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.owner-orders-page .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--owner-white, #fff);
 }
 
 .status-delivered {
@@ -111,6 +172,39 @@
 @media (max-width: 760px) {
     .page-header {
         margin-bottom: 20px;
+    }
+
+    .owner-orders-page .page-header {
+        margin-bottom: 12px;
+    }
+
+    .owner-orders-page .page-stats {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .owner-orders-page .page-stat {
+        min-height: 88px;
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .owner-orders-page .page-panel {
+        padding: 12px 13px 6px;
+    }
+
+    .owner-orders-page .page-panel-heading {
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+    }
+
+    .owner-orders-page .owner-table-tools {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .owner-orders-page .owner-table-search {
+        width: min(190px, 65%);
     }
 }
 
@@ -150,5 +244,10 @@
 
     .page-panel-heading {
         align-items: flex-start;
+    }
+
+    .owner-orders-page .page-stat {
+        min-height: 80px;
+        padding: 8px;
     }
 }

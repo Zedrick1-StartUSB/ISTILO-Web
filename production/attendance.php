@@ -89,7 +89,8 @@ function recordProductionAttendanceHistory(mysqli $conn, string $attendanceKeyCo
         "INSERT INTO `production_attendance_history` (`emp_name`, `time_int`, `time_out`) "
         . "SELECT `emp_name`, `time_int`, `time_out` "
         . "FROM `production_attendance` WHERE `" . $attendanceKeyColumn . "` = ? "
-        . "AND `time_int` IS NOT NULL AND `time_out` IS NOT NULL"
+        . "AND `time_int` IS NOT NULL AND `time_int` <> '0000-00-00 00:00:00' "
+        . "AND `time_out` IS NOT NULL AND `time_out` <> '0000-00-00 00:00:00'"
     );
     if ($insertHistory === false) {
         throw new mysqli_sql_exception($conn->error);
@@ -211,7 +212,7 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
         if ($attendanceKey === "") {
             $attendance_action_error = "The employee could not be identified.";
         }
-    } elseif (in_array($action, ["check_in", "check_out"], true)) {
+    } elseif (in_array($action, ["check_in", "check_out", "auto_check_out", "reset_attendance"], true)) {
         if ($attendanceKey === "") {
             $attendance_action_error = "The employee could not be identified.";
         }
@@ -263,7 +264,10 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                 $attendance_action_success = "";
             } else {
                 $lockEmployee = $conn->prepare(
-                    "SELECT `emp_name`, `time_int`, `time_out` FROM `production_attendance` "
+                    "SELECT `emp_name`, `time_int`, `time_out`, "
+                    . "TIMESTAMPDIFF(SECOND, `time_int`, CURRENT_TIMESTAMP()) AS `seconds_worked`, "
+                    . "TIMESTAMPDIFF(SECOND, `time_out`, CURRENT_TIMESTAMP()) AS `seconds_since_checkout` "
+                    . "FROM `production_attendance` "
                     . "WHERE `" . $attendance_key_column . "` = ? FOR UPDATE"
                 );
                 if ($lockEmployee === false) {
@@ -278,7 +282,13 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                     $lockEmployee->close();
                     throw new RuntimeException("The selected employee is no longer available or is not uniquely identified.");
                 }
-                $lockEmployee->bind_result($lockedEmployeeName, $lockedTimeIn, $lockedTimeOut);
+                $lockEmployee->bind_result(
+                    $lockedEmployeeName,
+                    $lockedTimeIn,
+                    $lockedTimeOut,
+                    $lockedSecondsWorked,
+                    $lockedSecondsSinceCheckout
+                );
                 if (!$lockEmployee->fetch()) {
                     $lockEmployee->close();
                     throw new mysqli_sql_exception("The employee attendance record could not be read.");
@@ -377,6 +387,30 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                     }
                     $deleteEmployee->close();
                     $attendance_action_success = $lockedEmployeeName . " was deleted from Production attendance.";
+                } elseif ($action === "reset_attendance") {
+                    $canResetAttendance = hasAttendanceTime($lockedTimeIn)
+                        && hasAttendanceTime($lockedTimeOut)
+                        && $lockedSecondsSinceCheckout !== null
+                        && (int) $lockedSecondsSinceCheckout >= 43200;
+                    if ($canResetAttendance) {
+                        $resetAttendance = $conn->prepare(
+                            "UPDATE `production_attendance` SET `time_int` = NULL, `time_out` = NULL "
+                            . "WHERE `" . $attendance_key_column . "` = ? "
+                            . "AND `time_int` IS NOT NULL AND `time_out` IS NOT NULL"
+                        );
+                        if ($resetAttendance === false) {
+                            throw new mysqli_sql_exception($conn->error);
+                        }
+                        $resetAttendance->bind_param("s", $attendanceKey);
+                        if (!$resetAttendance->execute()) {
+                            throw new mysqli_sql_exception($resetAttendance->error);
+                        }
+                        if ($resetAttendance->affected_rows !== 1) {
+                            $resetAttendance->close();
+                            throw new RuntimeException("The employee attendance could not be reset.");
+                        }
+                        $resetAttendance->close();
+                    }
                 } elseif ($action === "check_in") {
                     $hasTimeIn = hasAttendanceTime($lockedTimeIn);
                     $hasTimeOut = hasAttendanceTime($lockedTimeOut);
@@ -385,7 +419,7 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                     }
 
                     $checkIn = $conn->prepare(
-                        "UPDATE `production_attendance` SET `time_int` = CURRENT_TIME(), `time_out` = NULL "
+                        "UPDATE `production_attendance` SET `time_int` = CURRENT_TIMESTAMP(), `time_out` = NULL "
                         . "WHERE `" . $attendance_key_column . "` = ?"
                     );
                     if ($checkIn === false) {
@@ -404,28 +438,39 @@ if ($attendance_error === "" && $_SERVER["REQUEST_METHOD"] === "POST") {
                 } else {
                     $hasTimeIn = hasAttendanceTime($lockedTimeIn);
                     $hasTimeOut = hasAttendanceTime($lockedTimeOut);
-                    if (!$hasTimeIn || $hasTimeOut) {
+                    $autoCheckoutIsNotDue = $action === "auto_check_out"
+                        && (
+                            !$hasTimeIn
+                            || $hasTimeOut
+                            || $lockedSecondsWorked === null
+                            || (int) $lockedSecondsWorked < 36000
+                        );
+                    if ($autoCheckoutIsNotDue) {
+                        $attendance_action_success = "";
+                    } elseif (!$hasTimeIn || $hasTimeOut) {
                         throw new RuntimeException($lockedEmployeeName . " is not currently checked in.");
-                    }
-
-                    $checkOut = $conn->prepare(
-                        "UPDATE `production_attendance` SET `time_out` = CURRENT_TIME() "
-                        . "WHERE `" . $attendance_key_column . "` = ?"
-                    );
-                    if ($checkOut === false) {
-                        throw new mysqli_sql_exception($conn->error);
-                    }
-                    $checkOut->bind_param("s", $attendanceKey);
-                    if (!$checkOut->execute()) {
-                        throw new mysqli_sql_exception($checkOut->error);
-                    }
-                    if ($checkOut->affected_rows > 1) {
+                    } else {
+                        $checkOut = $conn->prepare(
+                            "UPDATE `production_attendance` SET `time_out` = CURRENT_TIMESTAMP() "
+                            . "WHERE `" . $attendance_key_column . "` = ?"
+                        );
+                        if ($checkOut === false) {
+                            throw new mysqli_sql_exception($conn->error);
+                        }
+                        $checkOut->bind_param("s", $attendanceKey);
+                        if (!$checkOut->execute()) {
+                            throw new mysqli_sql_exception($checkOut->error);
+                        }
+                        if ($checkOut->affected_rows !== 1) {
+                            $checkOut->close();
+                            throw new RuntimeException("The employee attendance could not be checked out.");
+                        }
                         $checkOut->close();
-                        throw new RuntimeException("The employee identifier does not uniquely identify one record.");
+                        recordProductionAttendanceHistory($conn, $attendance_key_column, $attendanceKey);
+                        $attendance_action_success = $action === "auto_check_out"
+                            ? ""
+                            : $lockedEmployeeName . " checked out.";
                     }
-                    $checkOut->close();
-                    recordProductionAttendanceHistory($conn, $attendance_key_column, $attendanceKey);
-                    $attendance_action_success = $lockedEmployeeName . " checked out.";
                 }
             }
 
@@ -468,7 +513,9 @@ if ($attendance_error === "") {
     try {
         $attendanceQuery = $conn->query(
             "SELECT `" . $attendance_key_column . "` AS `attendance_key`, "
-            . "`emp_name`, `task`, `time_int`, `time_out` "
+            . "`emp_name`, `task`, `time_int`, `time_out`, "
+            . "TIMESTAMPDIFF(SECOND, `time_int`, CURRENT_TIMESTAMP()) AS `seconds_worked`, "
+            . "TIMESTAMPDIFF(SECOND, `time_out`, CURRENT_TIMESTAMP()) AS `seconds_since_checkout` "
             . "FROM `production_attendance` ORDER BY `emp_name` ASC"
         );
         if ($attendanceQuery === false) {
@@ -606,6 +653,17 @@ if ($attendance_error === "") {
                                                     <button class="btn btn-sm btn-success" type="submit" name="attendance_action" value="check_in">Check in</button>
                                                 <?php endif; ?>
                                             </form>
+                                            <?php if ($hasTimeIn && !$hasTimeOut): ?>
+                                                <form method="post" class="d-none attendance-timer-form" data-threshold-seconds="36000" data-elapsed-seconds="<?= (int) ($row["seconds_worked"] ?? 0) ?>">
+                                                    <input type="hidden" name="attendance_action" value="auto_check_out">
+                                                    <input type="hidden" name="attendance_key" value="<?= htmlspecialchars($attendanceKey, ENT_QUOTES, "UTF-8") ?>">
+                                                </form>
+                                            <?php elseif ($hasTimeIn && $hasTimeOut): ?>
+                                                <form method="post" class="d-none attendance-timer-form" data-threshold-seconds="43200" data-elapsed-seconds="<?= (int) ($row["seconds_since_checkout"] ?? 0) ?>">
+                                                    <input type="hidden" name="attendance_action" value="reset_attendance">
+                                                    <input type="hidden" name="attendance_key" value="<?= htmlspecialchars($attendanceKey, ENT_QUOTES, "UTF-8") ?>">
+                                                </form>
+                                            <?php endif; ?>
                                             <button
                                                 class="btn btn-sm btn-navy"
                                                 type="button"
@@ -755,6 +813,27 @@ if ($attendance_error === "") {
             document.getElementById("manageEmployeeTimeIn").value = trigger.dataset.timeIn || "";
             document.getElementById("manageEmployeeTimeOut").value = trigger.dataset.timeOut || "";
         });
+        var attendanceTimerForms = Array.from(document.querySelectorAll(".attendance-timer-form"));
+        var nextAttendanceTimerForm = null;
+        var nextAttendanceTimerDelay = Infinity;
+        attendanceTimerForms.forEach(function (form) {
+            var thresholdSeconds = Number.parseInt(form.dataset.thresholdSeconds, 10);
+            var elapsedSeconds = Number.parseInt(form.dataset.elapsedSeconds, 10);
+            if (!Number.isFinite(thresholdSeconds) || !Number.isFinite(elapsedSeconds)) {
+                return;
+            }
+
+            var delay = Math.max(0, thresholdSeconds - elapsedSeconds) * 1000;
+            if (delay < nextAttendanceTimerDelay) {
+                nextAttendanceTimerForm = form;
+                nextAttendanceTimerDelay = delay;
+            }
+        });
+        if (nextAttendanceTimerForm && <?= $attendance_action_error === "" ? "true" : "false" ?>) {
+            window.setTimeout(function () {
+                nextAttendanceTimerForm.submit();
+            }, nextAttendanceTimerDelay);
+        }
         <?php if ($attendance_modal_to_open !== ""): ?>
         document.addEventListener("DOMContentLoaded", function () {
             var modal = document.getElementById(<?= json_encode($attendance_modal_to_open) ?>);

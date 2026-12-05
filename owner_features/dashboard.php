@@ -41,10 +41,10 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="../shared_theme.css?v=12">
-    <link rel="stylesheet" href="owner_theme.css?v=7">
+    <link rel="stylesheet" href="owner_theme.css?v=8">
 </head>
 <body>
-    <div class="dashboard-layout">
+    <div class="dashboard-layout owner-viewport-page owner-dashboard-page">
         <?php $owner_active_page = "dashboard"; require __DIR__ . DIRECTORY_SEPARATOR . "owner_sidebar.php"; ?>
 
         <main class="main-content" id="overview">
@@ -90,7 +90,11 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                             <h2>Current invoices</h2>
                             <p>Invoice details recorded in the system.</p>
                         </div>
-                        <a class="view-all-link" href="orders.php">View all orders</a>
+                        <div class="owner-table-tools">
+                            <label class="visually-hidden" for="owner-dashboard-search">Search by invoice ID</label>
+                            <input class="form-control owner-table-search" id="owner-dashboard-search" type="search" data-owner-table-search="#owner-project-rows" placeholder="Search by invoice ID" autocomplete="off">
+                            <a class="view-all-link" href="orders.php">View all orders</a>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table class="table orders-table align-middle mb-0">
@@ -117,8 +121,9 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <tr><td colspan="6">No invoice records are available.</td></tr>
+                                    <tr data-owner-empty><td colspan="6">No invoice records are available.</td></tr>
                                 <?php endif; ?>
+                                <tr data-owner-search-empty hidden><td colspan="6">No invoices match your search.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -128,5 +133,6 @@ $owner_first_name = preg_split('/\s+/', $owner_name)[0] ?? "Owner";
     </div>
     <script src="../live_table_refresh.js"></script>
     <script src="owner_live_refresh.js"></script>
+    <script src="owner_table_search.js?v=2"></script>
 </body>
 </html>
