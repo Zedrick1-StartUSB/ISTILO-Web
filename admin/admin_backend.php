@@ -335,7 +335,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete-project"])) 
             $transactionStarted = true;
 
             $lockInvoice = $conn->prepare(
-                "SELECT 1 FROM `invoices` WHERE `invoice_id` = ? FOR UPDATE"
+                "SELECT `pass_admin`, `pass_layout`, `pass_production`, `pass_qa` "
+                . "FROM `invoices` WHERE `invoice_id` = ? FOR UPDATE"
             );
             if ($lockInvoice === false) {
                 throw new mysqli_sql_exception($conn->error);
@@ -349,7 +350,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete-project"])) 
                 $lockInvoice->close();
                 throw new mysqli_sql_exception("The invoice is no longer available to complete.");
             }
+            $lockInvoice->bind_result($passAdmin, $passLayout, $passProduction, $passQa);
+            if (!$lockInvoice->fetch()) {
+                $lockInvoice->close();
+                throw new mysqli_sql_exception("The invoice department statuses could not be read.");
+            }
             $lockInvoice->close();
+
+            foreach ([$passAdmin, $passLayout, $passProduction, $passQa] as $departmentStatus) {
+                if (strtoupper(trim((string) $departmentStatus)) !== "PASS") {
+                    throw new mysqli_sql_exception("The project cannot be completed until all four departments have passed it.");
+                }
+            }
 
             $moveInvoice = $conn->prepare(
                 "INSERT INTO `completed_job_orders` "

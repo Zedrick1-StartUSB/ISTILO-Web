@@ -131,6 +131,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                         <tr><td colspan="5" class="production-empty-state"><?= htmlspecialchars($qa_working_error, ENT_QUOTES, "UTF-8") ?></td></tr>
                                 <?php elseif (count($qa_working_rows) > 0): ?>
                                     <?php foreach ($qa_working_rows as $row): ?>
+                                        <?php $qaAlreadyPassed = strtoupper(trim((string) ($row["pass_qa"] ?? ""))) === "PASS"; ?>
                                         <tr>
                                             <td><?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?></td>
                                             <td><?= htmlspecialchars((string) ($row["customer_name"] ?? "Invoice details unavailable"), ENT_QUOTES, "UTF-8") ?></td>
@@ -139,7 +140,7 @@ if (preg_match('/\s+(\S)/', $profileName, $profileMatches) === 1) {
                                             <td>
                                                 <div class="qa-work-actions">
                                                     <form method="post" action="quality_inspection.php" onsubmit="return confirm('Complete QA for this invoice?')">
-                                                        <button class="btn btn-success btn-sm" type="submit" name="complete" value="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>">Complete</button>
+                                                        <button class="btn btn-success btn-sm" type="submit" name="complete" value="<?= htmlspecialchars((string) ($row["invoice_id"] ?? ""), ENT_QUOTES, "UTF-8") ?>" <?= $qaAlreadyPassed ? "disabled" : "" ?>><?= $qaAlreadyPassed ? "Passed" : "Complete" ?></button>
                                                     </form>
                                                     <button
                                                         class="btn btn-outline-primary btn-sm"

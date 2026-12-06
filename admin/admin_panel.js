@@ -148,6 +148,16 @@ document.addEventListener("DOMContentLoaded", function () {
             completeInvoiceInput.value = String(invoiceDetails.invoice_id || "");
         }
 
+        var completeProjectButton = invoiceDetailsDialog.querySelector("[data-complete-project-form] button[type='submit']");
+        if (completeProjectButton) {
+            var allDepartmentsPassed = button.getAttribute("data-all-departments-passed") === "true"
+                || invoiceDetails.all_departments_passed === true;
+            completeProjectButton.disabled = !allDepartmentsPassed;
+            completeProjectButton.title = allDepartmentsPassed
+                ? "All four departments have passed this project."
+                : "All four departments must pass this project before it can be completed.";
+        }
+
         if (!invoiceDetailsDialog.open) {
             invoiceDetailsDialog.showModal();
         }

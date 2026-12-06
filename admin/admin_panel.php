@@ -20,7 +20,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
     <link rel="stylesheet" href="../bootstrap_template/css/bootstrap.min.css">
     <link rel="stylesheet" href="admin_panel.css">
     <link rel="stylesheet" href="../shared_theme.css?v=12">
-    <script src="admin_panel.js" defer></script>
+    <script src="admin_panel.js?v=2" defer></script>
 </head>
 <body>
     <div class="admin-app">
@@ -461,6 +461,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                             ];
                                             $invoiceDetails = [
                                                 "invoice_id" => (string) ($row["invoice_id"] ?? ""),
+                                                "all_departments_passed" => !in_array(false, $passStatuses, true),
                                                 "customer_name" => (string) ($row["customer_name"] ?? ""),
                                                 "contact_number" => (string) ($row["contact_number"] ?? ""),
                                                 "customer_address" => (string) ($row["customer_address"] ?? ""),
@@ -493,6 +494,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                                                         class="invoice-view-button"
                                                         type="button"
                                                         data-view-invoice
+                                                        data-all-departments-passed="<?= !in_array(false, $passStatuses, true) ? "true" : "false" ?>"
                                                         data-invoice-details="<?= htmlspecialchars((string) $invoiceDetailsJson, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?>"
                                                     >View</button>
                                                 </td>
@@ -581,7 +583,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . "admin_backend.php";
                             </div>
                             <form method="POST" action="admin_panel.php?view=logs#invoice-logs" data-complete-project-form>
                                 <input type="hidden" name="complete-project" id="complete-project-invoice-id" value="">
-                                <button class="project-completed-button" type="submit">Project Completed</button>
+                                <button class="project-completed-button" type="submit" disabled>Project Completed</button>
                             </form>
                         </div>
                     </dl>

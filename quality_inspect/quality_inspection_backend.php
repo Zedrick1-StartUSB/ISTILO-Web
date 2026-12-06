@@ -374,45 +374,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete"])) {
             }
             $verifyQaPassed->close();
 
-            $moveToCompleted = $conn->prepare(
-                "INSERT INTO `completed_job_orders` "
-                . "(`invoice_id`, `customer_name`, `contact_number`, `customer_address`, `landmarks`, "
-                . "`services`, `quantity`, `price`, `completion_date`, `notes`, `file`, `pass_admin`, "
-                . "`pass_layout`, `pass_production`, `pass_qa`) "
-                . "SELECT `invoice_id`, `customer_name`, `contact_number`, `customer_address`, `landmarks`, "
-                . "`services`, `quantity`, `price`, `completion_date`, `notes`, `file`, `pass_admin`, "
-                . "`pass_layout`, `pass_production`, `pass_qa` "
-                . "FROM `invoices` WHERE `" . $statusIdColumn . "` = ?"
-            );
-            if ($moveToCompleted === false) {
-                throw new mysqli_sql_exception($conn->error);
-            }
-            $moveToCompleted->bind_param("s", $invoiceId);
-            if (!$moveToCompleted->execute()) {
-                throw new mysqli_sql_exception($moveToCompleted->error);
-            }
-            if ($moveToCompleted->affected_rows !== 1) {
-                $moveToCompleted->close();
-                throw new mysqli_sql_exception("The invoice could not be moved to Completed Projects.");
-            }
-            $moveToCompleted->close();
-
-            $removeInvoice = $conn->prepare(
-                "DELETE FROM `invoices` WHERE `" . $statusIdColumn . "` = ?"
-            );
-            if ($removeInvoice === false) {
-                throw new mysqli_sql_exception($conn->error);
-            }
-            $removeInvoice->bind_param("s", $invoiceId);
-            if (!$removeInvoice->execute()) {
-                throw new mysqli_sql_exception($removeInvoice->error);
-            }
-            if ($removeInvoice->affected_rows !== 1) {
-                $removeInvoice->close();
-                throw new mysqli_sql_exception("The invoice could not be removed from active invoices.");
-            }
-            $removeInvoice->close();
-
             $removeQaWork = $conn->prepare(
                 "DELETE FROM `qa_work` WHERE `invoice_id` = ?"
             );
@@ -425,7 +386,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete"])) {
             }
             if ($removeQaWork->affected_rows !== 1) {
                 $removeQaWork->close();
-                throw new mysqli_sql_exception("The completed invoice could not be removed from QA Work.");
+                throw new mysqli_sql_exception("The passed invoice could not be removed from QA Work.");
             }
             $removeQaWork->close();
 
@@ -433,7 +394,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["complete"])) {
                 throw new mysqli_sql_exception($conn->error);
             }
             $transactionStarted = false;
-            $qa_action_success = "QA completed and invoice #" . $invoiceId . " moved to Completed Projects.";
+            $qa_action_success = "QA passed for invoice #" . $invoiceId . ". The invoice remains available for Admin review.";
         } catch (mysqli_sql_exception $exception) {
             if ($transactionStarted) {
                 try {
@@ -503,7 +464,7 @@ if ($invoiceIdColumn !== "") {
 
     try {
         $workingInvoices = "
-            SELECT qw.`invoice_id`, i.`customer_name`, i.`services`, i.`quantity`
+            SELECT qw.`invoice_id`, i.`customer_name`, i.`services`, i.`quantity`, i.`pass_qa`
             FROM `qa_work` qw
             LEFT JOIN `invoices` i ON i.`" . $invoiceIdColumn . "` = qw.`invoice_id`
             ORDER BY qw.`invoice_id` DESC
